@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculus & Riemann Laboratory — Stewart Calculus</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #111827;
+      --card-elevated: #1e293b;
+      --border: #334155;
+      --accent: #8b5cf6;
+      --accent-glow: rgba(139, 92, 246, 0.35);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --cyan: #06b6d4;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.4;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px;
+    }
+    header {
+      flex-shrink: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .header-title { display: flex; align-items: center; gap: 8px; }
+    .header-title h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag {
+      background: #3b0764;
+      color: #d8b4fe;
+      border: 1px solid #7e22ce;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--card-elevated);
+      padding: 2px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 6px var(--accent-glow);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .grid-container {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(260px, 300px) 1fr;
+      gap: 10px;
+      height: 100%;
+      overflow: hidden;
+    }
+    @media (max-width: 640px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: 240px 1fr;
+      }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      height: 100%;
+    }
+    .panel::-webkit-scrollbar { width: 5px; }
+    .panel::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+    .panel::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    .panel::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    .panel-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .slider-group { margin: 6px 0; }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 2px;
+      color: #cbd5e1;
+    }
+    input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .btn {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 6px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .btn:hover, .btn.active {
+      background: #1e293b;
+      border-color: var(--accent);
+      color: #c084fc;
+    }
+    .stat-card {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .stat-card strong { color: var(--accent); }
+    .canvas-container {
+      height: 100%;
+      min-height: 0;
+      padding: 4px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      background: #080c14;
+      border-radius: 6px;
+      cursor: crosshair;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-title">
+      <h1>📘 Calculus & Riemann Laboratory</h1>
+      <span class="tag">Stewart Calculus</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="setTab('riemann')">Riemann Sums & Integrals</button>
+      <button class="nav-tab" onclick="setTab('tangent')">Tangent & Derivative Lab</button>
+      <button class="nav-tab" onclick="setTab('area')">Area Between Curves</button>
+    </div>
+    <div class="header-actions">
+      <button class="btn" onclick="toggleFullscreen()" title="Toggle Fullscreen" style="padding: 4px 8px;">⛶ Fullscreen</button>
+      <button class="btn" onclick="openExternal()" title="Open standalone in browser" style="padding: 4px 8px;">🚀 External</button>
+    </div>
+  </header>
+
+  <div class="grid-container">
+    <!-- Controls Panel -->
+    <div class="panel">
+      <!-- Riemann Mode -->
+      <div id="controls-riemann">
+        <div class="panel-title">1. Integrand <i>f</i>(<i>x</i>)</div>
+        <div class="btn-grid">
+          <button class="btn active" onclick="setRiemannFunc('poly')"><i>x</i>² + 1 (Poly)</button>
+          <button class="btn" onclick="setRiemannFunc('sin')">sin(<i>x</i>) + 1.2 (Sine)</button>
+          <button class="btn" onclick="setRiemannFunc('sqrt')">√(<i>x</i> + 1) (Radical)</button>
+          <button class="btn" onclick="setRiemannFunc('exp')"><i>e</i><sup>0.5<i>x</i></sup> (Exp)</button>
+        </div>
+
+        <div class="panel-title" style="margin-top: 12px;">2. Approximation Method</div>
+        <div class="btn-grid">
+          <button class="btn active" id="btn-left" onclick="setMethod('left')">Left (<i>L</i><sub>n</sub>)</button>
+          <button class="btn" id="btn-right" onclick="setMethod('right')">Right (<i>R</i><sub>n</sub>)</button>
+          <button class="btn" id="btn-mid" onclick="setMethod('mid')">Midpoint (<i>M</i><sub>n</sub>)</button>
+          <button class="btn" id="btn-trap" onclick="setMethod('trap')">Trapezoidal (<i>T</i><sub>n</sub>)</button>
+          <button class="btn" id="btn-simp" onclick="setMethod('simp')" style="grid-column: span 2;">Simpson's Rule (<i>S</i><sub>n</sub>)</button>
+        </div>
+
+        <div class="panel-title" style="margin-top: 12px;">3. Partition Parameters</div>
+        <div class="slider-group">
+          <div class="slider-header"><span>Subintervals (<i>n</i>): <strong id="val-n">8</strong></span></div>
+          <input type="range" id="param-n" min="2" max="60" step="2" value="8" oninput="updateRiemann()">
+        </div>
+        <div class="slider-group">
+          <div class="slider-header"><span>Lower Limit (<i>a</i>): <strong id="val-a">0.0</strong></span></div>
+          <input type="range" id="param-a" min="-3" max="2" step="0.5" value="0" oninput="updateRiemann()">
+        </div>
+        <div class="slider-group">
+          <div class="slider-header"><span>Upper Limit (<i>b</i>): <strong id="val-b">3.0</strong></span></div>
+          <input type="range" id="param-b" min="1" max="6" step="0.5" value="3" oninput="updateRiemann()">
+        </div>
+
+        <div class="panel-title" style="margin-top: 10px;">Integration Metrics</div>
+        <div class="stat-card">
+          Partition Width: Δ<i>x</i> = (<i>b</i> - <i>a</i>) / <i>n</i> = <strong id="res-dx">0.375</strong><br>
+          Approximation Value: <strong id="res-approx" style="color: var(--amber);">11.55</strong><br>
+          Exact Analytical ∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>f</i>(<i>x</i>)<i>dx</i>: <strong id="res-exact" style="color: var(--emerald);">12.00</strong><br>
+          Absolute Error |Δ<i>I</i>|: <span id="res-err">0.450 (3.75%)</span>
+        </div>
+      </div>
+
+      <!-- Tangent Mode -->
+      <div id="controls-tangent" style="display: none;">
+        <div class="panel-title">Point of Tangency <i>x</i><sub>0</sub></div>
+        <div class="slider-group">
+          <div class="slider-header"><span>Evaluation Point <i>x</i><sub>0</sub>: <strong id="val-x0">1.0</strong></span></div>
+          <input type="range" id="param-x0" min="-2.5" max="2.5" step="0.05" value="1" oninput="updateTangent()">
+        </div>
+
+        <div class="panel-title" style="margin-top: 12px;">Calculus Analysis at <i>x</i><sub>0</sub></div>
+        <div class="stat-card">
+          Function: <i>f</i>(<i>x</i>) = <i>x</i>³ - 3<i>x</i><br>
+          Coordinate: <i>P</i>(<i>x</i><sub>0</sub>, <i>f</i>(<i>x</i><sub>0</sub>)) = <strong id="tan-pt">(1.00, -2.00)</strong><br>
+          First Derivative (Slope): <i>f</i> '(<i>x</i><sub>0</sub>) = 3<i>x</i><sub>0</sub>² - 3 = <strong id="tan-slope" style="color: var(--emerald);">0.00</strong><br>
+          Second Derivative: <i>f</i> ''(<i>x</i><sub>0</sub>) = 6<i>x</i><sub>0</sub> = <strong id="tan-second">6.00</strong><br>
+          Concavity: <span id="tan-concave">Concave Up (<i>f</i> ''(<i>x</i>) &gt; 0)</span>
+        </div>
+        <div class="stat-card">
+          Tangent Equation:<br>
+          <strong id="tan-eq" style="color: var(--cyan);">y = -2.00</strong><br>
+          Normal Line Equation:<br>
+          <span id="norm-eq">x = 1.00 (Vertical)</span>
+        </div>
+      </div>
+
+      <!-- Area Between Curves Mode -->
+      <div id="controls-area" style="display: none;">
+        <div class="panel-title">Curves: <i>f</i>(<i>x</i>) vs <i>g</i>(<i>x</i>)</div>
+        <div class="stat-card">
+          Top Curve: <i>f</i>(<i>x</i>) = -<i>x</i>² + 4<br>
+          Bottom Curve: <i>g</i>(<i>x</i>) = <i>x</i>² - 2
+        </div>
+        <div class="slider-group">
+          <div class="slider-header"><span>Integration Window [<i>a</i>, <i>b</i>]:</span></div>
+          <div style="font-size: 11px; color: var(--text-muted);">Automatically set to intersection points:</div>
+        </div>
+        <div class="stat-card">
+          Intersections: <i>x</i> = ±√3 ≈ ±1.732<br>
+          Net Area: ∫<sub>-√3</sub><sup>√3</sup> [<i>f</i>(<i>x</i>) - <i>g</i>(<i>x</i>)]<i>dx</i> = <strong style="color: var(--emerald);">13.856</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Canvas Panel -->
+    <div class="panel canvas-container">
+      <canvas id="viewCanvas"></canvas>
+    </div>
+  </div>
+
+  <script>
+    var currentTab = 'riemann';
+    var canvas = document.getElementById('viewCanvas');
+    var ctx = canvas.getContext('2d');
+
+    var rFunc = 'poly';
+    var rMethod = 'left';
+    var nSub = 8, aLim = 0, bLim = 3;
+    var x0 = 1;
+
+    var zoom = 40;
+    var pan = { x: 0, y: 0 };
+
+    function resizeCanvas() {
+      if (!canvas.parentElement) return;
+      var rect = canvas.parentElement.getBoundingClientRect();
+      var w = Math.floor(rect.width - 8);
+      var h = Math.floor(rect.height - 8);
+      if (w > 50 && h > 50 && (canvas.width !== w || canvas.height !== h)) {
+        canvas.width = w;
+        canvas.height = h;
+        draw();
+      }
+    }
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(function() {
+        resizeCanvas();
+      }).observe(canvas.parentElement);
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(function(e) {
+          console.warn("Fullscreen error", e);
+        });
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    function openExternal() {
+      window.open(window.location.href, '_blank');
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-tab').forEach(function(b) { b.classList.remove('active'); });
+      event.target.classList.add('active');
+
+      document.getElementById('controls-riemann').style.display = tab === 'riemann' ? 'block' : 'none';
+      document.getElementById('controls-tangent').style.display = tab === 'tangent' ? 'block' : 'none';
+      document.getElementById('controls-area').style.display = tab === 'area' ? 'block' : 'none';
+
+      pan = { x: 0, y: 0 };
+      zoom = tab === 'area' ? 50 : 40;
+      draw();
+    }
+
+    function setRiemannFunc(f) {
+      rFunc = f;
+      document.querySelectorAll('#controls-riemann .btn-grid:first-of-type .btn').forEach(function(b) { b.classList.remove('active'); });
+      event.target.classList.add('active');
+      updateRiemann();
+    }
+
+    function setMethod(m) {
+      rMethod = m;
+      document.querySelectorAll('#controls-riemann .btn-grid:nth-of-type(2) .btn').forEach(function(b) { b.classList.remove('active'); });
+      event.target.classList.add('active');
+      updateRiemann();
+    }
+
+    function evalF(x) {
+      switch (rFunc) {
+        case 'poly': return x * x + 1;
+        case 'sin': return Math.sin(x) + 1.2;
+        case 'sqrt': return x >= -1 ? Math.sqrt(x + 1) : 0;
+        case 'exp': return Math.exp(0.5 * x);
+      }
+      return x;
+    }
+
+    function evalExact(a, b) {
+      switch (rFunc) {
+        case 'poly': return (b * b * b / 3 + b) - (a * a * a / 3 + a);
+        case 'sin': return (-Math.cos(b) + 1.2 * b) - (-Math.cos(a) + 1.2 * a);
+        case 'sqrt': return ((2 / 3) * Math.pow(Math.max(0, b + 1), 1.5)) - ((2 / 3) * Math.pow(Math.max(0, a + 1), 1.5));
+        case 'exp': return (2 * Math.exp(0.5 * b)) - (2 * Math.exp(0.5 * a));
+      }
+      return 0;
+    }
+
+    function updateRiemann() {
+      nSub = parseInt(document.getElementById('param-n').value);
+      aLim = parseFloat(document.getElementById('param-a').value);
+      bLim = parseFloat(document.getElementById('param-b').value);
+
+      if (bLim <= aLim) bLim = aLim + 0.5;
+
+      document.getElementById('val-n').textContent = nSub;
+      document.getElementById('val-a').textContent = aLim.toFixed(1);
+      document.getElementById('val-b').textContent = bLim.toFixed(1);
+
+      var dx = (bLim - aLim) / nSub;
+      document.getElementById('res-dx').textContent = dx.toFixed(3);
+
+      var approx = 0;
+      if (rMethod === 'left') {
+        for (var i = 0; i < nSub; i++) approx += evalF(aLim + i * dx) * dx;
+      } else if (rMethod === 'right') {
+        for (var i = 1; i <= nSub; i++) approx += evalF(aLim + i * dx) * dx;
+      } else if (rMethod === 'mid') {
+        for (var i = 0; i < nSub; i++) approx += evalF(aLim + (i + 0.5) * dx) * dx;
+      } else if (rMethod === 'trap') {
+        approx += (evalF(aLim) + evalF(bLim)) / 2;
+        for (var i = 1; i < nSub; i++) approx += evalF(aLim + i * dx);
+        approx *= dx;
+      } else if (rMethod === 'simp') {
+        if (nSub % 2 !== 0) nSub++;
+        var sum = evalF(aLim) + evalF(bLim);
+        for (var i = 1; i < nSub; i++) {
+          sum += (i % 2 === 1 ? 4 : 2) * evalF(aLim + i * dx);
+        }
+        approx = (dx / 3) * sum;
+      }
+
+      var exact = evalExact(aLim, bLim);
+      var err = Math.abs(approx - exact);
+      var errPct = Math.abs(exact) > 0.0001 ? (err / Math.abs(exact)) * 100 : 0;
+
+      document.getElementById('res-approx').textContent = approx.toFixed(3);
+      document.getElementById('res-exact').textContent = exact.toFixed(3);
+      document.getElementById('res-err').textContent = err.toFixed(3) + ' (' + errPct.toFixed(2) + '%)';
+
+      draw();
+    }
+
+    function updateTangent() {
+      x0 = parseFloat(document.getElementById('param-x0').value);
+      document.getElementById('val-x0').textContent = x0.toFixed(2);
+
+      var f0 = x0 * x0 * x0 - 3 * x0;
+      var fprime = 3 * x0 * x0 - 3;
+      var fdouble = 6 * x0;
+
+      document.getElementById('tan-pt').textContent = '(' + x0.toFixed(2) + ', ' + f0.toFixed(2) + ')';
+      document.getElementById('tan-slope').textContent = fprime.toFixed(2);
+      document.getElementById('tan-second').textContent = fdouble.toFixed(2);
+
+      var concStr = fdouble > 0.01 ? 'Concave Up (f\'\'(x) > 0)' : (fdouble < -0.01 ? 'Concave Down (f\'\'(x) < 0)' : 'Inflection Point (f\'\'(x) = 0)');
+      document.getElementById('tan-concave').textContent = concStr;
+
+      var bTan = f0 - fprime * x0;
+      var tanStr = 'y = ' + fprime.toFixed(2) + 'x ' + (bTan >= 0 ? '+ ' + bTan.toFixed(2) : '- ' + Math.abs(bTan).toFixed(2));
+      document.getElementById('tan-eq').textContent = tanStr;
+
+      if (Math.abs(fprime) > 0.001) {
+        var mNorm = -1 / fprime;
+        var bNorm = f0 - mNorm * x0;
+        var normStr = 'y = ' + mNorm.toFixed(2) + 'x ' + (bNorm >= 0 ? '+ ' + bNorm.toFixed(2) : '- ' + Math.abs(bNorm).toFixed(2));
+        document.getElementById('norm-eq').textContent = normStr;
+      } else {
+        document.getElementById('norm-eq').textContent = 'x = ' + x0.toFixed(2) + ' (Vertical)';
+      }
+
+      draw();
+    }
+
+    function toScreen(x, y) {
+      var cx = canvas.width / 2 + pan.x;
+      var cy = canvas.height * 0.65 + pan.y;
+      if (currentTab === 'area') cy = canvas.height / 2 + pan.y;
+      return { x: cx + x * zoom, y: cy - y * zoom };
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      var cx = canvas.width / 2 + pan.x;
+      var cy = canvas.height * 0.65 + pan.y;
+      if (currentTab === 'area') cy = canvas.height / 2 + pan.y;
+
+      // Coordinate Grid
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      for (var x = -15; x <= 15; x++) {
+        var pt = toScreen(x, 0);
+        ctx.beginPath(); ctx.moveTo(pt.x, 0); ctx.lineTo(pt.x, canvas.height); ctx.stroke();
+      }
+      for (var y = -15; y <= 15; y++) {
+        var pt = toScreen(0, y);
+        ctx.beginPath(); ctx.moveTo(0, pt.y); ctx.lineTo(canvas.width, pt.y); ctx.stroke();
+      }
+
+      // Main Axes
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(canvas.width, cy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, canvas.height); ctx.stroke();
+
+      if (currentTab === 'riemann') {
+        var dx = (bLim - aLim) / nSub;
+
+        // Draw Riemann Rectangles / Trapezia
+        for (var i = 0; i < nSub; i++) {
+          var xLeft = aLim + i * dx;
+          var xRight = xLeft + dx;
+          var p1 = toScreen(xLeft, 0);
+          var p2 = toScreen(xRight, 0);
+
+          if (rMethod === 'left') {
+            var hVal = evalF(xLeft);
+            var ph = toScreen(xLeft, hVal);
+            ctx.fillStyle = 'rgba(139, 92, 246, 0.35)';
+            ctx.fillRect(p1.x, ph.y, p2.x - p1.x, p1.y - ph.y);
+            ctx.strokeStyle = '#8b5cf6';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(p1.x, ph.y, p2.x - p1.x, p1.y - ph.y);
+          } else if (rMethod === 'right') {
+            var hVal = evalF(xRight);
+            var ph = toScreen(xRight, hVal);
+            ctx.fillStyle = 'rgba(139, 92, 246, 0.35)';
+            ctx.fillRect(p1.x, ph.y, p2.x - p1.x, p1.y - ph.y);
+            ctx.strokeStyle = '#8b5cf6';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(p1.x, ph.y, p2.x - p1.x, p1.y - ph.y);
+          } else if (rMethod === 'mid') {
+            var hVal = evalF(xLeft + dx / 2);
+            var ph = toScreen(xLeft, hVal);
+            ctx.fillStyle = 'rgba(139, 92, 246, 0.35)';
+            ctx.fillRect(p1.x, ph.y, p2.x - p1.x, p1.y - ph.y);
+            ctx.strokeStyle = '#8b5cf6';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(p1.x, ph.y, p2.x - p1.x, p1.y - ph.y);
+          } else if (rMethod === 'trap') {
+            var h1 = evalF(xLeft);
+            var h2 = evalF(xRight);
+            var ph1 = toScreen(xLeft, h1);
+            var ph2 = toScreen(xRight, h2);
+            ctx.fillStyle = 'rgba(139, 92, 246, 0.35)';
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p1.x, ph1.y);
+            ctx.lineTo(p2.x, ph2.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#8b5cf6';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          } else if (rMethod === 'simp') {
+            var h1 = evalF(xLeft);
+            var h2 = evalF(xRight);
+            var ph1 = toScreen(xLeft, h1);
+            var ph2 = toScreen(xRight, h2);
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.3)';
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p1.x, ph1.y);
+            ctx.lineTo(p2.x, ph2.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+        }
+
+        // Draw Function Curve
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (var px = 0; px < canvas.width; px += 2) {
+          var x = (px - cx) / zoom;
+          var y = evalF(x);
+          var pt = toScreen(x, y);
+          if (px === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+
+      } else if (currentTab === 'tangent') {
+        // Curve f(x) = x^3 - 3x
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (var px = 0; px < canvas.width; px += 2) {
+          var x = (px - cx) / zoom;
+          var y = x * x * x - 3 * x;
+          var pt = toScreen(x, y);
+          if (px === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+
+        var f0 = x0 * x0 * x0 - 3 * x0;
+        var fprime = 3 * x0 * x0 - 3;
+        var pt0 = toScreen(x0, f0);
+
+        // Tangent Line (Emerald)
+        var tP1 = toScreen(x0 - 4, f0 - fprime * 4);
+        var tP2 = toScreen(x0 + 4, f0 + fprime * 4);
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(tP1.x, tP1.y); ctx.lineTo(tP2.x, tP2.y); ctx.stroke();
+
+        // Normal Line (Rose, Dashed)
+        if (Math.abs(fprime) > 0.001) {
+          var mNorm = -1 / fprime;
+          var nP1 = toScreen(x0 - 3, f0 - mNorm * 3);
+          var nP2 = toScreen(x0 + 3, f0 + mNorm * 3);
+          ctx.strokeStyle = '#f43f5e';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(nP1.x, nP1.y); ctx.lineTo(nP2.x, nP2.y); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Point P
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath(); ctx.arc(pt0.x, pt0.y, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+
+      } else if (currentTab === 'area') {
+        // Net Area Between Curves: f(x) = -x^2 + 4, g(x) = x^2 - 2
+        var root = Math.sqrt(3);
+
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+        ctx.beginPath();
+        for (var x = -root; x <= root; x += 0.05) {
+          var pt = toScreen(x, -x * x + 4);
+          if (x === -root) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+        }
+        for (var x = root; x >= -root; x -= 0.05) {
+          var pt = toScreen(x, x * x - 2);
+          ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        // Curve f(x)
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (var px = 0; px < canvas.width; px += 2) {
+          var x = (px - cx) / zoom;
+          var y = -x * x + 4;
+          var pt = toScreen(x, y);
+          if (px === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+
+        // Curve g(x)
+        ctx.strokeStyle = '#f43f5e';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (var px = 0; px < canvas.width; px += 2) {
+          var x = (px - cx) / zoom;
+          var y = x * x - 2;
+          var pt = toScreen(x, y);
+          if (px === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    resizeCanvas();
+    updateRiemann();
+  </script>
+</body>
+</html>

@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Physics Mechanics & Dynamics Sandbox — HITSZ Suite</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #111827;
+      --card-elevated: #1e293b;
+      --border: #334155;
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.35);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #06b6d4;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --purple: #8b5cf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.4;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px;
+    }
+    header {
+      flex-shrink: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .header-title { display: flex; align-items: center; gap: 8px; }
+    .header-title h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag {
+      background: #064e3b;
+      color: #6ee7b7;
+      border: 1px solid #059669;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--card-elevated);
+      padding: 2px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-tab.active {
+      background: var(--accent);
+      color: #022c22;
+      box-shadow: 0 2px 6px var(--accent-glow);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .grid-container {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(260px, 300px) 1fr;
+      gap: 10px;
+      height: 100%;
+      overflow: hidden;
+    }
+    @media (max-width: 640px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: 240px 1fr;
+      }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      height: 100%;
+    }
+    /* Custom sleek scrollbar for controls panel */
+    .panel::-webkit-scrollbar { width: 5px; }
+    .panel::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+    .panel::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    .panel::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    .panel-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .slider-group { margin: 6px 0; }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 2px;
+      color: #cbd5e1;
+    }
+    input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .btn {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .btn:hover, .btn.active {
+      background: #1e293b;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .stat-card {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .stat-card strong { color: var(--accent); }
+    .canvas-container {
+      height: 100%;
+      min-height: 0;
+      padding: 4px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      background: #080c14;
+      border-radius: 6px;
+      cursor: crosshair;
+      display: block;
+    }
+    .energy-bar-wrap {
+      margin-top: 6px;
+      background: #0f172a;
+      border-radius: 4px;
+      height: 10px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--border);
+    }
+    .energy-ek { background: var(--rose); height: 100%; transition: width 0.05s linear; }
+    .energy-ep { background: var(--cyan); height: 100%; transition: width 0.05s linear; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-title">
+      <h1>⚛️ University Physics Sandbox</h1>
+      <span class="tag">PHYS1001 Mechanics</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="setTab('projectile')">2D Projectile & Trajectory</button>
+      <button class="nav-tab" onclick="setTab('harmonic')">Harmonic Oscillator & Waves</button>
+    </div>
+    <div class="header-actions">
+      <button class="btn" onclick="toggleFullscreen()" title="Toggle Fullscreen" style="padding: 4px 8px;">⛶ Fullscreen</button>
+      <button class="btn" onclick="openExternal()" title="Open standalone in browser" style="padding: 4px 8px;">🚀 External</button>
+    </div>
+  </header>
+
+  <div class="grid-container">
+    <!-- Controls Panel -->
+    <div class="panel">
+      <!-- Projectile Mode -->
+      <div id="controls-projectile">
+        <div class="panel-title">1. Launch Parameters</div>
+        <div class="slider-group">
+          <div class="slider-header"><span>Launch Angle (θ): <strong id="val-theta">45°</strong></span></div>
+          <input type="range" id="param-theta" min="5" max="85" step="1" value="45" oninput="updateProjectile()">
+        </div>
+        <div class="slider-group">
+          <div class="slider-header"><span>Initial Speed (<i>v</i><sub>0</sub>): <strong id="val-v0">25 m/s</strong></span></div>
+          <input type="range" id="param-v0" min="5" max="50" step="1" value="25" oninput="updateProjectile()">
+        </div>
+        <div class="slider-group">
+          <div class="slider-header"><span>Launch Elevation (<i>y</i><sub>0</sub>): <strong id="val-y0">0 m</strong></span></div>
+          <input type="range" id="param-y0" min="0" max="30" step="1" value="0" oninput="updateProjectile()">
+        </div>
+
+        <div class="panel-title" style="margin-top: 12px;">2. Environmental Gravity & Drag</div>
+        <div class="btn-grid">
+          <button class="btn active" onclick="setGravity(9.8, 'Earth')">🌍 Earth (9.8 m/s²)</button>
+          <button class="btn" onclick="setGravity(1.62, 'Moon')">🌕 Moon (1.62 m/s²)</button>
+          <button class="btn" onclick="setGravity(3.71, 'Mars')">🔴 Mars (3.71 m/s²)</button>
+          <button class="btn" onclick="setGravity(24.79, 'Jupiter')">🪐 Jupiter (24.8 m/s²)</button>
+        </div>
+        <div class="slider-group">
+          <div class="slider-header"><span>Air Resistance (<i>k</i>): <strong id="val-drag">0.00</strong></span></div>
+          <input type="range" id="param-drag" min="0" max="0.15" step="0.01" value="0" oninput="updateProjectile()">
+        </div>
+
+        <div style="display: flex; gap: 6px; margin: 10px 0;">
+          <button class="btn" style="flex: 1; background: var(--accent); color: #022c22;" onclick="fireProjectile()">🚀 Fire / Relaunch</button>
+          <button class="btn" style="flex: 1;" onclick="clearTrails()">🧹 Clear Trails</button>
+        </div>
+
+        <div class="panel-title" style="margin-top: 10px;">Kinematics Analysis</div>
+        <div class="stat-card">
+          Max Apex Height (<i>H</i><sub>max</sub>): <strong id="res-hmax">15.94 m</strong><br>
+          Time of Flight (<i>t</i><sub>flight</sub>): <strong id="res-time">3.61 s</strong><br>
+          Horizontal Range (<i>R</i>): <strong id="res-range">63.78 m</strong>
+        </div>
+
+        <div class="stat-card">
+          Mechanical Energy Distribution:<br>
+          <span style="color: var(--rose);">■ Kinetic (<i>E</i><sub>k</sub>)</span> · <span style="color: var(--cyan);">■ Potential (<i>E</i><sub>p</sub>)</span>
+          <div class="energy-bar-wrap">
+            <div class="energy-ek" id="bar-ek" style="width: 50%;"></div>
+            <div class="energy-ep" id="bar-ep" style="width: 50%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Harmonic Mode -->
+      <div id="controls-harmonic" style="display: none;">
+        <div class="panel-title">1. Spring-Mass Parameters</div>
+        <div class="slider-group">
+          <div class="slider-header"><span>Initial Displacement (<i>x</i><sub>0</sub>): <strong id="val-x0">2.5 m</strong></span></div>
+          <input type="range" id="param-x0" min="0.5" max="4.0" step="0.1" value="2.5" oninput="updateHarmonic()">
+        </div>
+        <div class="slider-group">
+          <div class="slider-header"><span>Mass (<i>m</i>): <strong id="val-mass">1.0 kg</strong></span></div>
+          <input type="range" id="param-m" min="0.2" max="5" step="0.1" value="1" oninput="updateHarmonic()">
+        </div>
+        <div class="slider-group">
+          <div class="slider-header"><span>Spring Constant (<i>k</i>): <strong id="val-k">20 N/m</strong></span></div>
+          <input type="range" id="param-k" min="5" max="80" step="5" value="20" oninput="updateHarmonic()">
+        </div>
+        <div class="slider-group">
+          <div class="slider-header"><span>Damping Coefficient (<i>b</i>): <strong id="val-b">0.4 N·s/m</strong></span></div>
+          <input type="range" id="param-b" min="0" max="4" step="0.1" value="0.4" oninput="updateHarmonic()">
+        </div>
+
+        <div class="panel-title" style="margin-top: 10px;">2. Simulation Actions</div>
+        <div style="display: flex; gap: 6px; margin: 8px 0;">
+          <button class="btn" style="flex: 1.2; background: var(--accent); color: #022c22; font-weight: 700;" onclick="startHarmonic()">▶️ Start / Release</button>
+          <button class="btn" style="flex: 1;" id="btn-pause-harmonic" onclick="togglePauseHarmonic()">⏸️ Pause</button>
+        </div>
+        <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+          <button class="btn" style="flex: 1;" onclick="impulseHarmonic(4)">⚡ Give Impulse (+v)</button>
+          <button class="btn" style="flex: 1;" onclick="resetHarmonic()">🔄 Reset</button>
+        </div>
+        <div style="font-size: 10px; color: var(--text-muted); margin-bottom: 6px; text-align: center;">
+          💡 <em>Tip: You can also click &amp; drag the green mass directly on the canvas!</em>
+        </div>
+
+        <div class="panel-title" style="margin-top: 10px;">Oscillation Metrics</div>
+        <div class="stat-card">
+          Natural Frequency (ω<sub>0</sub> = √(<i>k</i>/<i>m</i>)): <strong id="res-w0">4.47 rad/s</strong><br>
+          Period (<i>T</i><sub>0</sub> = 2π/ω<sub>0</sub>): <strong id="res-t0">1.40 s</strong><br>
+          Damping Ratio (ζ = <i>b</i> / (2√(<i>km</i>))): <span id="res-zeta">0.045 (Underdamped)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Canvas Panel -->
+    <div class="panel canvas-container">
+      <canvas id="viewCanvas"></canvas>
+    </div>
+  </div>
+
+  <script>
+    var currentTab = 'projectile';
+    var canvas = document.getElementById('viewCanvas');
+    var ctx = canvas.getContext('2d');
+
+    // Projectile state
+    var angleDeg = 45, v0 = 25, y0 = 0, g = 9.8, dragK = 0;
+    var projectile = { x: 0, y: 0, vx: 0, vy: 0, t: 0, active: false };
+    var pastTrails = [];
+    var currentTrail = [];
+
+    // Harmonic state
+    var mass = 1, kSpring = 20, bDamp = 0.4;
+    var harmX = 2.5, harmV = 0;
+    var initDisplacement = 2.5;
+    var harmRunning = true;
+    var isDraggingBlock = false;
+    var harmTimeHistory = [];
+
+    var zoom = 8;
+    var pan = { x: 40, y: 40 };
+
+    function resizeCanvas() {
+      if (!canvas.parentElement) return;
+      var rect = canvas.parentElement.getBoundingClientRect();
+      var w = Math.floor(rect.width - 8);
+      var h = Math.floor(rect.height - 8);
+      if (w > 50 && h > 50 && (canvas.width !== w || canvas.height !== h)) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+    }
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(function() {
+        resizeCanvas();
+      }).observe(canvas.parentElement);
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(function(e) {
+          console.warn("Fullscreen error", e);
+        });
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    function openExternal() {
+      window.open(window.location.href, '_blank');
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-tab').forEach(function(b) { b.classList.remove('active'); });
+      event.target.classList.add('active');
+
+      document.getElementById('controls-projectile').style.display = tab === 'projectile' ? 'block' : 'none';
+      document.getElementById('controls-harmonic').style.display = tab === 'harmonic' ? 'block' : 'none';
+
+      if (tab === 'harmonic') {
+        startHarmonic();
+      } else {
+        fireProjectile();
+      }
+    }
+
+    function startHarmonic() {
+      initDisplacement = parseFloat(document.getElementById('param-x0').value) || 2.5;
+      harmX = initDisplacement;
+      harmV = 0;
+      harmRunning = true;
+      harmTimeHistory = [harmX];
+      var pauseBtn = document.getElementById('btn-pause-harmonic');
+      if (pauseBtn) pauseBtn.textContent = '⏸️ Pause';
+    }
+
+    function togglePauseHarmonic() {
+      harmRunning = !harmRunning;
+      var pauseBtn = document.getElementById('btn-pause-harmonic');
+      if (pauseBtn) pauseBtn.textContent = harmRunning ? '⏸️ Pause' : '▶️ Resume';
+    }
+
+    function impulseHarmonic(kick) {
+      harmRunning = true;
+      harmV += (kick || 4);
+      var pauseBtn = document.getElementById('btn-pause-harmonic');
+      if (pauseBtn) pauseBtn.textContent = '⏸️ Pause';
+    }
+
+    function resetHarmonic() {
+      harmX = 0;
+      harmV = 0;
+      harmRunning = false;
+      harmTimeHistory = [];
+      var pauseBtn = document.getElementById('btn-pause-harmonic');
+      if (pauseBtn) pauseBtn.textContent = '▶️ Resume';
+    }
+
+    function setGravity(val, name) {
+      g = val;
+      document.querySelectorAll('#controls-projectile .btn-grid .btn').forEach(function(b) { b.classList.remove('active'); });
+      event.target.classList.add('active');
+      updateProjectile();
+    }
+
+    function updateProjectile() {
+      angleDeg = parseFloat(document.getElementById('param-theta').value);
+      v0 = parseFloat(document.getElementById('param-v0').value);
+      y0 = parseFloat(document.getElementById('param-y0').value);
+      dragK = parseFloat(document.getElementById('param-drag').value);
+
+      document.getElementById('val-theta').textContent = angleDeg + '°';
+      document.getElementById('val-v0').textContent = v0 + ' m/s';
+      document.getElementById('val-y0').textContent = y0 + ' m';
+      document.getElementById('val-drag').textContent = dragK.toFixed(2);
+
+      var rad = (angleDeg * Math.PI) / 180;
+      var vy0 = v0 * Math.sin(rad);
+      var vx0 = v0 * Math.cos(rad);
+
+      var hMax = y0 + (vy0 * vy0) / (2 * g);
+      var tFlight = (vy0 + Math.sqrt(vy0 * vy0 + 2 * g * y0)) / g;
+      var range = vx0 * tFlight;
+
+      document.getElementById('res-hmax').textContent = hMax.toFixed(2) + ' m';
+      document.getElementById('res-time').textContent = tFlight.toFixed(2) + ' s';
+      document.getElementById('res-range').textContent = range.toFixed(2) + ' m';
+    }
+
+    function fireProjectile() {
+      var rad = (angleDeg * Math.PI) / 180;
+      if (currentTrail.length > 0) {
+        pastTrails.push(currentTrail);
+        if (pastTrails.length > 5) pastTrails.shift();
+      }
+      currentTrail = [];
+      projectile = {
+        x: 0,
+        y: y0,
+        vx: v0 * Math.cos(rad),
+        vy: v0 * Math.sin(rad),
+        t: 0,
+        active: true
+      };
+    }
+
+    function clearTrails() {
+      pastTrails = [];
+      currentTrail = [];
+    }
+
+    function updateHarmonic() {
+      var x0El = document.getElementById('param-x0');
+      if (x0El) {
+        initDisplacement = parseFloat(x0El.value);
+        document.getElementById('val-x0').textContent = initDisplacement.toFixed(1) + ' m';
+        if (!harmRunning || Math.abs(harmV) < 0.05) {
+          harmX = initDisplacement;
+          harmTimeHistory = [harmX];
+        }
+      }
+
+      mass = parseFloat(document.getElementById('param-m').value);
+      kSpring = parseFloat(document.getElementById('param-k').value);
+      bDamp = parseFloat(document.getElementById('param-b').value);
+
+      document.getElementById('val-mass').textContent = mass.toFixed(1) + ' kg';
+      document.getElementById('val-k').textContent = kSpring.toFixed(0) + ' N/m';
+      document.getElementById('val-b').textContent = bDamp.toFixed(1) + ' N·s/m';
+
+      var w0 = Math.sqrt(kSpring / mass);
+      var t0 = (2 * Math.PI) / w0;
+      var zeta = bDamp / (2 * Math.sqrt(kSpring * mass));
+
+      var stateLabel = 'Underdamped';
+      if (Math.abs(zeta - 1) < 0.05) stateLabel = 'Critically Damped';
+      else if (zeta > 1) stateLabel = 'Overdamped';
+
+      document.getElementById('res-w0').textContent = w0.toFixed(2) + ' rad/s';
+      document.getElementById('res-t0').textContent = t0.toFixed(2) + ' s';
+      document.getElementById('res-zeta').textContent = zeta.toFixed(3) + ' (' + stateLabel + ')';
+    }
+
+    var lastTime = performance.now();
+    function animate(time) {
+      var dt = Math.min((time - lastTime) / 1000, 0.05);
+      lastTime = time;
+
+      if (currentTab === 'projectile') {
+        stepProjectile(dt);
+      } else {
+        stepHarmonic(dt);
+      }
+
+      draw();
+      requestAnimationFrame(animate);
+    }
+
+    function stepProjectile(dt) {
+      if (!projectile.active) return;
+      var subSteps = 5;
+      var sdt = dt / subSteps;
+      for (var i = 0; i < subSteps; i++) {
+        var v = Math.sqrt(projectile.vx * projectile.vx + projectile.vy * projectile.vy);
+        var fDragX = -dragK * v * projectile.vx;
+        var fDragY = -dragK * v * projectile.vy;
+
+        var ax = fDragX;
+        var ay = -g + fDragY;
+
+        projectile.vx += ax * sdt;
+        projectile.vy += ay * sdt;
+        projectile.x += projectile.vx * sdt;
+        projectile.y += projectile.vy * sdt;
+        projectile.t += sdt;
+
+        currentTrail.push({ x: projectile.x, y: projectile.y });
+
+        if (projectile.y <= 0) {
+          projectile.y = 0;
+          projectile.active = false;
+          break;
+        }
+      }
+
+      var speedSq = projectile.vx * projectile.vx + projectile.vy * projectile.vy;
+      var ek = 0.5 * speedSq;
+      var ep = g * Math.max(0, projectile.y);
+      var totalE = ek + ep;
+      var ekPct = totalE > 0 ? (ek / totalE) * 100 : 50;
+      var epPct = totalE > 0 ? (ep / totalE) * 100 : 50;
+
+      document.getElementById('bar-ek').style.width = ekPct + '%';
+      document.getElementById('bar-ep').style.width = epPct + '%';
+    }
+
+    function stepHarmonic(dt) {
+      if (!harmRunning || isDraggingBlock) return;
+      var subSteps = 10;
+      var sdt = dt / subSteps;
+      for (var i = 0; i < subSteps; i++) {
+        var fSpring = -kSpring * harmX;
+        var fDamp = -bDamp * harmV;
+        var a = (fSpring + fDamp) / mass;
+        harmV += a * sdt;
+        harmX += harmV * sdt;
+      }
+      harmTimeHistory.push(harmX);
+      if (harmTimeHistory.length > 300) harmTimeHistory.shift();
+    }
+
+    function toScreen(worldX, worldY) {
+      return {
+        x: pan.x + worldX * zoom,
+        y: canvas.height - pan.y - worldY * zoom
+      };
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (currentTab === 'projectile') {
+        // Dynamic zoom auto-adjust to keep trajectory on screen
+        var maxDim = Math.max(projectile.x, 50);
+        zoom = Math.min((canvas.width - 100) / maxDim, (canvas.height - 120) / 30);
+        zoom = Math.max(3, Math.min(zoom, 14));
+
+        // Draw Ground Line
+        var ground = toScreen(0, 0);
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, ground.y);
+        ctx.lineTo(canvas.width, ground.y);
+        ctx.stroke();
+
+        // Ground Hatching
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 1;
+        for (var hx = 0; hx < canvas.width; hx += 20) {
+          ctx.beginPath();
+          ctx.moveTo(hx, ground.y);
+          ctx.lineTo(hx - 10, ground.y + 10);
+          ctx.stroke();
+        }
+
+        // Distance markings along ground
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px monospace';
+        for (var m = 0; m <= 200; m += 10) {
+          var pt = toScreen(m, 0);
+          if (pt.x > 0 && pt.x < canvas.width) {
+            ctx.beginPath();
+            ctx.moveTo(pt.x, ground.y - 4);
+            ctx.lineTo(pt.x, ground.y + 4);
+            ctx.strokeStyle = '#475569';
+            ctx.stroke();
+            ctx.fillText(m + 'm', pt.x - 8, ground.y + 16);
+          }
+        }
+
+        // Elevation Tower
+        if (y0 > 0) {
+          var towerBase = toScreen(0, 0);
+          var towerTop = toScreen(0, y0);
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(towerBase.x - 12, towerTop.y, 16, towerBase.y - towerTop.y);
+          ctx.strokeStyle = '#475569';
+          ctx.strokeRect(towerBase.x - 12, towerTop.y, 16, towerBase.y - towerTop.y);
+        }
+
+        // Past Trails
+        pastTrails.forEach(function(tr) {
+          ctx.strokeStyle = 'rgba(71, 85, 105, 0.4)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          for (var i = 0; i < tr.length; i++) {
+            var p = toScreen(tr[i].x, tr[i].y);
+            if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke();
+        });
+
+        // Current Trail
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (var i = 0; i < currentTrail.length; i++) {
+          var p = toScreen(currentTrail[i].x, currentTrail[i].y);
+          if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+
+        // Projectile Body
+        var projPt = toScreen(projectile.x, projectile.y);
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath();
+        ctx.arc(projPt.x, projPt.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Velocity Vector Arrow
+        if (projectile.active) {
+          var arrowLen = 1.2;
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(projPt.x, projPt.y);
+          ctx.lineTo(projPt.x + projectile.vx * arrowLen, projPt.y - projectile.vy * arrowLen);
+          ctx.stroke();
+        }
+
+        // Real-time HUD on canvas
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+        ctx.fillRect(12, 12, 190, 68);
+        ctx.strokeStyle = '#334155';
+        ctx.strokeRect(12, 12, 190, 68);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '11px monospace';
+        ctx.fillText('t = ' + projectile.t.toFixed(2) + ' s', 20, 28);
+        ctx.fillText('x = ' + projectile.x.toFixed(2) + ' m', 20, 44);
+        ctx.fillText('y = ' + projectile.y.toFixed(2) + ' m', 20, 60);
+        var currentV = Math.sqrt(projectile.vx * projectile.vx + projectile.vy * projectile.vy);
+        ctx.fillText('|v| = ' + currentV.toFixed(2) + ' m/s', 20, 74);
+
+      } else {
+        // Harmonic Oscillator Visualization
+        var midX = canvas.width / 2;
+        var midY = canvas.height / 2 - 40;
+        var anchorX = 60;
+        var blockX = midX + harmX * 45;
+
+        // Equilibrium position indicator line (x = 0)
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(midX, midY - 60);
+        ctx.lineTo(midX, midY + 60);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px monospace';
+        ctx.fillText('x = 0 (Equilibrium)', midX - 52, midY - 66);
+
+        // Wall anchor
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(anchorX - 15, midY - 60, 15, 120);
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(anchorX - 15, midY - 60, 15, 120);
+
+        // Spring Coils
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        var coils = 16;
+        var springLen = blockX - anchorX - 25;
+        ctx.moveTo(anchorX, midY);
+        for (var i = 1; i <= coils; i++) {
+          var cx = anchorX + (springLen / coils) * i;
+          var cy = midY + (i % 2 === 0 ? 15 : -15);
+          if (i === coils) cy = midY;
+          ctx.lineTo(cx, cy);
+        }
+        ctx.stroke();
+
+        // Mass Block
+        ctx.fillStyle = '#10b981';
+        ctx.fillRect(blockX - 25, midY - 25, 50, 50);
+        ctx.strokeStyle = isDraggingBlock ? '#38bdf8' : '#059669';
+        ctx.lineWidth = isDraggingBlock ? 3 : 2;
+        ctx.strokeRect(blockX - 25, midY - 25, 50, 50);
+
+        ctx.fillStyle = '#022c22';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText(mass.toFixed(1) + ' kg', blockX - 16, midY + 4);
+
+        // Real-time Harmonic HUD on canvas
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
+        ctx.fillRect(12, 12, 195, 74);
+        ctx.strokeStyle = '#334155';
+        ctx.strokeRect(12, 12, 195, 74);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '11px monospace';
+        var accel = (-kSpring * harmX - bDamp * harmV) / mass;
+        var totalE = 0.5 * kSpring * harmX * harmX + 0.5 * mass * harmV * harmV;
+        ctx.fillText('x = ' + (harmX >= 0 ? '+' : '') + harmX.toFixed(2) + ' m', 20, 28);
+        ctx.fillText('v = ' + (harmV >= 0 ? '+' : '') + harmV.toFixed(2) + ' m/s', 20, 44);
+        ctx.fillText('a = ' + (accel >= 0 ? '+' : '') + accel.toFixed(2) + ' m/s²', 20, 60);
+        ctx.fillText('E = ' + totalE.toFixed(2) + ' J', 20, 76);
+
+        // Position vs Time Graph at bottom
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        var graphY = canvas.height - 70;
+        for (var i = 0; i < harmTimeHistory.length; i++) {
+          var gx = canvas.width - (harmTimeHistory.length - i) * 2;
+          var gy = graphY - harmTimeHistory[i] * 12;
+          if (i === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px sans-serif';
+        ctx.fillText('x(t) Real-time Waveform', canvas.width - 150, canvas.height - 15);
+      }
+    }
+
+    // Interactive Dragging on Canvas
+    function getCanvasPos(e) {
+      var rect = canvas.getBoundingClientRect();
+      var clientX = e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+      var clientY = e.clientY || (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    canvas.addEventListener('mousedown', function(e) {
+      if (currentTab !== 'harmonic') return;
+      var pos = getCanvasPos(e);
+      var midX = canvas.width / 2;
+      var midY = canvas.height / 2 - 40;
+      var blockX = midX + harmX * 45;
+      if (pos.x >= blockX - 30 && pos.x <= blockX + 30 && pos.y >= midY - 30 && pos.y <= midY + 30) {
+        isDraggingBlock = true;
+        harmV = 0;
+        canvas.style.cursor = 'grabbing';
+      }
+    });
+
+    window.addEventListener('mousemove', function(e) {
+      if (!isDraggingBlock || currentTab !== 'harmonic') return;
+      var pos = getCanvasPos(e);
+      var midX = canvas.width / 2;
+      harmX = (pos.x - midX) / 45;
+      harmX = Math.max(-5, Math.min(5, harmX));
+      harmV = 0;
+      harmTimeHistory.push(harmX);
+      if (harmTimeHistory.length > 300) harmTimeHistory.shift();
+    });
+
+    window.addEventListener('mouseup', function() {
+      if (isDraggingBlock) {
+        isDraggingBlock = false;
+        harmRunning = true;
+        canvas.style.cursor = 'crosshair';
+        var pauseBtn = document.getElementById('btn-pause-harmonic');
+        if (pauseBtn) pauseBtn.textContent = '⏸️ Pause';
+      }
+    });
+
+    // Touch support for dragging
+    canvas.addEventListener('touchstart', function(e) {
+      if (currentTab !== 'harmonic' || !e.touches || e.touches.length === 0) return;
+      var pos = getCanvasPos(e.touches[0]);
+      var midX = canvas.width / 2;
+      var midY = canvas.height / 2 - 40;
+      var blockX = midX + harmX * 45;
+      if (pos.x >= blockX - 30 && pos.x <= blockX + 30 && pos.y >= midY - 30 && pos.y <= midY + 30) {
+        isDraggingBlock = true;
+        harmV = 0;
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchmove', function(e) {
+      if (!isDraggingBlock || currentTab !== 'harmonic' || !e.touches || e.touches.length === 0) return;
+      var pos = getCanvasPos(e.touches[0]);
+      var midX = canvas.width / 2;
+      harmX = (pos.x - midX) / 45;
+      harmX = Math.max(-5, Math.min(5, harmX));
+      harmV = 0;
+      harmTimeHistory.push(harmX);
+      if (harmTimeHistory.length > 300) harmTimeHistory.shift();
+    }, { passive: true });
+
+    window.addEventListener('touchend', function() {
+      if (isDraggingBlock) {
+        isDraggingBlock = false;
+        harmRunning = true;
+      }
+    });
+
+    resizeCanvas();
+    updateProjectile();
+    fireProjectile();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

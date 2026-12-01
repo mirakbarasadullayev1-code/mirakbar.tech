@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEM Workbench &amp; Interactive Labs — Mirakbar Asadullayev</title>
+  <meta name="description" content="Interactive Linear Algebra, Calculus, Precalculus, and Physics Mechanics laboratories built for Year 1 CS study at HITSZ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <style>
+    .workbench-shell {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 20px;
+      padding: 26px 0 56px;
+      align-items: start;
+    }
+    .lab-sidebar {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      position: sticky;
+      top: 84px;
+    }
+    .lab-nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      margin-bottom: 6px;
+      transition: all 0.14s ease;
+    }
+    .lab-nav-btn:hover {
+      background: var(--bg);
+      border-color: var(--border);
+    }
+    .lab-nav-btn.is-active {
+      background: var(--bg-soft-accent);
+      border-color: var(--accent);
+    }
+    .lab-nav-btn strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+    .lab-nav-btn span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+    .lab-stage {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .lab-stage-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .lab-iframe {
+      width: 100%;
+      height: 76vh;
+      min-height: 620px;
+      border: none;
+      display: block;
+      background: #0b0f19;
+    }
+    @media (max-width: 960px) {
+      .workbench-shell { grid-template-columns: 1fr; }
+      .lab-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">MA</span>
+        <span class="brand-text">
+          <span class="brand-name">Mirakbar Asadullayev</span>
+          <span class="brand-sub">/labs · Interactive STEM Suite</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="Subpage navigation">
+        <a href="/">← Home</a>
+        <a class="is-active" href="/labs/">Workbench</a>
+        <a href="/notes/">Notes</a>
+        <a href="/#learning">Learning</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-index" href="/">← Back to mirakbar.tech</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-index">Computational Instruments · 6 Offline-Ready HTML Labs</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(1.8rem,3.2vw,2.6rem);margin:6px 0 10px;">
+        Interactive STEM Workbench
+      </h1>
+      <p style="margin:0;color:var(--ink-secondary);max-width:68ch;">
+        Built to accompany HITSZ Year 1 Mathematics &amp; Physics coursework (<strong>MATH1001</strong>, <strong>MATH1002E</strong>, <strong>PHYS1001</strong>). Select any instrument on the left or launch it in its own tab.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="workbench-shell">
+      <aside class="lab-sidebar" aria-label="Available laboratories">
+        <div class="section-index" style="margin:2px 4px 10px;">Select Laboratory</div>
+        <div id="labSidebarList"></div>
+      </aside>
+
+      <section class="lab-stage" aria-label="Active laboratory viewport">
+        <div class="lab-stage-bar">
+          <div>
+            <span id="labTag" class="badge badge-accent">Linear Algebra</span>
+            <h2 id="labTitle" style="font-family:var(--font-display);font-size:1.15rem;margin:6px 0 2px;">Matrix Computation Laboratory</h2>
+            <p id="labDesc" style="margin:0;font-size:0.84rem;color:var(--ink-secondary);"></p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <a id="labOpenRaw" class="btn btn-primary" style="padding:8px 14px;font-size:0.82rem;" href="/labs/apps/matrix-laboratory.html" target="_blank" rel="noopener">Open Fullscreen ↗</a>
+          </div>
+        </div>
+        <iframe id="labFrame" class="lab-iframe" title="Interactive STEM Laboratory" src="/labs/apps/matrix-laboratory.html"></iframe>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Mirakbar Asadullayev</strong> · Harbin Institute of Technology, Shenzhen</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/notes/">Notes</a>
+        <a href="/#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const labs = [
+        {
+          id: "matrix-laboratory",
+          tag: "MATH1002E · Exact Engine",
+          title: "Matrix Computation Laboratory",
+          desc: "Arbitrary-dimension matrix multiplication, LU factorization, elimination matrices, exact fraction mode & Gauss-Jordan RREF.",
+          src: "/labs/apps/matrix-laboratory.html"
+        },
+        {
+          id: "vector-matrix-visualizer",
+          tag: "Linear Combinations",
+          title: "Vector & Matrix Visualizer",
+          desc: "Interactive 2D linear combination simulator (c₁v₁ + c₂v₂), dynamic basis span grid & multi-dimensional projections.",
+          src: "/labs/apps/vector-matrix-visualizer.html"
+        },
+        {
+          id: "matrix-systems-workbench",
+          tag: "Gaussian & Eigen",
+          title: "Matrix & Linear Systems Workbench",
+          desc: "Step-by-step Gaussian/Gauss-Jordan solver, det(A) area scaling, matrix inversion & eigenvalue explorer.",
+          src: "/labs/apps/matrix-systems-workbench.html"
+        },
+        {
+          id: "calculus-riemann-lab",
+          tag: "Stewart Calculus",
+          title: "Calculus & Riemann Laboratory",
+          desc: "Left, Right, Midpoint, Trapezoidal & Simpson numerical integration with error tracking and tangent/concavity scanner.",
+          src: "/labs/apps/calculus-riemann-lab.html"
+        },
+        {
+          id: "precalculus-function-studio",
+          tag: "Analysis Prep",
+          title: "Precalculus & Function Studio",
+          desc: "Real-time a·f(b(x−h))+k function transformations, trigonometric unit circle tracker & secant-to-tangent limits.",
+          src: "/labs/apps/precalculus-function-studio.html"
+        },
+        {
+          id: "physics-mechanics-sandbox",
+          tag: "PHYS1001 · Mechanics",
+          title: "Physics Mechanics Sandbox",
+          desc: "2D ballistic trajectory with air drag & kinetic/potential energy charts, plus a damped harmonic oscillator visualizer.",
+          src: "/labs/apps/physics-mechanics-sandbox.html"
+        }
+      ];
+
+      const listEl = document.getElementById("labSidebarList");
+      const frame = document.getElementById("labFrame");
+      const titleEl = document.getElementById("labTitle");
+      const descEl = document.getElementById("labDesc");
+      const tagEl = document.getElementById("labTag");
+      const rawLink = document.getElementById("labOpenRaw");
+
+      function selectLab(id, updateUrl = true) {
+        const lab = labs.find((l) => l.id === id) || labs[0];
+        frame.src = lab.src;
+        titleEl.textContent = lab.title;
+        descEl.textContent = lab.desc;
+        tagEl.textContent = lab.tag;
+        rawLink.href = lab.src;
+
+        listEl.querySelectorAll(".lab-nav-btn").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.getAttribute("data-lab-id") === lab.id);
+        });
+
+        if (updateUrl) {
+          const url = new URL(window.location.href);
+          url.searchParams.set("app", lab.id);
+          window.history.replaceState({}, "", url.toString());
+        }
+      }
+
+      listEl.innerHTML = labs
+        .map(
+          (l) => `
+        <button class="lab-nav-btn" type="button" data-lab-id="${l.id}">
+          <strong>${l.title}</strong>
+          <span>${l.tag}</span>
+        </button>
+      `
+        )
+        .join("");
+
+      listEl.querySelectorAll(".lab-nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => selectLab(btn.getAttribute("data-lab-id")));
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      selectLab(params.get("app") || "matrix-laboratory", false);
+    })();
+  </script>
+</body>
+</html>

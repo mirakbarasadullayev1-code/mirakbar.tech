@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vector & Matrix Visualizer — Линейная Алгебра</title>
+  <script src="../tailwindcss.min.js"></script>
+  <style>
+    /* Complete Standalone Offline Styles (No CDN required) */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    :root {
+      --bg-main: #0b0f19;
+      --bg-card: #111827;
+      --bg-elevated: #1e293b;
+      --border-color: #334155;
+      --accent-purple: #8b5cf6;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --accent-amber: #f59e0b;
+    }
+    body {
+      background-color: var(--bg-main);
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden;
+      padding: 1rem;
+      line-height: 1.5;
+    }
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    /* Layout & Flex / Grid Helpers */
+    .max-w-\[1600px\] { max-width: 1600px; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 768px) {
+      .md\:p-5 { padding: 1.25rem; }
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+
+    /* Padding & Margins */
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pl-2 { padding-left: 0.5rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+
+    /* Borders & Rounded */
+    .border { border: 1px solid var(--border-color); }
+    .border-b { border-bottom: 1px solid var(--border-color); }
+    .border-t { border-top: 1px solid var(--border-color); }
+    .border-l { border-left: 1px solid var(--border-color); }
+    .border-slate-700 { border-color: #334155; }
+    .border-slate-800 { border-color: #1e293b; }
+    .border-purple-700 { border-color: #7e22ce; }
+    .border-emerald-700 { border-color: #047857; }
+    .border-emerald-800 { border-color: #065f46; }
+    .border-rose-800 { border-color: #9f1239; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Colors & Backgrounds */
+    .bg-\[\#111827\] { background-color: #111827; }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-900\/80 { background-color: rgba(15, 23, 42, 0.8); }
+    .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+    .bg-indigo-600 { background-color: #4f46e5; }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-purple-900\/60 { background-color: rgba(88, 28, 135, 0.6); }
+    .bg-emerald-950 { background-color: #022c22; }
+    .bg-emerald-950\/40 { background-color: rgba(2, 44, 34, 0.4); }
+    .bg-rose-950\/40 { background-color: rgba(76, 5, 25, 0.4); }
+
+    /* Typography */
+    .text-white { color: #ffffff; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-indigo-400 { color: #818cf8; }
+    .text-purple-300 { color: #d8b4fe; }
+    .text-purple-400 { color: #c084fc; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-400 { color: #34d399; }
+    .text-rose-200 { color: #fecdd3; }
+    .text-rose-300 { color: #fda4af; }
+    .text-rose-400 { color: #fb7185; }
+    .text-cyan-400 { color: #22d3ee; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-amber-400 { color: #fbbf24; }
+
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .font-medium { font-weight: 500; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .uppercase { text-transform: uppercase; }
+
+    /* Sizing & Positioning */
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    #canvas-container { position: relative; width: 100%; height: 520px; min-height: 480px; }
+    #main-canvas { display: block; width: 100%; height: 100%; }
+    .w-10 { width: 2.5rem; }
+    .h-10 { height: 2.5rem; }
+    .w-12 { width: 3rem; }
+    .w-2 { width: 0.5rem; }
+    .h-2 { height: 0.5rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-\[520px\] { height: 520px; }
+    .max-h-\[360px\] { max-height: 360px; }
+    .overflow-y-auto { overflow-y: auto; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-hidden { overflow: hidden; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .bottom-3 { bottom: 0.75rem; }
+    .left-3 { left: 0.75rem; }
+    .top-3 { top: 0.75rem; }
+    .right-3 { right: 0.75rem; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-grab { cursor: grab; }
+    .active\:cursor-grabbing:active { cursor: grabbing; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+
+    /* Button hover & animations */
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease-in-out;
+    }
+    button:hover { filter: brightness(1.15); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5); }
+    .shadow-inner { box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.6); }
+
+    /* Matrix brackets */
+    .matrix-bracket {
+      display: inline-flex;
+      position: relative;
+      padding: 4px 10px;
+    }
+    .matrix-bracket::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 0; width: 5px;
+      border-left: 2px solid #94a3b8;
+      border-top: 2px solid #94a3b8;
+      border-bottom: 2px solid #94a3b8;
+      border-radius: 4px 0 0 4px;
+    }
+    .matrix-bracket::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; right: 0; width: 5px;
+      border-right: 2px solid #94a3b8;
+      border-top: 2px solid #94a3b8;
+      border-bottom: 2px solid #94a3b8;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* Tabs & Operations Controls */
+    .tab-btn {
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #94a3b8;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: #334155;
+      color: #f8fafc;
+    }
+    .tab-btn.active {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #6366f1;
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.35);
+    }
+    .op-stat-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .op-stat-card:hover {
+      border-color: #334155;
+    }
+  </style>
+</head>
+<body class="p-3 md:p-5">
+
+  <div class="max-w-[1600px] mx-auto space-y-4">
+
+    <!-- TOP CONTROL BAR -->
+    <header class="bg-[#111827] border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-purple-500/20 font-bold text-lg">
+          📐
+        </div>
+        <div>
+          <h1 class="text-xl font-bold text-white flex items-center gap-2">
+            Векторный & Матричный Визуализатор
+            <span class="text-xs px-2 py-0.5 rounded-full bg-purple-900/60 text-purple-300 border border-purple-700">MATH1002E</span>
+          </h1>
+          <p class="text-xs text-slate-400">Интерактивное исследование векторов, матриц, линейных комбинаций и ранга</p>
+        </div>
+      </div>
+
+      <!-- Dimension Selector -->
+      <div class="flex items-center gap-3 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800">
+        <span class="text-xs font-semibold text-slate-400 pl-2">Размерность:</span>
+        <button id="btn-dim-2d" class="px-3 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow transition-all hover:brightness-110">2D (ℝ²)</button>
+        <button id="btn-dim-3d" class="px-3 py-1 text-xs font-bold rounded-lg bg-slate-800 text-slate-300 transition-all hover:bg-slate-700">3D (ℝ³)</button>
+        <button id="btn-dim-4d" class="px-3 py-1 text-xs font-bold rounded-lg bg-slate-800 text-slate-300 transition-all hover:bg-slate-700">4D (ℝ⁴)</button>
+        
+        <div class="flex items-center gap-1 pl-2 border-l border-slate-700">
+          <span class="text-xs text-slate-400">N =</span>
+          <input type="number" id="input-dim-custom" min="2" max="8" value="2" class="w-12 bg-slate-800 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-center text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+      </div>
+
+      <!-- Quick Presets -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs text-slate-400 font-medium">Пресеты:</span>
+        <button id="preset-basis" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Базис (i, j)</button>
+        <button id="preset-add" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Сложение (u+v)</button>
+        <button id="preset-dependent" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Линейно Зависимые</button>
+        <button id="preset-random" class="text-xs px-2.5 py-1 rounded-lg bg-purple-900/40 hover:bg-purple-800/60 text-purple-200 border border-purple-700 transition">🎲 Случайные</button>
+        <button onclick="document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()" class="text-xs px-2.5 py-1 rounded-lg bg-indigo-900/40 hover:bg-indigo-800/60 text-indigo-200 border border-indigo-700 transition">⛶ Fullscreen</button>
+      </div>
+    </header>
+
+    <!-- MAIN GRID (LEFT PANEL CONTROLS + CENTER CANVAS) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+      <!-- LEFT COLUMN: VECTORS & MATRIX (4 Cols) -->
+      <div class="lg:col-span-4 space-y-4">
+
+        <!-- 1. VECTORS PANEL -->
+        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-white">Векторы</span>
+              <span id="vector-count-badge" class="text-xs px-2 py-0.2 rounded-full bg-slate-800 text-slate-300 font-mono">2 вектора</span>
+            </div>
+            <button id="btn-add-vector" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 shadow transition">
+              <span>+</span> Добавить вектор
+            </button>
+          </div>
+
+          <!-- Dynamic Vector Cards List -->
+          <div id="vector-cards-container" class="space-y-3 max-h-[360px] overflow-y-auto pr-1">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- 2. MATRIX VIEW A = [v1 | v2 | ... ] -->
+        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div>
+              <h2 class="text-sm font-bold text-white flex items-center gap-2">
+                Матрица Векторов 
+                <span class="font-mono text-purple-400">A = [v₁ | v₂ | … | vₖ]</span>
+              </h2>
+              <p id="matrix-sub-label" class="text-[11px] text-slate-400">Векторы как столбцы матрицы (Column Space)</p>
+            </div>
+            <button id="btn-toggle-row-col" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
+              Столбцы ⇄ Строки
+            </button>
+          </div>
+
+          <!-- Formatted Matrix Display -->
+          <div class="flex items-center justify-center p-3 bg-slate-900/80 rounded-xl border border-slate-800/80 overflow-x-auto">
+            <div class="text-center font-mono">
+              <div class="text-xs text-slate-400 mb-1" id="matrix-dim-label">Размер: 2 × 2</div>
+              <div class="matrix-bracket" id="matrix-display-box">
+                <!-- Matrix elements populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Matrix Properties (Rank, Det, Independence) -->
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800 flex flex-col justify-between">
+              <span class="text-slate-400 font-medium">Ранг матрицы (Rank):</span>
+              <div class="flex items-baseline gap-1 mt-1">
+                <span id="prop-rank" class="text-lg font-bold text-white font-mono">2</span>
+                <span id="prop-rank-sub" class="text-[10px] text-slate-400">полный ранг</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800 flex flex-col justify-between">
+              <span class="text-slate-400 font-medium">Определитель (Det):</span>
+              <div class="flex items-baseline gap-1 mt-1">
+                <span id="prop-det" class="text-lg font-bold text-indigo-400 font-mono">1.00</span>
+                <span id="prop-det-sub" class="text-[10px] text-slate-400">площадь = 1.0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Linear Independence Badge -->
+          <div id="badge-independence" class="p-2.5 rounded-xl border flex items-center gap-2 text-xs font-semibold bg-emerald-950/40 border-emerald-800 text-emerald-300">
+            <span>🟢</span>
+            <div>
+              <div class="font-bold">Линейно Независимы</div>
+              <div class="text-[10px] font-normal text-slate-400">Ни один вектор нельзя выразить через комбинацию других.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. LINEAR COMBINATION & SPAN -->
+        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <h3 class="text-sm font-bold text-white">Линейная Комбинация (c₁v₁ + c₂v₂)</h3>
+            <label class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" id="chk-show-combination" checked class="rounded bg-slate-800 border-slate-700 text-indigo-600 focus:ring-0" />
+              <span>Показать w</span>
+            </label>
+          </div>
+
+          <div id="combination-sliders-container" class="space-y-2">
+            <!-- Dynamic coefficient sliders for c1, c2, ... -->
+          </div>
+
+          <div class="flex items-center justify-between pt-1 border-t border-slate-800 text-xs text-slate-400">
+            <span id="combination-formula" class="font-mono text-amber-300">w = 1.0·v₁ + 1.0·v₂</span>
+            <label class="flex items-center gap-1 cursor-pointer hover:text-white">
+              <input type="checkbox" id="chk-show-span" class="rounded bg-slate-800 border-slate-700 text-purple-600 focus:ring-0" />
+              <span>Оболочка (Span)</span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: INTERACTIVE CANVAS & ANALYSIS (8 Cols) -->
+      <div class="lg:col-span-8 space-y-4">
+
+        <!-- 1. CANVAS CONTAINER -->
+        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
+          <!-- Canvas Top Toolbar -->
+          <div class="flex items-center justify-between flex-wrap gap-2 text-xs">
+            <div class="flex items-center gap-3">
+              <span class="font-bold text-white flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Холст Визуализации
+              </span>
+              <span id="canvas-mode-indicator" class="text-slate-400">Режим: 2D Плоскость (Drag to move heads)</span>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <label class="flex items-center gap-1 text-slate-300 cursor-pointer text-xs">
+                <input type="checkbox" id="chk-parallelogram" checked class="rounded bg-slate-800 border-slate-700 text-indigo-600" />
+                <span>Параллелограмм</span>
+              </label>
+              <label class="flex items-center gap-1 text-slate-300 cursor-pointer text-xs">
+                <input type="checkbox" id="chk-draw-diff" checked class="rounded bg-slate-800 border-slate-700 text-rose-500" />
+                <span class="text-rose-400">Разность (u−v)</span>
+              </label>
+              <label class="flex items-center gap-1 text-slate-300 cursor-pointer text-xs">
+                <input type="checkbox" id="chk-draw-sum" class="rounded bg-slate-800 border-slate-700 text-amber-500" />
+                <span class="text-amber-400">Сумма (u+v)</span>
+              </label>
+              <label class="flex items-center gap-1 text-slate-300 cursor-pointer text-xs">
+                <input type="checkbox" id="chk-draw-proj" class="rounded bg-slate-800 border-slate-700 text-cyan-500" />
+                <span class="text-cyan-400">Проекция</span>
+              </label>
+              <label class="flex items-center gap-1 text-slate-300 cursor-pointer text-xs">
+                <input type="checkbox" id="chk-grid" checked class="rounded bg-slate-800 border-slate-700 text-indigo-600" />
+                <span>Сетка</span>
+              </label>
+              <label class="flex items-center gap-1 text-slate-300 cursor-pointer text-xs">
+                <input type="checkbox" id="chk-projections" checked class="rounded bg-slate-800 border-slate-700 text-indigo-600" />
+                <span>Проекции на оси</span>
+              </label>
+              <button id="btn-reset-view" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs">
+                ↺ Сброс камеры
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Interactive Canvas -->
+          <div id="canvas-container" class="relative w-full h-[520px] rounded-xl overflow-hidden bg-gradient-to-b from-[#090d16] to-[#0f172a] border border-slate-800 shadow-inner">
+            <canvas id="main-canvas" style="display: block; width: 100%; height: 100%;" class="cursor-grab active:cursor-grabbing block"></canvas>
+
+            <!-- 3D Hints Overlay -->
+            <div id="overlay-3d-hint" style="display: none;" class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur border border-slate-800 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-400 pointer-events-none flex items-center gap-2">
+              <span>🖱️ <b>Левый клик + Drag:</b> Вращение 3D сцены</span>
+              <span>•</span>
+              <span><b>Колесико:</b> Масштаб</span>
+            </div>
+
+            <!-- Coordinate Readout under Mouse -->
+            <div id="mouse-coords" class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur border border-slate-800 rounded-lg px-2.5 py-1 text-[11px] font-mono text-slate-300 pointer-events-none">
+              x: 0.0, y: 0.0
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. VECTOR OPERATIONS HUB (Comprehensive Math Operations) -->
+        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-800 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-white flex items-center gap-1.5">
+                <span class="text-amber-400">⚡</span> Операции над векторами
+              </span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-950 border border-indigo-700 text-indigo-300 font-mono">Разность, Скалярное умножение, Проекции</span>
+            </div>
+            <!-- Tab buttons -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button class="tab-btn active" data-tab="sub_add">➖ Разность & Сложение</button>
+              <button class="tab-btn" data-tab="scalar">✖️ Умножение на скаляр & Нормализация</button>
+              <button class="tab-btn" data-tab="dot">📐 Скалярное произв. & Угол</button>
+              <button class="tab-btn" data-tab="proj">📏 Проекция вектора</button>
+              <button class="tab-btn" data-tab="cross">🧊 Векторное (3D)</button>
+              <button class="tab-btn" data-tab="parallelogram">⚖️ Тождество параллелограмма</button>
+            </div>
+          </div>
+
+          <!-- TAB 1: SUBTRACTION & ADDITION -->
+          <div id="panel-tab-sub_add" class="tab-panel space-y-3">
+            <div class="flex items-center gap-3 flex-wrap text-xs bg-slate-900/90 p-2 rounded-xl border border-slate-800">
+              <div class="flex items-center gap-1.5">
+                <span class="text-slate-400 font-semibold">Вектор u:</span>
+                <select id="select-op-u" class="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-white font-mono text-xs"></select>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-slate-400 font-semibold">Вектор v:</span>
+                <select id="select-op-v" class="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-white font-mono text-xs"></select>
+              </div>
+              <button id="btn-swap-uv" class="px-2 py-0.5 text-xs rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
+                u ⇄ v
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Subtraction Card (u - v) -->
+              <div class="op-stat-card space-y-2 border-rose-900/40 bg-gradient-to-br from-rose-950/20 to-slate-900/90">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-rose-400 flex items-center gap-1">
+                    <span>➖</span> Разность векторов (u − v)
+                  </span>
+                  <span class="text-[10px] text-slate-400 font-mono">d = u − v</span>
+                </div>
+                <div class="p-2 bg-slate-950/60 rounded-lg border border-slate-800 font-mono text-xs flex items-center justify-between">
+                  <span class="text-slate-400">Координаты:</span>
+                  <span id="res-diff-coords" class="text-rose-300 font-bold">(0.0, 0.0)</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-300">
+                  <span>Длина разности: <b id="res-diff-norm" class="text-rose-400 font-mono">0.00</b></span>
+                  <span class="text-[10px] text-slate-400">(= расстояние между концами)</span>
+                </div>
+                <div class="flex items-center justify-between pt-1 border-t border-slate-800/80 gap-2">
+                  <label class="text-[10px] text-slate-300 flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" id="chk-draw-diff-box" checked class="rounded bg-slate-800 border-slate-700 text-rose-500" />
+                    <span>На холст (из 0)</span>
+                  </label>
+                  <label class="text-[10px] text-slate-300 flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" id="chk-draw-diff-diag-box" checked class="rounded bg-slate-800 border-slate-700 text-rose-500" />
+                    <span>Диагональ (от v к u)</span>
+                  </label>
+                  <button id="btn-add-diff-vec" class="px-2 py-1 text-[11px] rounded bg-rose-600/80 hover:bg-rose-500 text-white font-medium shadow transition">
+                    + В список
+                  </button>
+                </div>
+              </div>
+
+              <!-- Addition Card (u + v) -->
+              <div class="op-stat-card space-y-2 border-indigo-900/40 bg-gradient-to-br from-indigo-950/20 to-slate-900/90">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-indigo-400 flex items-center gap-1">
+                    <span>➕</span> Сложение векторов (u + v)
+                  </span>
+                  <span class="text-[10px] text-slate-400 font-mono">s = u + v</span>
+                </div>
+                <div class="p-2 bg-slate-950/60 rounded-lg border border-slate-800 font-mono text-xs flex items-center justify-between">
+                  <span class="text-slate-400">Координаты:</span>
+                  <span id="res-sum-coords" class="text-indigo-300 font-bold">(0.0, 0.0)</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-300">
+                  <span>Длина суммы: <b id="res-sum-norm" class="text-indigo-400 font-mono">0.00</b></span>
+                  <span class="text-[10px] text-slate-400">(= главная диагональ)</span>
+                </div>
+                <div class="flex items-center justify-between pt-1 border-t border-slate-800/80 gap-2">
+                  <label class="text-[10px] text-slate-300 flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" id="chk-draw-sum-box" class="rounded bg-slate-800 border-slate-700 text-indigo-500" />
+                    <span>На холст (из 0)</span>
+                  </label>
+                  <button id="btn-add-sum-vec" class="px-2 py-1 text-[11px] rounded bg-indigo-600/80 hover:bg-indigo-500 text-white font-medium shadow transition">
+                    + В список
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: SCALAR MULTIPLICATION & NORMALIZATION -->
+          <div id="panel-tab-scalar" class="tab-panel space-y-3" style="display: none;">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <div class="md:col-span-5 op-stat-card space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-white">Выбор вектора и коэффициента k</span>
+                  <span class="text-[10px] text-amber-400 font-mono">k · v</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-400">Вектор v:</span>
+                  <select id="select-scalar-v" class="flex-1 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-white text-xs font-mono"></select>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-slate-400">Множитель k:</span>
+                    <input type="number" id="input-scalar-k" step="0.1" value="2.0" class="w-16 bg-slate-800 border border-slate-700 rounded px-1.5 py-0.5 text-center text-amber-300 font-mono font-bold text-xs" />
+                  </div>
+                  <input type="range" id="slider-scalar-k" min="-4" max="4" step="0.1" value="2.0" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-400" />
+                </div>
+                <!-- Quick Scalar Buttons -->
+                <div class="flex items-center gap-1.5 flex-wrap pt-1">
+                  <button id="btn-scalar-unit" class="text-[10px] px-2 py-1 rounded bg-indigo-900/60 hover:bg-indigo-800 text-indigo-200 border border-indigo-700 font-semibold" title="Сделать вектор единичным (норма = 1.0)">
+                    🎯 Нормализовать v̂ (длина=1)
+                  </button>
+                  <button id="btn-scalar-inv" class="text-[10px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-mono">
+                    k = -1 (−v)
+                  </button>
+                  <button id="btn-scalar-double" class="text-[10px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-mono">
+                    k = 2
+                  </button>
+                  <button id="btn-scalar-half" class="text-[10px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-mono">
+                    k = 0.5
+                  </button>
+                </div>
+              </div>
+
+              <div class="md:col-span-7 op-stat-card space-y-2.5 bg-gradient-to-br from-amber-950/20 to-slate-900/90 border-amber-900/40 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-amber-300">Результат умножения на скаляр</span>
+                    <label class="text-[10px] text-slate-300 flex items-center gap-1 cursor-pointer">
+                      <input type="checkbox" id="chk-draw-scaled-box" checked class="rounded bg-slate-800 border-slate-700 text-amber-500" />
+                      <span>Показать на холсте</span>
+                    </label>
+                  </div>
+                  <div class="mt-2 p-2 bg-slate-950/60 rounded-lg border border-slate-800 font-mono text-xs space-y-1">
+                    <div class="flex justify-between">
+                      <span class="text-slate-400">Исходный v:</span>
+                      <span id="res-scalar-orig" class="text-slate-200">(0.0, 0.0) [||v|| = 0.00]</span>
+                    </div>
+                    <div class="flex justify-between border-t border-slate-800/80 pt-1">
+                      <span class="text-amber-400 font-bold">k · v:</span>
+                      <span id="res-scalar-coords" class="text-amber-300 font-bold">(0.0, 0.0) [||kv|| = 0.00]</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <button id="btn-apply-scalar-self" class="px-2.5 py-1 text-xs rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                    💾 Применить к v
+                  </button>
+                  <button id="btn-add-scaled-vec" class="px-2.5 py-1 text-xs rounded bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold shadow transition">
+                    + Добавить как новый вектор
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: DOT PRODUCT & ANGLE -->
+          <div id="panel-tab-dot" class="tab-panel space-y-3" style="display: none;">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="op-stat-card space-y-2">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-xs font-bold text-white">Выбор векторов для u · v</h4>
+                  <span class="text-[10px] text-slate-400 font-mono">u · v = ||u|| ||v|| cos(θ)</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs pt-1">
+                  <select id="select-dot-u" class="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-white font-mono text-xs"></select>
+                  <span class="text-slate-400 font-bold">·</span>
+                  <select id="select-dot-v" class="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-white font-mono text-xs"></select>
+                  <span class="text-slate-400 font-bold">=</span>
+                  <span id="res-dot-val" class="text-base font-bold text-emerald-400 font-mono">0.00</span>
+                </div>
+                <div class="p-2 bg-slate-950/60 rounded-lg border border-slate-800 text-[11px] font-mono text-slate-300 space-y-0.5">
+                  <div class="flex justify-between"><span>||u||:</span> <span id="res-dot-mag-u" class="text-white">0.00</span></div>
+                  <div class="flex justify-between"><span>||v||:</span> <span id="res-dot-mag-v" class="text-white">0.00</span></div>
+                  <div class="flex justify-between"><span>cos(θ):</span> <span id="res-dot-cos" class="text-indigo-400 font-bold">0.00</span></div>
+                </div>
+              </div>
+
+              <div class="op-stat-card space-y-2 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-bold text-white">Геометрический Угол (θ)</h4>
+                    <span id="res-dot-orthogonal" class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700 text-emerald-300 text-[10px] font-bold">Ортогональны ⊥</span>
+                  </div>
+                  <div class="mt-2 text-center py-2 bg-slate-950/60 rounded-lg border border-slate-800">
+                    <div id="res-dot-angle-deg" class="text-2xl font-bold font-mono text-emerald-400">90.0°</div>
+                    <div id="res-dot-angle-rad" class="text-xs text-slate-400 font-mono">1.57 rad</div>
+                  </div>
+                </div>
+                <div id="res-dot-desc" class="text-[11px] text-slate-300 bg-slate-900 p-2 rounded border border-slate-800">
+                  Векторы образуют прямой угол (90°).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: VECTOR PROJECTION -->
+          <div id="panel-tab-proj" class="tab-panel space-y-3" style="display: none;">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <div class="md:col-span-5 op-stat-card space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-cyan-300">Проекция вектора u на v</span>
+                  <span class="text-[10px] text-slate-400 font-mono">proj_v(u)</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="text-slate-400">Проецируемый u:</span>
+                  <select id="select-proj-u" class="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-white font-mono text-xs flex-1"></select>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="text-slate-400">На направление v:</span>
+                  <select id="select-proj-v" class="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-white font-mono text-xs flex-1"></select>
+                </div>
+                <label class="text-[10px] text-slate-300 flex items-center gap-1 cursor-pointer pt-1">
+                  <input type="checkbox" id="chk-draw-proj-box" checked class="rounded bg-slate-800 border-slate-700 text-cyan-500" />
+                  <span>Показать проекцию и перпендикулярную высоту на холсте</span>
+                </label>
+              </div>
+
+              <div class="md:col-span-7 op-stat-card space-y-2 bg-gradient-to-br from-cyan-950/20 to-slate-900/90 border-cyan-900/40 flex flex-col justify-between">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-white">Разложение: u = p + u^⊥ (Грам-Шмидт)</span>
+                    <span class="text-[10px] text-cyan-400 font-mono">p · u^⊥ = 0</span>
+                  </div>
+                  <div class="p-2 bg-slate-950/60 rounded-lg border border-slate-800 text-xs font-mono space-y-1">
+                    <div class="flex justify-between">
+                      <span class="text-cyan-400 font-bold">Проекция p:</span>
+                      <span id="res-proj-p-coords" class="text-cyan-300">(0.0, 0.0) [||p|| = 0.00]</span>
+                    </div>
+                    <div class="flex justify-between border-t border-slate-800/80 pt-1">
+                      <span class="text-slate-400">Орто-остаток u^⊥:</span>
+                      <span id="res-proj-perp-coords" class="text-slate-300">(0.0, 0.0)</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex justify-end pt-1">
+                  <button id="btn-add-proj-vec" class="px-2.5 py-1 text-xs rounded bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-bold shadow transition">
+                    + Добавить проекцию как вектор
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: CROSS PRODUCT (3D) -->
+          <div id="panel-tab-cross" class="tab-panel space-y-3" style="display: none;">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="op-stat-card space-y-2 border-purple-900/40 bg-gradient-to-br from-purple-950/20 to-slate-900/90">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-xs font-bold text-purple-300">Векторное произведение (u × v)</h4>
+                  <span class="text-[10px] text-slate-400 font-mono">перпендикуляр к u и v</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs pt-1">
+                  <select id="select-cross-u" class="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-white text-xs font-mono"></select>
+                  <span class="text-slate-400 font-bold">×</span>
+                  <select id="select-cross-v" class="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-white text-xs font-mono"></select>
+                  <span class="text-slate-400 font-bold">=</span>
+                  <span id="res-cross-val" class="text-xs font-bold text-purple-300 font-mono">(0.0, 0.0, 1.0)</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-300 pt-1 border-t border-slate-800">
+                  <span id="res-cross-area">Площадь параллелограмма: S = 1.00</span>
+                  <button id="btn-add-cross-vec" class="px-2 py-1 text-[11px] rounded bg-purple-600 hover:bg-purple-500 text-white font-medium transition">
+                    + В список
+                  </button>
+                </div>
+              </div>
+
+              <!-- Triple Product (3D) -->
+              <div class="op-stat-card space-y-2 border-slate-800">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-xs font-bold text-white">Смешанное произведение (u × v) · w</h4>
+                  <span class="text-[10px] text-slate-400 font-mono">Объем параллелепипеда</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs pt-1">
+                  <span class="text-slate-400">(u × v) ·</span>
+                  <select id="select-triple-w" class="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-white text-xs font-mono flex-1"></select>
+                  <span class="text-slate-400 font-bold">=</span>
+                  <span id="res-triple-val" class="text-xs font-bold text-amber-300 font-mono">1.00</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-300 pt-1 border-t border-slate-800">
+                  <span id="res-triple-vol">Объем V = 1.00</span>
+                  <span class="text-[10px] text-slate-400">(= |det [u v w]|)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 6: PARALLELOGRAM IDENTITY & DISTANCE -->
+          <div id="panel-tab-parallelogram" class="tab-panel space-y-3" style="display: none;">
+            <div class="op-stat-card space-y-2.5 bg-gradient-to-r from-slate-900 via-indigo-950/30 to-slate-900 border-indigo-900/40">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm">⚖️</span>
+                  <div>
+                    <h4 class="text-xs font-bold text-white">Тождество Параллелограмма (Homework 1 Question 4)</h4>
+                    <p class="text-[10px] text-slate-400">Сумма квадратов диагоналей равна сумме квадратов всех 4 сторон</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-950 border border-emerald-700 text-emerald-300 text-[10px] font-bold">||u+v||² + ||u−v||² = 2||u||² + 2||v||²</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs font-mono">
+                <div class="p-2.5 bg-slate-950/70 rounded-lg border border-slate-800 space-y-1">
+                  <div class="text-indigo-300 font-bold">Квадраты сторон:</div>
+                  <div class="text-[11px] text-slate-300 flex justify-between">
+                    <span>||u||² = <span id="para-u-sq">0.00</span></span>
+                    <span>||v||² = <span id="para-v-sq">0.00</span></span>
+                  </div>
+                  <div class="text-[11px] text-slate-200 border-t border-slate-800/80 pt-1 flex justify-between font-bold">
+                    <span>2||u||² + 2||v||² =</span>
+                    <span id="para-sides-sum" class="text-emerald-400">0.00</span>
+                  </div>
+                </div>
+
+                <div class="p-2.5 bg-slate-950/70 rounded-lg border border-slate-800 space-y-1">
+                  <div class="text-indigo-300 font-bold">Квадраты диагоналей:</div>
+                  <div class="text-[11px] text-slate-300 flex justify-between">
+                    <span>||u + v||² = <span id="para-sum-sq">0.00</span></span>
+                    <span>||u − v||² = <span id="para-diff-sq">0.00</span></span>
+                  </div>
+                  <div class="text-[11px] text-slate-200 border-t border-slate-800/80 pt-1 flex justify-between font-bold">
+                    <span>||u+v||² + ||u−v||² =</span>
+                    <span id="para-diags-sum" class="text-emerald-400">0.00</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-800/80">
+                <span class="text-slate-300">Расстояние между концами векторов: <b id="para-distance" class="text-white font-mono">0.00</b></span>
+                <span class="text-slate-300">Середина отрезка: <b id="para-midpoint" class="text-indigo-300 font-mono">(0.0, 0.0)</b></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 3. THEORY CHEAT SHEET FOR TOMORROW'S LECTURE -->
+        <div class="bg-gradient-to-r from-purple-950/40 via-slate-900/60 to-indigo-950/40 border border-purple-900/40 rounded-2xl p-4 text-xs space-y-2">
+          <div class="flex items-center gap-2 text-purple-300 font-bold">
+            <span>📚</span>
+            <span>Конспект к завтрашнему уроку (MATH1002E: Vectors & Matrix Linear Combinations)</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-slate-300 text-[11px] pt-1">
+            <div class="space-y-1">
+              <b class="text-white">1. Векторы и компоненты:</b>
+              <p>Вектор v в ℝⁿ имеет n вещественных компонентов. Сложение векторов покомпонентно: (u+v)ᵢ = uᵢ + vᵢ.</p>
+            </div>
+            <div class="space-y-1">
+              <b class="text-white">2. Матрица как столбцы:</b>
+              <p>Произведение A·x есть линейная комбинация столбцов матрицы A: A·x = x₁v₁ + x₂v₂ + ... + xₙvₙ.</p>
+            </div>
+            <div class="space-y-1">
+              <b class="text-white">3. Линейная независимость:</b>
+              <p>Столбцы независимы, если единственное решение c₁v₁ + ... + cₖvₖ = 0 — это все cᵢ = 0 (rank = k).</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // ==========================================
+    // VECTOR & MATRIX VISUALIZER APPLICATION
+    // Pure Vanilla JS + Canvas 2D/3D Math Engine
+    // ==========================================
+    (function() {
+      'use strict';
+
+      // 1. STATE DEFINITIONS
+      const state = {
+        dim: 2, // 2, 3, 4, ...
+        vectors: [
+          { id: 1, name: 'v₁', color: '#6366f1', coords: [3, 1], visible: true },
+          { id: 2, name: 'v₂', color: '#10b981', coords: [1, 3], visible: true }
+        ],
+        combination: {
+          show: true,
+          coeffs: [1.0, 1.0],
+          showSpan: false
+        },
+        display: {
+          showGrid: true,
+          showParallelogram: true,
+          showProjections: true,
+          showDiff: true,
+          showDiffDiag: true,
+          showSum: false,
+          showProj: false,
+          showScaled: false,
+          matrixAsRows: false
+        },
+        operations: {
+          activeTab: 'sub_add',
+          uIdx: 0,
+          vIdx: 1,
+          scalarVIdx: 0,
+          scalarK: 2.0,
+          projUIdx: 0,
+          projVIdx: 1,
+          dotUIdx: 0,
+          dotVIdx: 1,
+          crossUIdx: 0,
+          crossVIdx: 1,
+          tripleWIdx: 2
+        },
+        camera: {
+          // 2D Pan/Zoom
+          zoom2d: 38, // pixels per unit
+          panX: 0,
+          panY: 0,
+          // 3D Orbit Camera
+          rotX: 25 * Math.PI / 180,
+          rotY: -35 * Math.PI / 180,
+          zoom3d: 32,
+          distance: 400
+        },
+        mouse: {
+          isDragging: false,
+          lastX: 0,
+          lastY: 0,
+          draggedVectorIdx: -1
+        }
+      };
+
+      const PALETTE = [
+        '#6366f1', // Indigo
+        '#10b981', // Emerald
+        '#f43f5e', // Rose
+        '#06b6d4', // Cyan
+        '#f59e0b', // Amber
+        '#8b5cf6', // Purple
+        '#ec4899', // Pink
+        '#14b8a6'  // Teal
+      ];
+
+      // DOM Elements
+      const canvas = document.getElementById('main-canvas');
+      const ctx = canvas.getContext('2d');
+      const vectorCardsContainer = document.getElementById('vector-cards-container');
+      const vectorCountBadge = document.getElementById('vector-count-badge');
+      const matrixDisplayBox = document.getElementById('matrix-display-box');
+      const matrixDimLabel = document.getElementById('matrix-dim-label');
+      const propRank = document.getElementById('prop-rank');
+      const propRankSub = document.getElementById('prop-rank-sub');
+      const propDet = document.getElementById('prop-det');
+      const propDetSub = document.getElementById('prop-det-sub');
+      const badgeIndependence = document.getElementById('badge-independence');
+      const combinationSliders = document.getElementById('combination-sliders-container');
+      const combinationFormula = document.getElementById('combination-formula');
+      const chkShowCombination = document.getElementById('chk-show-combination');
+      const chkShowSpan = document.getElementById('chk-show-span');
+      const chkParallelogram = document.getElementById('chk-parallelogram');
+      const chkGrid = document.getElementById('chk-grid');
+      const chkProjections = document.getElementById('chk-projections');
+      const btnToggleRowCol = document.getElementById('btn-toggle-row-col');
+      const mouseCoords = document.getElementById('mouse-coords');
+      const overlay3dHint = document.getElementById('overlay-3d-hint');
+      const canvasModeIndicator = document.getElementById('canvas-mode-indicator');
+
+      // Canvas Toolbar Toggles
+      const chkDrawDiff = document.getElementById('chk-draw-diff');
+      const chkDrawSum = document.getElementById('chk-draw-sum');
+      const chkDrawProj = document.getElementById('chk-draw-proj');
+
+      // Operations Tab 1: Subtraction & Addition
+      const selectOpU = document.getElementById('select-op-u');
+      const selectOpV = document.getElementById('select-op-v');
+      const btnSwapUV = document.getElementById('btn-swap-uv');
+      const resDiffCoords = document.getElementById('res-diff-coords');
+      const resDiffNorm = document.getElementById('res-diff-norm');
+      const chkDrawDiffBox = document.getElementById('chk-draw-diff-box');
+      const chkDrawDiffDiagBox = document.getElementById('chk-draw-diff-diag-box');
+      const btnAddDiffVec = document.getElementById('btn-add-diff-vec');
+      const resSumCoords = document.getElementById('res-sum-coords');
+      const resSumNorm = document.getElementById('res-sum-norm');
+      const chkDrawSumBox = document.getElementById('chk-draw-sum-box');
+      const btnAddSumVec = document.getElementById('btn-add-sum-vec');
+
+      // Operations Tab 2: Scalar Multiplication
+      const selectScalarV = document.getElementById('select-scalar-v');
+      const inputScalarK = document.getElementById('input-scalar-k');
+      const sliderScalarK = document.getElementById('slider-scalar-k');
+      const btnScalarUnit = document.getElementById('btn-scalar-unit');
+      const btnScalarInv = document.getElementById('btn-scalar-inv');
+      const btnScalarDouble = document.getElementById('btn-scalar-double');
+      const btnScalarHalf = document.getElementById('btn-scalar-half');
+      const chkDrawScaledBox = document.getElementById('chk-draw-scaled-box');
+      const resScalarOrig = document.getElementById('res-scalar-orig');
+      const resScalarCoords = document.getElementById('res-scalar-coords');
+      const btnApplyScalarSelf = document.getElementById('btn-apply-scalar-self');
+      const btnAddScaledVec = document.getElementById('btn-add-scaled-vec');
+
+      // Operations Tab 3: Dot Product & Angle
+      const selectDotU = document.getElementById('select-dot-u');
+      const selectDotV = document.getElementById('select-dot-v');
+      const resDotVal = document.getElementById('res-dot-val');
+      const resDotMagU = document.getElementById('res-dot-mag-u');
+      const resDotMagV = document.getElementById('res-dot-mag-v');
+      const resDotCos = document.getElementById('res-dot-cos');
+      const resDotAngleDeg = document.getElementById('res-dot-angle-deg');
+      const resDotAngleRad = document.getElementById('res-dot-angle-rad');
+      const resDotOrthogonal = document.getElementById('res-dot-orthogonal');
+      const resDotDesc = document.getElementById('res-dot-desc');
+
+      // Operations Tab 4: Vector Projection
+      const selectProjU = document.getElementById('select-proj-u');
+      const selectProjV = document.getElementById('select-proj-v');
+      const chkDrawProjBox = document.getElementById('chk-draw-proj-box');
+      const resProjPCoords = document.getElementById('res-proj-p-coords');
+      const resProjPerpCoords = document.getElementById('res-proj-perp-coords');
+      const btnAddProjVec = document.getElementById('btn-add-proj-vec');
+
+      // Operations Tab 5: Cross Product & Triple Product
+      const selectCrossU = document.getElementById('select-cross-u');
+      const selectCrossV = document.getElementById('select-cross-v');
+      const resCrossVal = document.getElementById('res-cross-val');
+      const resCrossArea = document.getElementById('res-cross-area');
+      const btnAddCrossVec = document.getElementById('btn-add-cross-vec');
+      const selectTripleW = document.getElementById('select-triple-w');
+      const resTripleVal = document.getElementById('res-triple-val');
+      const resTripleVol = document.getElementById('res-triple-vol');
+
+      // Operations Tab 6: Parallelogram Identity
+      const paraUSq = document.getElementById('para-u-sq');
+      const paraVSq = document.getElementById('para-v-sq');
+      const paraSidesSum = document.getElementById('para-sides-sum');
+      const paraSumSq = document.getElementById('para-sum-sq');
+      const paraDiffSq = document.getElementById('para-diff-sq');
+      const paraDiagsSum = document.getElementById('para-diags-sum');
+      const paraDistance = document.getElementById('para-distance');
+      const paraMidpoint = document.getElementById('para-midpoint');
+
+      // 2. DIMENSION HANDLING
+      function setDimension(newDim) {
+        state.dim = Math.max(2, Math.min(8, newDim));
+
+        // Adjust coordinates for all vectors
+        state.vectors.forEach(v => {
+          while (v.coords.length < state.dim) {
+            v.coords.push(0);
+          }
+          if (v.coords.length > state.dim) {
+            v.coords = v.coords.slice(0, state.dim);
+          }
+        });
+
+        // Update UI buttons
+        document.getElementById('btn-dim-2d').className = (state.dim === 2) 
+          ? 'px-3 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow' 
+          : 'px-3 py-1 text-xs font-bold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700';
+        document.getElementById('btn-dim-3d').className = (state.dim === 3) 
+          ? 'px-3 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow' 
+          : 'px-3 py-1 text-xs font-bold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700';
+        document.getElementById('btn-dim-4d').className = (state.dim === 4) 
+          ? 'px-3 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow' 
+          : 'px-3 py-1 text-xs font-bold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700';
+        document.getElementById('input-dim-custom').value = state.dim;
+
+        if (state.dim >= 3) {
+          overlay3dHint.style.display = 'flex';
+          canvasModeIndicator.textContent = `Режим: 3D Пространство (Orbit Drag: вращение)`;
+        } else {
+          overlay3dHint.style.display = 'none';
+          canvasModeIndicator.textContent = `Режим: 2D Плоскость (Drag to move heads)`;
+        }
+
+        renderVectorCards();
+        renderCombinationControls();
+        updateMatrixView();
+        updateOperationsSelectors();
+        redraw();
+      }
+
+      // 3. VECTOR MANAGEMENT
+      function addVector() {
+        const idx = state.vectors.length + 1;
+        const color = PALETTE[(idx - 1) % PALETTE.length];
+        const newCoords = new Array(state.dim).fill(0);
+        
+        // Sensible default coordinates
+        if (state.dim >= 1) newCoords[0] = Math.floor(Math.random() * 6) - 2;
+        if (state.dim >= 2) newCoords[1] = Math.floor(Math.random() * 6) - 2;
+        if (state.dim >= 3) newCoords[2] = Math.floor(Math.random() * 4) + 1;
+
+        state.vectors.push({
+          id: Date.now(),
+          name: `v${idx}`,
+          color: color,
+          coords: newCoords,
+          visible: true
+        });
+
+        state.combination.coeffs.push(1.0);
+        renderVectorCards();
+        renderCombinationControls();
+        updateMatrixView();
+        updateOperationsSelectors();
+        redraw();
+      }
+
+      function removeVector(index) {
+        if (state.vectors.length <= 1) return; // Keep at least one
+        state.vectors.splice(index, 1);
+        state.combination.coeffs.splice(index, 1);
+        // Rename remaining
+        state.vectors.forEach((v, i) => v.name = `v${i+1}`);
+        renderVectorCards();
+        renderCombinationControls();
+        updateMatrixView();
+        updateOperationsSelectors();
+        redraw();
+      }
+
+      // 4. VECTOR CARDS UI
+      function renderVectorCards() {
+        vectorCountBadge.textContent = `${state.vectors.length} вектор${state.vectors.length === 1 ? '' : (state.vectors.length < 5 ? 'а' : 'ов')}`;
+        let html = '';
+
+        state.vectors.forEach((v, idx) => {
+          const mag = Math.sqrt(v.coords.reduce((sum, c) => sum + c*c, 0)).toFixed(2);
+          const compLabels = ['x', 'y', 'z', 'w', 'u', 'v', 's', 't'];
+
+          let inputsHtml = '';
+          for (let i = 0; i < state.dim; i++) {
+            const label = compLabels[i] || `x${i+1}`;
+            inputsHtml += `
+              <div class="flex items-center gap-1.5 flex-1 min-w-[70px]">
+                <span class="text-[10px] text-slate-400 font-mono uppercase">${label}:</span>
+                <input 
+                  type="number" 
+                  step="0.5" 
+                  value="${v.coords[i]}" 
+                  data-vidx="${idx}" 
+                  data-cidx="${i}"
+                  class="coord-input w-full bg-slate-900 border border-slate-700/80 rounded px-1.5 py-0.5 text-xs text-white font-mono focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+            `;
+          }
+
+          html += `
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 space-y-2 hover:border-slate-700 transition">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-3.5 h-3.5 rounded-full inline-block" style="background-color: ${v.color}; box-shadow: 0 0 8px ${v.color}66;"></span>
+                  <span class="font-bold text-xs text-white font-mono">${v.name}</span>
+                  <span class="text-[10px] text-slate-400 font-mono">||v|| = ${mag}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <label class="text-[10px] text-slate-400 flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" ${v.visible ? 'checked' : ''} data-toggle-vis="${idx}" class="rounded bg-slate-800 border-slate-700 text-indigo-500" />
+                    <span>Вкл</span>
+                  </label>
+                  ${state.vectors.length > 1 ? `
+                    <button data-delete-vec="${idx}" class="text-slate-500 hover:text-rose-400 text-xs px-1" title="Удалить вектор">✕</button>
+                  ` : ''}
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${inputsHtml}
+              </div>
+            </div>
+          `;
+        });
+
+        vectorCardsContainer.innerHTML = html;
+
+        // Attach listeners to input fields
+        vectorCardsContainer.querySelectorAll('.coord-input').forEach(inp => {
+          inp.addEventListener('input', (e) => {
+            const vIdx = parseInt(e.target.dataset.vidx);
+            const cIdx = parseInt(e.target.dataset.cidx);
+            const val = parseFloat(e.target.value) || 0;
+            state.vectors[vIdx].coords[cIdx] = val;
+            updateMatrixView();
+            updateAllOperations();
+            redraw();
+          });
+        });
+
+        vectorCardsContainer.querySelectorAll('[data-toggle-vis]').forEach(chk => {
+          chk.addEventListener('change', (e) => {
+            const idx = parseInt(e.target.dataset.toggleVis);
+            state.vectors[idx].visible = e.target.checked;
+            redraw();
+          });
+        });
+
+        vectorCardsContainer.querySelectorAll('[data-delete-vec]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const idx = parseInt(e.target.dataset.deleteVec);
+            removeVector(idx);
+          });
+        });
+      }
+
+      // 5. LINEAR COMBINATION CONTROLS
+      function renderCombinationControls() {
+        while (state.combination.coeffs.length < state.vectors.length) {
+          state.combination.coeffs.push(1.0);
+        }
+        if (state.combination.coeffs.length > state.vectors.length) {
+          state.combination.coeffs = state.combination.coeffs.slice(0, state.vectors.length);
+        }
+
+        let html = '';
+        state.vectors.forEach((v, idx) => {
+          const c = state.combination.coeffs[idx] !== undefined ? state.combination.coeffs[idx] : 1.0;
+          html += `
+            <div class="flex items-center gap-2 text-xs">
+              <span class="w-10 font-mono font-bold" style="color: ${v.color};">c${idx+1}:</span>
+              <input 
+                type="range" 
+                min="-3" 
+                max="3" 
+                step="0.1" 
+                value="${c}" 
+                data-coeff-slider="${idx}"
+                class="flex-1 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-400" 
+              />
+              <span class="w-10 text-right font-mono text-white text-[11px]" id="coeff-val-${idx}">${c.toFixed(1)}</span>
+            </div>
+          `;
+        });
+        combinationSliders.innerHTML = html;
+
+        combinationSliders.querySelectorAll('[data-coeff-slider]').forEach(slider => {
+          slider.addEventListener('input', (e) => {
+            const idx = parseInt(e.target.dataset.coeffSlider);
+            const val = parseFloat(e.target.value);
+            state.combination.coeffs[idx] = val;
+            document.getElementById(`coeff-val-${idx}`).textContent = val.toFixed(1);
+            updateCombinationFormula();
+            redraw();
+          });
+        });
+
+        updateCombinationFormula();
+      }
+
+      function updateCombinationFormula() {
+        const parts = state.vectors.map((v, i) => {
+          const c = state.combination.coeffs[i] || 0;
+          return `${c >= 0 ? '+' : ''}${c.toFixed(1)}·${v.name}`;
+        });
+        combinationFormula.textContent = `w = ` + parts.join(' ').replace(/^\+/, '');
+      }
+
+      // 6. MATRIX MATHEMATICS & PROPERTIES (Rank, Determinant, Independence)
+      function calculateMatrixProperties() {
+        const asRows = state.display.matrixAsRows;
+        const nRows = asRows ? state.vectors.length : state.dim;
+        const nCols = asRows ? state.dim : state.vectors.length;
+
+        // Build Matrix A (nRows x nCols)
+        const A = [];
+        for (let r = 0; r < nRows; r++) {
+          A[r] = [];
+          for (let c = 0; c < nCols; c++) {
+            A[r][c] = asRows 
+              ? (state.vectors[r].coords[c] || 0) 
+              : (state.vectors[c].coords[r] || 0);
+          }
+        }
+
+        // Rank via Gaussian Elimination
+        const rank = computeMatrixRank(A, nRows, nCols);
+
+        // Determinant if square
+        let det = null;
+        if (nRows === nCols) {
+          det = computeDeterminant(A, nRows);
+        }
+
+        // Linear Independence:
+        // Column vectors are linearly independent iff Rank(A) == Number of vectors
+        const numVecs = state.vectors.length;
+        const isIndependent = (rank === numVecs);
+
+        return { A, nRows, nCols, rank, det, isIndependent };
+      }
+
+      function computeMatrixRank(matrix, nRows, nCols) {
+        // Deep copy matrix
+        const M = matrix.map(row => [...row]);
+        let rank = 0;
+        const eps = 1e-7;
+
+        for (let col = 0; col < nCols && rank < nRows; col++) {
+          // Find pivot in current column
+          let pivotRow = rank;
+          while (pivotRow < nRows && Math.abs(M[pivotRow][col]) < eps) {
+            pivotRow++;
+          }
+          if (pivotRow === nRows) continue; // All zeroes in this column below
+
+          // Swap rows
+          const temp = M[rank];
+          M[rank] = M[pivotRow];
+          M[pivotRow] = temp;
+
+          // Eliminate rows below
+          for (let r = rank + 1; r < nRows; r++) {
+            const factor = M[r][col] / M[rank][col];
+            for (let c = col; c < nCols; c++) {
+              M[r][c] -= factor * M[rank][c];
+            }
+          }
+          rank++;
+        }
+        return rank;
+      }
+
+      function computeDeterminant(matrix, n) {
+        if (n === 1) return matrix[0][0];
+        if (n === 2) return matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0];
+        if (n === 3) {
+          return matrix[0][0] * (matrix[1][1] * matrix[2][2] - matrix[1][2] * matrix[2][1])
+               - matrix[0][1] * (matrix[1][0] * matrix[2][2] - matrix[1][2] * matrix[2][0])
+               + matrix[0][2] * (matrix[1][0] * matrix[2][1] - matrix[1][1] * matrix[2][0]);
+        }
+        // General LU decomposition determinant
+        const M = matrix.map(r => [...r]);
+        let det = 1.0;
+        const eps = 1e-9;
+        for (let i = 0; i < n; i++) {
+          let pivot = i;
+          for (let j = i + 1; j < n; j++) {
+            if (Math.abs(M[j][i]) > Math.abs(M[pivot][i])) pivot = j;
+          }
+          if (Math.abs(M[pivot][i]) < eps) return 0.0;
+          if (pivot !== i) {
+            const temp = M[i]; M[i] = M[pivot]; M[pivot] = temp;
+            det = -det;
+          }
+          det *= M[i][i];
+          for (let j = i + 1; j < n; j++) {
+            const factor = M[j][i] / M[i][i];
+            for (let k = i; k < n; k++) {
+              M[j][k] -= factor * M[i][k];
+            }
+          }
+        }
+        return det;
+      }
+
+      function updateMatrixView() {
+        const { A, nRows, nCols, rank, det, isIndependent } = calculateMatrixProperties();
+        const asRows = state.display.matrixAsRows;
+
+        // Render Matrix Table
+        matrixDimLabel.textContent = `Размерность: ${nRows} × ${nCols}`;
+        let matrixHtml = '<table class="border-separate border-spacing-x-2 border-spacing-y-1">';
+        for (let r = 0; r < nRows; r++) {
+          matrixHtml += '<tr>';
+          for (let c = 0; c < nCols; c++) {
+            const val = A[r][c];
+            const color = asRows ? (state.vectors[r] ? state.vectors[r].color : '#cbd5e1') : (state.vectors[c] ? state.vectors[c].color : '#cbd5e1');
+            matrixHtml += `<td class="font-mono text-xs px-1 text-center font-semibold" style="color: ${color};">${val.toFixed(val % 1 === 0 ? 0 : 1)}</td>`;
+          }
+          matrixHtml += '</tr>';
+        }
+        matrixHtml += '</table>';
+        matrixDisplayBox.innerHTML = matrixHtml;
+
+        // Rank Display
+        propRank.textContent = rank;
+        if (rank === Math.min(nRows, nCols)) {
+          propRankSub.textContent = 'полный ранг (full rank)';
+          propRankSub.className = 'text-[10px] text-emerald-400';
+        } else {
+          propRankSub.textContent = `дефицит ранга (-${Math.min(nRows, nCols) - rank})`;
+          propRankSub.className = 'text-[10px] text-rose-400';
+        }
+
+        // Determinant Display
+        if (det !== null) {
+          propDet.textContent = det.toFixed(2);
+          const absDet = Math.abs(det).toFixed(2);
+          const name = nRows === 2 ? 'площадь' : (nRows === 3 ? 'объем' : 'гиперобъем');
+          propDetSub.textContent = `${name} = ${absDet}`;
+          propDet.className = Math.abs(det) < 1e-4 ? 'text-lg font-bold text-rose-400 font-mono' : 'text-lg font-bold text-indigo-400 font-mono';
+        } else {
+          propDet.textContent = '—';
+          propDetSub.textContent = 'не квадратная';
+        }
+
+        // Independence Badge
+        if (isIndependent) {
+          badgeIndependence.className = 'p-2.5 rounded-xl border flex items-center gap-2 text-xs font-semibold bg-emerald-950/40 border-emerald-800 text-emerald-300';
+          badgeIndependence.innerHTML = `
+            <span class="text-base">🟢</span>
+            <div>
+              <div class="font-bold">Линейно Независимы (Linearly Independent)</div>
+              <div class="text-[10px] font-normal text-slate-400">Векторы покрывают пространство размерности ${rank}. Ни один вектор не лежит в плоскости других.</div>
+            </div>
+          `;
+        } else {
+          badgeIndependence.className = 'p-2.5 rounded-xl border flex items-center gap-2 text-xs font-semibold bg-rose-950/40 border-rose-800 text-rose-300';
+          badgeIndependence.innerHTML = `
+            <span class="text-base">🔴</span>
+            <div>
+              <div class="font-bold">Линейно Зависимы (Linearly Dependent!)</div>
+              <div class="text-[10px] font-normal text-rose-200">Присутствует избыточный вектор. Они схлопываются в подпространство меньшей размерности (${rank}D).</div>
+            </div>
+          `;
+        }
+
+        if (typeof updateAllOperations === 'function') {
+          updateAllOperations();
+        }
+      }
+
+      // 7. COMPREHENSIVE VECTOR OPERATIONS ENGINE
+      function updateOperationsSelectors() {
+        let opts = '';
+        state.vectors.forEach((v, i) => {
+          opts += `<option value="${i}">${v.name}</option>`;
+        });
+
+        const numVecs = state.vectors.length;
+        if (numVecs === 0) return;
+
+        // Clamp stored indices
+        state.operations.uIdx = Math.min(state.operations.uIdx, numVecs - 1);
+        state.operations.vIdx = Math.min(state.operations.vIdx, numVecs - 1);
+        if (state.operations.vIdx === state.operations.uIdx && numVecs > 1) {
+          state.operations.vIdx = (state.operations.uIdx + 1) % numVecs;
+        }
+        state.operations.scalarVIdx = Math.min(state.operations.scalarVIdx, numVecs - 1);
+        state.operations.projUIdx = Math.min(state.operations.projUIdx, numVecs - 1);
+        state.operations.projVIdx = Math.min(state.operations.projVIdx, numVecs - 1);
+        state.operations.dotUIdx = Math.min(state.operations.dotUIdx, numVecs - 1);
+        state.operations.dotVIdx = Math.min(state.operations.dotVIdx, numVecs - 1);
+        state.operations.crossUIdx = Math.min(state.operations.crossUIdx, numVecs - 1);
+        state.operations.crossVIdx = Math.min(state.operations.crossVIdx, numVecs - 1);
+        state.operations.tripleWIdx = Math.min(state.operations.tripleWIdx, numVecs - 1);
+
+        // Populate selects
+        if (selectOpU) { selectOpU.innerHTML = opts; selectOpU.value = state.operations.uIdx; }
+        if (selectOpV) { selectOpV.innerHTML = opts; selectOpV.value = state.operations.vIdx; }
+        if (selectScalarV) { selectScalarV.innerHTML = opts; selectScalarV.value = state.operations.scalarVIdx; }
+        if (selectDotU) { selectDotU.innerHTML = opts; selectDotU.value = state.operations.dotUIdx; }
+        if (selectDotV) { selectDotV.innerHTML = opts; selectDotV.value = state.operations.dotVIdx; }
+        if (selectProjU) { selectProjU.innerHTML = opts; selectProjU.value = state.operations.projUIdx; }
+        if (selectProjV) { selectProjV.innerHTML = opts; selectProjV.value = state.operations.projVIdx; }
+        if (selectCrossU) { selectCrossU.innerHTML = opts; selectCrossU.value = state.operations.crossUIdx; }
+        if (selectCrossV) { selectCrossV.innerHTML = opts; selectCrossV.value = state.operations.crossVIdx; }
+        if (selectTripleW) { selectTripleW.innerHTML = opts; selectTripleW.value = state.operations.tripleWIdx; }
+
+        updateAllOperations();
+      }
+
+      function updateAllOperations() {
+        updateSubAddCalculations();
+        updateScalarCalculations();
+        updateDotCalculations();
+        updateProjCalculations();
+        updateCrossCalculations();
+        updateParallelogramCalculations();
+      }
+
+      // 7a. Subtraction & Addition
+      function updateSubAddCalculations() {
+        if (!state.vectors.length) return;
+        const u = state.vectors[state.operations.uIdx] || state.vectors[0];
+        const v = state.vectors[state.operations.vIdx] || state.vectors[Math.min(1, state.vectors.length - 1)];
+        if (!u || !v) return;
+
+        const diffCoords = [];
+        const sumCoords = [];
+        let diffSq = 0;
+        let sumSq = 0;
+
+        for (let i = 0; i < state.dim; i++) {
+          const ui = u.coords[i] || 0;
+          const vi = v.coords[i] || 0;
+          const di = ui - vi;
+          const si = ui + vi;
+          diffCoords.push(di);
+          sumCoords.push(si);
+          diffSq += di * di;
+          sumSq += si * si;
+        }
+
+        const diffNorm = Math.sqrt(diffSq);
+        const sumNorm = Math.sqrt(sumSq);
+
+        if (resDiffCoords) resDiffCoords.textContent = `(${diffCoords.map(c => c.toFixed(1)).join(', ')})`;
+        if (resDiffNorm) resDiffNorm.textContent = diffNorm.toFixed(2);
+        if (resSumCoords) resSumCoords.textContent = `(${sumCoords.map(c => c.toFixed(1)).join(', ')})`;
+        if (resSumNorm) resSumNorm.textContent = sumNorm.toFixed(2);
+      }
+
+      // 7b. Scalar Multiplication
+      function updateScalarCalculations() {
+        if (!state.vectors.length) return;
+        const v = state.vectors[state.operations.scalarVIdx] || state.vectors[0];
+        if (!v) return;
+        const k = state.operations.scalarK;
+
+        let origSq = 0;
+        const scaledCoords = [];
+        for (let i = 0; i < state.dim; i++) {
+          const vi = v.coords[i] || 0;
+          origSq += vi * vi;
+          scaledCoords.push(vi * k);
+        }
+
+        const origNorm = Math.sqrt(origSq);
+        const scaledNorm = Math.abs(k) * origNorm;
+
+        if (resScalarOrig) resScalarOrig.textContent = `(${v.coords.map(c => c.toFixed(1)).join(', ')}) [||v|| = ${origNorm.toFixed(2)}]`;
+        if (resScalarCoords) resScalarCoords.textContent = `(${scaledCoords.map(c => c.toFixed(1)).join(', ')}) [||kv|| = ${scaledNorm.toFixed(2)}]`;
+        if (inputScalarK) inputScalarK.value = k.toFixed(1);
+        if (sliderScalarK) sliderScalarK.value = k;
+      }
+
+      // 7c. Dot Product & Angle
+      function updateDotCalculations() {
+        if (!state.vectors.length) return;
+        const u = state.vectors[state.operations.dotUIdx] || state.vectors[0];
+        const v = state.vectors[state.operations.dotVIdx] || state.vectors[Math.min(1, state.vectors.length - 1)];
+        if (!u || !v) return;
+
+        let dot = 0;
+        let magU = 0;
+        let magV = 0;
+        for (let i = 0; i < state.dim; i++) {
+          const ui = u.coords[i] || 0;
+          const vi = v.coords[i] || 0;
+          dot += ui * vi;
+          magU += ui * ui;
+          magV += vi * vi;
+        }
+        magU = Math.sqrt(magU);
+        magV = Math.sqrt(magV);
+
+        let cosTheta = (magU > 0 && magV > 0) ? Math.max(-1, Math.min(1, dot / (magU * magV))) : 1;
+        let rad = Math.acos(cosTheta);
+        let deg = rad * 180 / Math.PI;
+
+        if (resDotVal) resDotVal.textContent = dot.toFixed(2);
+        if (resDotMagU) resDotMagU.textContent = magU.toFixed(2);
+        if (resDotMagV) resDotMagV.textContent = magV.toFixed(2);
+        if (resDotCos) resDotCos.textContent = cosTheta.toFixed(3);
+        if (resDotAngleDeg) resDotAngleDeg.textContent = `${deg.toFixed(1)}°`;
+        if (resDotAngleRad) resDotAngleRad.textContent = `${rad.toFixed(2)} rad`;
+
+        if (Math.abs(dot) < 1e-4) {
+          if (resDotOrthogonal) {
+            resDotOrthogonal.style.display = 'inline-block';
+            resDotOrthogonal.className = 'px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700 text-emerald-300 text-[10px] font-bold';
+            resDotOrthogonal.textContent = 'Ортогональны ⊥';
+          }
+          if (resDotDesc) resDotDesc.textContent = 'Векторы взаимно перпендикулярны (угол θ = 90°, скалярное произведение u · v = 0).';
+        } else if (Math.abs(Math.abs(cosTheta) - 1) < 1e-4) {
+          if (resDotOrthogonal) {
+            resDotOrthogonal.style.display = 'inline-block';
+            resDotOrthogonal.className = 'px-2 py-0.5 rounded bg-indigo-950 border border-indigo-700 text-indigo-300 text-[10px] font-bold';
+            resDotOrthogonal.textContent = cosTheta > 0 ? 'Сонаправлены ∥' : 'Противоположны ∦';
+          }
+          if (resDotDesc) resDotDesc.textContent = cosTheta > 0 ? 'Векторы коллинеарны и сонаправлены (угол θ = 0°).' : 'Векторы коллинеарны и направлены в противоположные стороны (угол θ = 180°).';
+        } else if (dot > 0) {
+          if (resDotOrthogonal) {
+            resDotOrthogonal.style.display = 'inline-block';
+            resDotOrthogonal.className = 'px-2 py-0.5 rounded bg-amber-950 border border-amber-700 text-amber-300 text-[10px] font-bold';
+            resDotOrthogonal.textContent = 'Острый угол ∠';
+          }
+          if (resDotDesc) resDotDesc.textContent = `Векторы образуют острый угол (θ = ${deg.toFixed(1)}° < 90°, cos θ > 0).`;
+        } else {
+          if (resDotOrthogonal) {
+            resDotOrthogonal.style.display = 'inline-block';
+            resDotOrthogonal.className = 'px-2 py-0.5 rounded bg-purple-950 border border-purple-700 text-purple-300 text-[10px] font-bold';
+            resDotOrthogonal.textContent = 'Тупой угол ⦦';
+          }
+          if (resDotDesc) resDotDesc.textContent = `Векторы образуют тупой угол (θ = ${deg.toFixed(1)}° > 90°, cos θ < 0).`;
+        }
+      }
+
+      // 7d. Vector Projection (proj_v u)
+      function updateProjCalculations() {
+        if (!state.vectors.length) return;
+        const u = state.vectors[state.operations.projUIdx] || state.vectors[0];
+        const v = state.vectors[state.operations.projVIdx] || state.vectors[Math.min(1, state.vectors.length - 1)];
+        if (!u || !v) return;
+
+        let magVSq = 0;
+        let dot = 0;
+        for (let i = 0; i < state.dim; i++) {
+          const ui = u.coords[i] || 0;
+          const vi = v.coords[i] || 0;
+          magVSq += vi * vi;
+          dot += ui * vi;
+        }
+
+        const projCoords = [];
+        const perpCoords = [];
+        let pSq = 0;
+
+        if (magVSq > 1e-7) {
+          const scale = dot / magVSq;
+          for (let i = 0; i < state.dim; i++) {
+            const pi = (v.coords[i] || 0) * scale;
+            const perpi = (u.coords[i] || 0) - pi;
+            projCoords.push(pi);
+            perpCoords.push(perpi);
+            pSq += pi * pi;
+          }
+        } else {
+          for (let i = 0; i < state.dim; i++) {
+            projCoords.push(0);
+            perpCoords.push(u.coords[i] || 0);
+          }
+        }
+
+        const normP = Math.sqrt(pSq);
+        if (resProjPCoords) resProjPCoords.textContent = `(${projCoords.map(c => c.toFixed(1)).join(', ')}) [||p|| = ${normP.toFixed(2)}]`;
+        if (resProjPerpCoords) resProjPerpCoords.textContent = `(${perpCoords.map(c => c.toFixed(1)).join(', ')})`;
+      }
+
+      // 7e. Cross Product & Triple Product
+      function updateCrossCalculations() {
+        if (!state.vectors.length) return;
+        const cu = state.vectors[state.operations.crossUIdx] || state.vectors[0];
+        const cv = state.vectors[state.operations.crossVIdx] || state.vectors[Math.min(1, state.vectors.length - 1)];
+        const cw = state.vectors[state.operations.tripleWIdx] || state.vectors[Math.min(2, state.vectors.length - 1)];
+        if (!cu || !cv) return;
+
+        const uX = cu.coords[0] || 0, uY = cu.coords[1] || 0, uZ = cu.coords[2] || 0;
+        const vX = cv.coords[0] || 0, vY = cv.coords[1] || 0, vZ = cv.coords[2] || 0;
+        const crossX = uY * vZ - uZ * vY;
+        const crossY = uZ * vX - uX * vZ;
+        const crossZ = uX * vY - uY * vX;
+        const crossMag = Math.sqrt(crossX * crossX + crossY * crossY + crossZ * crossZ);
+
+        if (resCrossVal) resCrossVal.textContent = `(${crossX.toFixed(1)}, ${crossY.toFixed(1)}, ${crossZ.toFixed(1)})`;
+        if (resCrossArea) resCrossArea.textContent = `Площадь параллелограмма: S = ${crossMag.toFixed(2)}`;
+
+        // Triple product (u x v) · w
+        if (cw) {
+          const wX = cw.coords[0] || 0, wY = cw.coords[1] || 0, wZ = cw.coords[2] || 0;
+          const triple = crossX * wX + crossY * wY + crossZ * wZ;
+          const vol = Math.abs(triple);
+          if (resTripleVal) resTripleVal.textContent = triple.toFixed(2);
+          if (resTripleVol) resTripleVol.textContent = `Объем V = ${vol.toFixed(2)}`;
+        }
+      }
+
+      // 7f. Parallelogram Identity & Distance
+      function updateParallelogramCalculations() {
+        if (!state.vectors.length) return;
+        const u = state.vectors[state.operations.uIdx] || state.vectors[0];
+        const v = state.vectors[state.operations.vIdx] || state.vectors[Math.min(1, state.vectors.length - 1)];
+        if (!u || !v) return;
+
+        let uSq = 0;
+        let vSq = 0;
+        let sumSq = 0;
+        let diffSq = 0;
+        const midCoords = [];
+
+        for (let i = 0; i < state.dim; i++) {
+          const ui = u.coords[i] || 0;
+          const vi = v.coords[i] || 0;
+          uSq += ui * ui;
+          vSq += vi * vi;
+          const si = ui + vi;
+          const di = ui - vi;
+          sumSq += si * si;
+          diffSq += di * di;
+          midCoords.push((ui + vi) / 2);
+        }
+
+        const sidesSum = 2 * uSq + 2 * vSq;
+        const diagsSum = sumSq + diffSq;
+        const distance = Math.sqrt(diffSq);
+
+        if (paraUSq) paraUSq.textContent = uSq.toFixed(2);
+        if (paraVSq) paraVSq.textContent = vSq.toFixed(2);
+        if (paraSidesSum) paraSidesSum.textContent = sidesSum.toFixed(2);
+        if (paraSumSq) paraSumSq.textContent = sumSq.toFixed(2);
+        if (paraDiffSq) paraDiffSq.textContent = diffSq.toFixed(2);
+        if (paraDiagsSum) paraDiagsSum.textContent = diagsSum.toFixed(2);
+        if (paraDistance) paraDistance.textContent = distance.toFixed(2);
+        if (paraMidpoint) paraMidpoint.textContent = `(${midCoords.map(c => c.toFixed(1)).join(', ')})`;
+      }
+
+      // 7g. Helper: Add new vector from calculated coordinates
+      function addNewVectorFromCoords(name, coords, color) {
+        const id = Date.now();
+        const vecColor = color || PALETTE[state.vectors.length % PALETTE.length];
+        const paddedCoords = coords.slice(0, state.dim);
+        while (paddedCoords.length < state.dim) paddedCoords.push(0);
+
+        state.vectors.push({
+          id: id,
+          name: name,
+          color: vecColor,
+          coords: paddedCoords,
+          visible: true
+        });
+
+        state.combination.coeffs.push(1.0);
+        renderVectorCards();
+        renderCombinationControls();
+        updateMatrixView();
+        updateOperationsSelectors();
+        redraw();
+      }
+
+      // ==========================================
+      // 8. CANVAS RENDERING ENGINE (2D & 3D)
+      // ==========================================
+      function resizeCanvas() {
+        const container = document.getElementById('canvas-container') || canvas.parentElement;
+        if (!container) return;
+        const rect = container.getBoundingClientRect();
+        const width = Math.max(100, Math.floor(rect.width));
+        const height = Math.max(100, Math.floor(rect.height));
+        const dpr = window.devicePixelRatio || 1;
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+
+        redraw();
+      }
+
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(() => resizeCanvas());
+        ro.observe(document.getElementById('canvas-container') || canvas.parentElement);
+      }
+      window.addEventListener('resize', resizeCanvas);
+
+      function redraw() {
+        const container = document.getElementById('canvas-container') || canvas.parentElement;
+        const rect = container ? container.getBoundingClientRect() : { width: 800, height: 520 };
+        const width = Math.max(100, Math.floor(rect.width));
+        const height = Math.max(100, Math.floor(rect.height));
+        const dpr = window.devicePixelRatio || 1;
+
+        if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+        }
+
+        // Apply devicePixelRatio transformation once: all drawing coordinates are in logical CSS pixels
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        if (state.dim === 2) {
+          render2D(width, height);
+        } else {
+          render3D(width, height);
+        }
+      }
+
+      // ----------------- 2D RENDERER -----------------
+      function render2D(w, h) {
+        const zoom = state.camera.zoom2d;
+        const originX = w / 2 + state.camera.panX;
+        const originY = h / 2 + state.camera.panY;
+
+        // Viewport bounds in math units
+        const minX = Math.floor(-originX / zoom) - 1;
+        const maxX = Math.ceil((w - originX) / zoom) + 1;
+        const minY = Math.floor(-(h - originY) / zoom) - 1;
+        const maxY = Math.ceil(originY / zoom) + 1;
+
+        // Dynamic tick step so axis numbers never overlap or crowd
+        let step = 1;
+        if (zoom < 24) step = 5;
+        else if (zoom < 44) step = 2;
+        else step = 1;
+
+        // 1. Grid
+        if (state.display.showGrid) {
+          ctx.strokeStyle = 'rgba(51, 65, 85, 0.35)';
+          ctx.lineWidth = 1;
+
+          // Vertical grid lines
+          for (let val = minX; val <= maxX; val++) {
+            if (val === 0) continue;
+            const px = originX + val * zoom;
+            ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
+          }
+          // Horizontal grid lines
+          for (let val = minY; val <= maxY; val++) {
+            if (val === 0) continue;
+            const py = originY - val * zoom;
+            ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(w, py); ctx.stroke();
+          }
+
+          // Grid & axis coordinate numbers
+          ctx.font = '10px monospace';
+
+          // X-axis numbers & ticks
+          ctx.fillStyle = '#94a3b8';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          for (let val = minX; val <= maxX; val++) {
+            if (val === 0) continue;
+            if (val % step !== 0) continue;
+            const px = originX + val * zoom;
+            if (px < 10 || px > w - 10) continue;
+            // Axis tick
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(px, originY - 3); ctx.lineTo(px, originY + 3); ctx.stroke();
+            // Label
+            ctx.fillText(val, px, originY + 5);
+          }
+
+          // Y-axis numbers & ticks
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          for (let val = minY; val <= maxY; val++) {
+            if (val === 0) continue;
+            if (val % step !== 0) continue;
+            const py = originY - val * zoom;
+            if (py < 10 || py > h - 10) continue;
+            // Axis tick
+            ctx.strokeStyle = '#22c55e';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(originX - 3, py); ctx.lineTo(originX + 3, py); ctx.stroke();
+            // Label
+            ctx.fillText(val, originX - 6, py);
+          }
+        }
+
+        // 2. Main Axes (X & Y)
+        ctx.lineWidth = 1.5;
+        // X Axis (Red)
+        ctx.strokeStyle = '#ef4444';
+        ctx.beginPath(); ctx.moveTo(0, originY); ctx.lineTo(w, originY); ctx.stroke();
+        // Y Axis (Green)
+        ctx.strokeStyle = '#22c55e';
+        ctx.beginPath(); ctx.moveTo(originX, 0); ctx.lineTo(originX, h); ctx.stroke();
+
+        // Origin label
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('(0,0)', originX + 6, originY + 6);
+
+        // 3. Parallelogram Addition (v1 + v2)
+        if (state.display.showParallelogram && state.vectors.length >= 2 && state.vectors[0].visible && state.vectors[1].visible) {
+          const v1 = state.vectors[0];
+          const v2 = state.vectors[1];
+          const p1x = originX + v1.coords[0] * zoom;
+          const p1y = originY - v1.coords[1] * zoom;
+          const p2x = originX + v2.coords[0] * zoom;
+          const p2y = originY - v2.coords[1] * zoom;
+          const sumX = originX + (v1.coords[0] + v2.coords[0]) * zoom;
+          const sumY = originY - (v1.coords[1] + v2.coords[1]) * zoom;
+
+          ctx.fillStyle = 'rgba(139, 92, 246, 0.08)';
+          ctx.beginPath();
+          ctx.moveTo(originX, originY);
+          ctx.lineTo(p1x, p1y);
+          ctx.lineTo(sumX, sumY);
+          ctx.lineTo(p2x, p2y);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = 'rgba(139, 92, 246, 0.5)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(p1x, p1y); ctx.lineTo(sumX, sumY); ctx.lineTo(p2x, p2y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // 4. Linear Combination Vector w = c1*v1 + c2*v2 + ...
+        if (state.combination.show) {
+          let combX = 0;
+          let combY = 0;
+          state.vectors.forEach((v, i) => {
+            if (!v.visible) return;
+            const c = state.combination.coeffs[i] !== undefined ? state.combination.coeffs[i] : 1.0;
+            combX += (v.coords[0] || 0) * c;
+            combY += (v.coords[1] || 0) * c;
+          });
+
+          const wx = originX + combX * zoom;
+          const wy = originY - combY * zoom;
+
+          draw2DArrow(originX, originY, wx, wy, '#f59e0b', 3, `w (${combX.toFixed(1)}, ${combY.toFixed(1)})`);
+        }
+
+        // 5. Draw Individual Vectors
+        state.vectors.forEach((v, idx) => {
+          if (!v.visible) return;
+          const vx = originX + v.coords[0] * zoom;
+          const vy = originY - v.coords[1] * zoom;
+
+          // Projections to axes
+          if (state.display.showProjections) {
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = `${v.color}66`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(vx, vy); ctx.lineTo(vx, originY);
+            ctx.moveTo(vx, vy); ctx.lineTo(originX, vy);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
+          draw2DArrow(originX, originY, vx, vy, v.color, 2.5, `${v.name} (${v.coords[0]}, ${v.coords[1]})`);
+
+          // Interactive Draggable Handle
+          ctx.fillStyle = v.color;
+          ctx.beginPath();
+          ctx.arc(vx, vy, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+
+        // 6. DRAW VECTOR OPERATIONS ON 2D CANVAS
+        const uOp = state.vectors[state.operations.uIdx];
+        const vOp = state.vectors[state.operations.vIdx];
+
+        // 6a. Parallelogram Difference Diagonal (from v to u)
+        if (state.display.showDiffDiag && uOp && vOp && uOp.visible && vOp.visible) {
+          const fromX = originX + vOp.coords[0] * zoom;
+          const fromY = originY - vOp.coords[1] * zoom;
+          const toX = originX + uOp.coords[0] * zoom;
+          const toY = originY - uOp.coords[1] * zoom;
+
+          ctx.setLineDash([4, 3]);
+          draw2DArrow(fromX, fromY, toX, toY, '#f43f5e', 2, 'u − v');
+          ctx.setLineDash([]);
+        }
+
+        // 6b. Difference Vector from Origin (u - v)
+        if (state.display.showDiff && uOp && vOp && uOp.visible && vOp.visible) {
+          const dx = (uOp.coords[0] || 0) - (vOp.coords[0] || 0);
+          const dy = (uOp.coords[1] || 0) - (vOp.coords[1] || 0);
+          const toX = originX + dx * zoom;
+          const toY = originY - dy * zoom;
+          draw2DArrow(originX, originY, toX, toY, '#f43f5e', 2.5, `(u − v) (${dx.toFixed(1)}, ${dy.toFixed(1)})`);
+        }
+
+        // 6c. Sum Vector from Origin (u + v)
+        if (state.display.showSum && uOp && vOp && uOp.visible && vOp.visible) {
+          const sx = (uOp.coords[0] || 0) + (vOp.coords[0] || 0);
+          const sy = (uOp.coords[1] || 0) + (vOp.coords[1] || 0);
+          const toX = originX + sx * zoom;
+          const toY = originY - sy * zoom;
+          draw2DArrow(originX, originY, toX, toY, '#f59e0b', 2.5, `(u + v) (${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+        }
+
+        // 6d. Scaled Vector (k * v)
+        const vScalar = state.vectors[state.operations.scalarVIdx];
+        if (state.display.showScaled && vScalar && vScalar.visible) {
+          const k = state.operations.scalarK;
+          const kx = (vScalar.coords[0] || 0) * k;
+          const ky = (vScalar.coords[1] || 0) * k;
+          const toX = originX + kx * zoom;
+          const toY = originY - ky * zoom;
+          draw2DArrow(originX, originY, toX, toY, '#eab308', 2.5, `k·${vScalar.name} (${kx.toFixed(1)}, ${ky.toFixed(1)})`);
+        }
+
+        // 6e. Vector Projection proj_v(u)
+        const uProj = state.vectors[state.operations.projUIdx];
+        const vProj = state.vectors[state.operations.projVIdx];
+        if (state.display.showProj && uProj && vProj && uProj.visible && vProj.visible) {
+          const magVSq = (vProj.coords[0] || 0) * (vProj.coords[0] || 0) + (vProj.coords[1] || 0) * (vProj.coords[1] || 0);
+          if (magVSq > 1e-6) {
+            const dot = (uProj.coords[0] || 0) * (vProj.coords[0] || 0) + (uProj.coords[1] || 0) * (vProj.coords[1] || 0);
+            const scale = dot / magVSq;
+            const px = (vProj.coords[0] || 0) * scale;
+            const py = (vProj.coords[1] || 0) * scale;
+
+            const projScreenX = originX + px * zoom;
+            const projScreenY = originY - py * zoom;
+            const uScreenX = originX + (uProj.coords[0] || 0) * zoom;
+            const uScreenY = originY - (uProj.coords[1] || 0) * zoom;
+
+            // Dashed perpendicular altitude
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = '#06b6d4';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(uScreenX, uScreenY);
+            ctx.lineTo(projScreenX, projScreenY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Draw projection vector
+            draw2DArrow(originX, originY, projScreenX, projScreenY, '#06b6d4', 3, `proj_${vProj.name}(${uProj.name})`);
+          }
+        }
+      }
+
+      function draw2DArrow(fromX, fromY, toX, toY, color, width, label) {
+        const headlen = 10;
+        const angle = Math.atan2(toY - fromY, toX - fromX);
+
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = width;
+
+        // Line
+        ctx.beginPath();
+        ctx.moveTo(fromX, fromY);
+        ctx.lineTo(toX, toY);
+        ctx.stroke();
+
+        // Arrowhead
+        ctx.beginPath();
+        ctx.moveTo(toX, toY);
+        ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+
+        // Label
+        if (label) {
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 11px monospace';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          const offset = 8;
+          ctx.fillText(label, toX + offset * Math.cos(angle), toY + offset * Math.sin(angle));
+        }
+      }
+
+      // ----------------- 3D RENDERER (ORBIT ENGINE) -----------------
+      function project3D(x, y, z, w, h) {
+        const zoom = state.camera.zoom3d;
+        const rotX = state.camera.rotX;
+        const rotY = state.camera.rotY;
+
+        // 1. Rotate around Y axis (horizontal orbit)
+        const x1 = x * Math.cos(rotY) - z * Math.sin(rotY);
+        const z1 = x * Math.sin(rotY) + z * Math.cos(rotY);
+
+        // 2. Rotate around X axis (elevation orbit)
+        const y2 = y * Math.cos(rotX) - z1 * Math.sin(rotX);
+        const z2 = y * Math.sin(rotX) + z1 * Math.cos(rotX);
+
+        // 3. Perspective projection
+        const dist = 16;
+        const scale = dist / (dist + z2);
+
+        const screenX = w / 2 + x1 * zoom * scale;
+        const screenY = h / 2 - y2 * zoom * scale;
+
+        return { x: screenX, y: screenY, z: z2, scale: scale };
+      }
+
+      function render3D(w, h) {
+        // 1. Draw 3D Ground Grid (Z=0 / XY plane ground)
+        if (state.display.showGrid) {
+          ctx.strokeStyle = 'rgba(51, 65, 85, 0.35)';
+          ctx.lineWidth = 1;
+          const gridSize = 6;
+
+          for (let i = -gridSize; i <= gridSize; i++) {
+            const p1 = project3D(i, 0, -gridSize, w, h);
+            const p2 = project3D(i, 0, gridSize, w, h);
+            ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+
+            const p3 = project3D(-gridSize, 0, i, w, h);
+            const p4 = project3D(gridSize, 0, i, w, h);
+            ctx.beginPath(); ctx.moveTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.stroke();
+          }
+        }
+
+        const origin = project3D(0, 0, 0, w, h);
+
+        // 2. 3D Coordinate Axes: X (Red), Y (Green), Z (Blue)
+        const axisLen = 7;
+        const xAxis = project3D(axisLen, 0, 0, w, h);
+        const yAxis = project3D(0, axisLen, 0, w, h);
+        const zAxis = project3D(0, 0, axisLen, w, h);
+
+        draw3DArrow(origin, xAxis, '#ef4444', 2, '+X');
+        draw3DArrow(origin, yAxis, '#22c55e', 2, '+Y (up)');
+        draw3DArrow(origin, zAxis, '#3b82f6', 2, '+Z');
+
+        // 3. Parallelepiped / Plane Span if enabled
+        if (state.combination.showSpan && state.vectors.length >= 2) {
+          const v1 = state.vectors[0];
+          const v2 = state.vectors[1];
+          const o = project3D(0, 0, 0, w, h);
+          const p1 = project3D(v1.coords[0], v1.coords[1], v1.coords[2] || 0, w, h);
+          const p2 = project3D(v2.coords[0], v2.coords[1], v2.coords[2] || 0, w, h);
+          const pSum = project3D(
+            v1.coords[0] + v2.coords[0],
+            v1.coords[1] + v2.coords[1],
+            (v1.coords[2]||0) + (v2.coords[2]||0),
+            w, h
+          );
+
+          ctx.fillStyle = 'rgba(139, 92, 246, 0.12)';
+          ctx.beginPath();
+          ctx.moveTo(o.x, o.y); ctx.lineTo(p1.x, p1.y); ctx.lineTo(pSum.x, pSum.y); ctx.lineTo(p2.x, p2.y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(139, 92, 246, 0.5)';
+          ctx.stroke();
+        }
+
+        // 4. Linear Combination Vector w
+        if (state.combination.show) {
+          let wx = 0, wy = 0, wz = 0;
+          state.vectors.forEach((v, i) => {
+            if (!v.visible) return;
+            const c = state.combination.coeffs[i] || 0;
+            wx += (v.coords[0] || 0) * c;
+            wy += (v.coords[1] || 0) * c;
+            wz += (v.coords[2] || 0) * c;
+          });
+
+          const pw = project3D(wx, wy, wz, w, h);
+          draw3DArrow(origin, pw, '#f59e0b', 3, `w (${wx.toFixed(1)}, ${wy.toFixed(1)}, ${wz.toFixed(1)})`);
+        }
+
+        // 5. Draw Individual 3D Vectors with shadows on ground
+        state.vectors.forEach(v => {
+          if (!v.visible) return;
+          const vx = v.coords[0] || 0;
+          const vy = v.coords[1] || 0;
+          const vz = v.coords[2] || 0;
+
+          const pTip = project3D(vx, vy, vz, w, h);
+          const pShadow = project3D(vx, 0, vz, w, h);
+
+          // Projected shadow drop-line on ground plane (Z=0 plane)
+          if (state.display.showProjections && vy !== 0) {
+            ctx.setLineDash([2, 3]);
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+            ctx.beginPath();
+            ctx.moveTo(pTip.x, pTip.y);
+            ctx.lineTo(pShadow.x, pShadow.y);
+            ctx.stroke();
+
+            // Ground shadow dot
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.7)';
+            ctx.beginPath();
+            ctx.arc(pShadow.x, pShadow.y, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.setLineDash([]);
+          }
+
+          draw3DArrow(origin, pTip, v.color, 2.5, `${v.name} (${vx}, ${vy}, ${vz})`);
+        });
+
+        // 6. DRAW VECTOR OPERATIONS ON 3D CANVAS
+        const u3D = state.vectors[state.operations.uIdx];
+        const v3D = state.vectors[state.operations.vIdx];
+
+        // 6a. Difference Diagonal in 3D (from v to u)
+        if (state.display.showDiffDiag && u3D && v3D && u3D.visible && v3D.visible) {
+          const pFrom = project3D(v3D.coords[0]||0, v3D.coords[1]||0, v3D.coords[2]||0, w, h);
+          const pTo = project3D(u3D.coords[0]||0, u3D.coords[1]||0, u3D.coords[2]||0, w, h);
+          ctx.setLineDash([4, 3]);
+          draw3DArrow(pFrom, pTo, '#f43f5e', 2, 'u − v');
+          ctx.setLineDash([]);
+        }
+
+        // 6b. Difference Vector from Origin in 3D (u - v)
+        if (state.display.showDiff && u3D && v3D && u3D.visible && v3D.visible) {
+          const dx = (u3D.coords[0]||0) - (v3D.coords[0]||0);
+          const dy = (u3D.coords[1]||0) - (v3D.coords[1]||0);
+          const dz = (u3D.coords[2]||0) - (v3D.coords[2]||0);
+          const pDiff = project3D(dx, dy, dz, w, h);
+          draw3DArrow(origin, pDiff, '#f43f5e', 2.5, `(u − v)`);
+        }
+
+        // 6c. Sum Vector from Origin in 3D (u + v)
+        if (state.display.showSum && u3D && v3D && u3D.visible && v3D.visible) {
+          const sx = (u3D.coords[0]||0) + (v3D.coords[0]||0);
+          const sy = (u3D.coords[1]||0) + (v3D.coords[1]||0);
+          const sz = (u3D.coords[2]||0) + (v3D.coords[2]||0);
+          const pSum = project3D(sx, sy, sz, w, h);
+          draw3DArrow(origin, pSum, '#f59e0b', 2.5, `(u + v)`);
+        }
+
+        // 6d. Scaled Vector in 3D
+        const vScalar3D = state.vectors[state.operations.scalarVIdx];
+        if (state.display.showScaled && vScalar3D && vScalar3D.visible) {
+          const k = state.operations.scalarK;
+          const kx = (vScalar3D.coords[0]||0) * k;
+          const ky = (vScalar3D.coords[1]||0) * k;
+          const kz = (vScalar3D.coords[2]||0) * k;
+          const pScaled = project3D(kx, ky, kz, w, h);
+          draw3DArrow(origin, pScaled, '#eab308', 2.5, `k·${vScalar3D.name}`);
+        }
+
+        // 6e. Cross Product in 3D (u x v)
+        const cu3D = state.vectors[state.operations.crossUIdx];
+        const cv3D = state.vectors[state.operations.crossVIdx];
+        if (cu3D && cv3D && cu3D.visible && cv3D.visible && state.operations.activeTab === 'cross') {
+          const ux = cu3D.coords[0]||0, uy = cu3D.coords[1]||0, uz = cu3D.coords[2]||0;
+          const vx = cv3D.coords[0]||0, vy = cv3D.coords[1]||0, vz = cv3D.coords[2]||0;
+          const cx = uy * vz - uz * vy;
+          const cy = uz * vx - ux * vz;
+          const cz = ux * vy - uy * vx;
+          const pCross = project3D(cx, cy, cz, w, h);
+          draw3DArrow(origin, pCross, '#c084fc', 3, `u × v`);
+        }
+      }
+
+      function draw3DArrow(from, to, color, width, label) {
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = width;
+
+        // Line
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
+
+        // 2D projected Arrowhead
+        const angle = Math.atan2(to.y - from.y, to.x - from.x);
+        const headlen = 10;
+
+        ctx.beginPath();
+        ctx.moveTo(to.x, to.y);
+        ctx.lineTo(to.x - headlen * Math.cos(angle - Math.PI / 6), to.y - headlen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(to.x - headlen * Math.cos(angle + Math.PI / 6), to.y - headlen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+
+        // Label
+        if (label) {
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 10.5px monospace';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          const offset = 8;
+          ctx.fillText(label, to.x + offset * Math.cos(angle), to.y + offset * Math.sin(angle));
+        }
+      }
+
+      // ==========================================
+      // 9. MOUSE & TOUCH INTERACTIONS
+      // ==========================================
+      canvas.addEventListener('mousedown', (e) => {
+        state.mouse.isDragging = true;
+        state.mouse.lastX = e.clientX;
+        state.mouse.lastY = e.clientY;
+
+        // In 2D: check if clicking near a vector head to drag it
+        if (state.dim === 2) {
+          const rect = canvas.getBoundingClientRect();
+          const mouseX = e.clientX - rect.left;
+          const mouseY = e.clientY - rect.top;
+          const zoom = state.camera.zoom2d;
+          const originX = rect.width / 2 + state.camera.panX;
+          const originY = rect.height / 2 + state.camera.panY;
+
+          state.mouse.draggedVectorIdx = -1;
+          for (let i = 0; i < state.vectors.length; i++) {
+            const v = state.vectors[i];
+            if (!v.visible) continue;
+            const vx = originX + v.coords[0] * zoom;
+            const vy = originY - v.coords[1] * zoom;
+            const dist = Math.hypot(mouseX - vx, mouseY - vy);
+            if (dist < 14) {
+              state.mouse.draggedVectorIdx = i;
+              break;
+            }
+          }
+        }
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+
+        // Update coordinate badge
+        if (state.dim === 2) {
+          const originX = rect.width / 2 + state.camera.panX;
+          const originY = rect.height / 2 + state.camera.panY;
+          const zoom = state.camera.zoom2d;
+          const mathX = ((mx - originX) / zoom).toFixed(2);
+          const mathY = (-(my - originY) / zoom).toFixed(2);
+          mouseCoords.textContent = `x: ${mathX}, y: ${mathY}`;
+        }
+
+        if (!state.mouse.isDragging) return;
+
+        const deltaX = e.clientX - state.mouse.lastX;
+        const deltaY = e.clientY - state.mouse.lastY;
+        state.mouse.lastX = e.clientX;
+        state.mouse.lastY = e.clientY;
+
+        if (state.dim === 2) {
+          if (state.mouse.draggedVectorIdx >= 0) {
+            // Drag vector head in 2D
+            const v = state.vectors[state.mouse.draggedVectorIdx];
+            const zoom = state.camera.zoom2d;
+            v.coords[0] = Math.round((v.coords[0] + deltaX / zoom) * 2) / 2;
+            v.coords[1] = Math.round((v.coords[1] - deltaY / zoom) * 2) / 2;
+            renderVectorCards();
+            updateMatrixView();
+          } else {
+            // Pan 2D
+            state.camera.panX += deltaX;
+            state.camera.panY += deltaY;
+          }
+        } else {
+          // Orbit 3D camera
+          state.camera.rotY += deltaX * 0.01;
+          state.camera.rotX = Math.max(-Math.PI / 2 + 0.1, Math.min(Math.PI / 2 - 0.1, state.camera.rotX + deltaY * 0.01));
+        }
+
+        redraw();
+      });
+
+      window.addEventListener('mouseup', () => {
+        state.mouse.isDragging = false;
+        state.mouse.draggedVectorIdx = -1;
+      });
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.9;
+        if (state.dim === 2) {
+          state.camera.zoom2d = Math.max(10, Math.min(120, state.camera.zoom2d * factor));
+        } else {
+          state.camera.zoom3d = Math.max(10, Math.min(80, state.camera.zoom3d * factor));
+        }
+        redraw();
+      });
+
+      // 10. PRESETS
+      document.getElementById('preset-basis').addEventListener('click', () => {
+        if (state.dim === 2) {
+          state.vectors = [
+            { id: 1, name: 'i', color: '#ef4444', coords: [1, 0], visible: true },
+            { id: 2, name: 'j', color: '#22c55e', coords: [0, 1], visible: true }
+          ];
+        } else {
+          state.vectors = [
+            { id: 1, name: 'i', color: '#ef4444', coords: [1, 0, 0], visible: true },
+            { id: 2, name: 'j', color: '#22c55e', coords: [0, 1, 0], visible: true },
+            { id: 3, name: 'k', color: '#3b82f6', coords: [0, 0, 1], visible: true }
+          ];
+        }
+        state.combination.coeffs = state.vectors.map(() => 1.0);
+        renderVectorCards();
+        renderCombinationControls();
+        updateMatrixView();
+        updateOperationsSelectors();
+        updateAllOperations();
+        redraw();
+      });
+
+      document.getElementById('preset-add').addEventListener('click', () => {
+        state.vectors = [
+          { id: 1, name: 'u', color: '#6366f1', coords: state.dim === 2 ? [3, 1] : [3, 1, 1], visible: true },
+          { id: 2, name: 'v', color: '#10b981', coords: state.dim === 2 ? [1, 3] : [1, 3, 2], visible: true }
+        ];
+        state.combination.coeffs = [1.0, 1.0];
+        state.display.showParallelogram = true;
+        chkParallelogram.checked = true;
+        renderVectorCards();
+        renderCombinationControls();
+        updateMatrixView();
+        updateOperationsSelectors();
+        updateAllOperations();
+        redraw();
+      });
+
+      document.getElementById('preset-dependent').addEventListener('click', () => {
+        if (state.dim === 2) {
+          state.vectors = [
+            { id: 1, name: 'v₁', color: '#6366f1', coords: [2, 1], visible: true },
+            { id: 2, name: 'v₂', color: '#f43f5e', coords: [4, 2], visible: true }
+          ];
+        } else {
+          state.vectors = [
+            { id: 1, name: 'v₁', color: '#6366f1', coords: [1, 2, 0], visible: true },
+            { id: 2, name: 'v₂', color: '#10b981', coords: [0, 1, 2], visible: true },
+            { id: 3, name: 'v₃', color: '#f43f5e', coords: [1, 3, 2], visible: true } // v3 = v1 + v2
+          ];
+        }
+        state.combination.coeffs = state.vectors.map(() => 1.0);
+        renderVectorCards();
+        renderCombinationControls();
+        updateMatrixView();
+        updateOperationsSelectors();
+        updateAllOperations();
+        redraw();
+      });
+
+      document.getElementById('preset-random').addEventListener('click', () => {
+        state.vectors.forEach(v => {
+          v.coords = v.coords.map(() => Math.floor(Math.random() * 8) - 3);
+        });
+        renderVectorCards();
+        updateMatrixView();
+        updateAllOperations();
+        redraw();
+      });
+
+      // Dimension Button Handlers
+      document.getElementById('btn-dim-2d').addEventListener('click', () => setDimension(2));
+      document.getElementById('btn-dim-3d').addEventListener('click', () => setDimension(3));
+      document.getElementById('btn-dim-4d').addEventListener('click', () => setDimension(4));
+      document.getElementById('input-dim-custom').addEventListener('change', (e) => setDimension(parseInt(e.target.value) || 2));
+
+      // Reset View Button
+      document.getElementById('btn-reset-view').addEventListener('click', () => {
+        state.camera.panX = 0;
+        state.camera.panY = 0;
+        state.camera.zoom2d = 38;
+        state.camera.rotX = 25 * Math.PI / 180;
+        state.camera.rotY = -35 * Math.PI / 180;
+        state.camera.zoom3d = 32;
+        redraw();
+      });
+
+      // Toggle Matrix Columns / Rows (Row space vs Column space)
+      if (btnToggleRowCol) {
+        btnToggleRowCol.addEventListener('click', () => {
+          state.display.matrixAsRows = !state.display.matrixAsRows;
+          const subLabel = document.getElementById('matrix-sub-label');
+          if (subLabel) {
+            subLabel.textContent = state.display.matrixAsRows 
+              ? 'Векторы как строки матрицы (Row Space)' 
+              : 'Векторы как столбцы матрицы (Column Space)';
+          }
+          btnToggleRowCol.textContent = state.display.matrixAsRows ? 'Строки ⇄ Столбцы' : 'Столбцы ⇄ Строки';
+          updateMatrixView();
+        });
+      }
+
+      // Toggles
+      chkShowCombination.addEventListener('change', (e) => {
+        state.combination.show = e.target.checked;
+        redraw();
+      });
+      chkShowSpan.addEventListener('change', (e) => {
+        state.combination.showSpan = e.target.checked;
+        redraw();
+      });
+      chkParallelogram.addEventListener('change', (e) => {
+        state.display.showParallelogram = e.target.checked;
+        redraw();
+      });
+      chkGrid.addEventListener('change', (e) => {
+        state.display.showGrid = e.target.checked;
+        redraw();
+      });
+      chkProjections.addEventListener('change', (e) => {
+        state.display.showProjections = e.target.checked;
+        redraw();
+      });
+      document.getElementById('btn-add-vector').addEventListener('click', addVector);
+
+      // ==========================================
+      // 11. OPERATIONS TAB LISTENERS & ACTIONS
+      // ==========================================
+      // Tab switcher
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const tabName = btn.dataset.tab;
+          state.operations.activeTab = tabName;
+          document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+          const panel = document.getElementById(`panel-tab-${tabName}`);
+          if (panel) panel.style.display = 'block';
+          updateAllOperations();
+          redraw();
+        });
+      });
+
+      // Tab 1: Subtraction & Addition listeners
+      if (selectOpU) {
+        selectOpU.addEventListener('change', (e) => {
+          state.operations.uIdx = parseInt(e.target.value) || 0;
+          updateAllOperations();
+          redraw();
+        });
+      }
+      if (selectOpV) {
+        selectOpV.addEventListener('change', (e) => {
+          state.operations.vIdx = parseInt(e.target.value) || 0;
+          updateAllOperations();
+          redraw();
+        });
+      }
+      if (btnSwapUV) {
+        btnSwapUV.addEventListener('click', () => {
+          const temp = state.operations.uIdx;
+          state.operations.uIdx = state.operations.vIdx;
+          state.operations.vIdx = temp;
+          selectOpU.value = state.operations.uIdx;
+          selectOpV.value = state.operations.vIdx;
+          updateAllOperations();
+          redraw();
+        });
+      }
+
+      // Checkbox sync for difference & sum
+      if (chkDrawDiff) {
+        chkDrawDiff.addEventListener('change', (e) => {
+          state.display.showDiff = e.target.checked;
+          if (chkDrawDiffBox) chkDrawDiffBox.checked = e.target.checked;
+          redraw();
+        });
+      }
+      if (chkDrawDiffBox) {
+        chkDrawDiffBox.addEventListener('change', (e) => {
+          state.display.showDiff = e.target.checked;
+          if (chkDrawDiff) chkDrawDiff.checked = e.target.checked;
+          redraw();
+        });
+      }
+      if (chkDrawDiffDiagBox) {
+        chkDrawDiffDiagBox.addEventListener('change', (e) => {
+          state.display.showDiffDiag = e.target.checked;
+          redraw();
+        });
+      }
+      if (chkDrawSum) {
+        chkDrawSum.addEventListener('change', (e) => {
+          state.display.showSum = e.target.checked;
+          if (chkDrawSumBox) chkDrawSumBox.checked = e.target.checked;
+          redraw();
+        });
+      }
+      if (chkDrawSumBox) {
+        chkDrawSumBox.addEventListener('change', (e) => {
+          state.display.showSum = e.target.checked;
+          if (chkDrawSum) chkDrawSum.checked = e.target.checked;
+          redraw();
+        });
+      }
+      if (chkDrawProj) {
+        chkDrawProj.addEventListener('change', (e) => {
+          state.display.showProj = e.target.checked;
+          if (chkDrawProjBox) chkDrawProjBox.checked = e.target.checked;
+          redraw();
+        });
+      }
+      if (chkDrawProjBox) {
+        chkDrawProjBox.addEventListener('change', (e) => {
+          state.display.showProj = e.target.checked;
+          if (chkDrawProj) chkDrawProj.checked = e.target.checked;
+          redraw();
+        });
+      }
+
+      // Button: Add difference vector (u - v)
+      if (btnAddDiffVec) {
+        btnAddDiffVec.addEventListener('click', () => {
+          const u = state.vectors[state.operations.uIdx] || state.vectors[0];
+          const v = state.vectors[state.operations.vIdx] || state.vectors[1];
+          if (!u || !v) return;
+          const diffCoords = [];
+          for (let i = 0; i < state.dim; i++) {
+            diffCoords.push((u.coords[i] || 0) - (v.coords[i] || 0));
+          }
+          addNewVectorFromCoords(`(${u.name}−${v.name})`, diffCoords, '#f43f5e');
+        });
+      }
+
+      // Button: Add sum vector (u + v)
+      if (btnAddSumVec) {
+        btnAddSumVec.addEventListener('click', () => {
+          const u = state.vectors[state.operations.uIdx] || state.vectors[0];
+          const v = state.vectors[state.operations.vIdx] || state.vectors[1];
+          if (!u || !v) return;
+          const sumCoords = [];
+          for (let i = 0; i < state.dim; i++) {
+            sumCoords.push((u.coords[i] || 0) + (v.coords[i] || 0));
+          }
+          addNewVectorFromCoords(`(${u.name}+${v.name})`, sumCoords, '#f59e0b');
+        });
+      }
+
+      // Tab 2: Scalar Multiplication listeners
+      if (selectScalarV) {
+        selectScalarV.addEventListener('change', (e) => {
+          state.operations.scalarVIdx = parseInt(e.target.value) || 0;
+          updateScalarCalculations();
+          redraw();
+        });
+      }
+      if (sliderScalarK) {
+        sliderScalarK.addEventListener('input', (e) => {
+          const k = parseFloat(e.target.value);
+          state.operations.scalarK = k;
+          if (inputScalarK) inputScalarK.value = k.toFixed(1);
+          updateScalarCalculations();
+          redraw();
+        });
+      }
+      if (inputScalarK) {
+        inputScalarK.addEventListener('input', (e) => {
+          const k = parseFloat(e.target.value) || 0;
+          state.operations.scalarK = k;
+          if (sliderScalarK) sliderScalarK.value = k;
+          updateScalarCalculations();
+          redraw();
+        });
+      }
+      if (chkDrawScaledBox) {
+        chkDrawScaledBox.addEventListener('change', (e) => {
+          state.display.showScaled = e.target.checked;
+          redraw();
+        });
+      }
+
+      // Quick scalar buttons
+      if (btnScalarUnit) {
+        btnScalarUnit.addEventListener('click', () => {
+          const v = state.vectors[state.operations.scalarVIdx];
+          if (!v) return;
+          const norm = Math.sqrt(v.coords.reduce((sum, c) => sum + c*c, 0));
+          if (norm > 1e-6) {
+            const unitK = 1 / norm;
+            state.operations.scalarK = Math.round(unitK * 100) / 100;
+            updateScalarCalculations();
+            redraw();
+          }
+        });
+      }
+      if (btnScalarInv) {
+        btnScalarInv.addEventListener('click', () => {
+          state.operations.scalarK = -1.0;
+          updateScalarCalculations();
+          redraw();
+        });
+      }
+      if (btnScalarDouble) {
+        btnScalarDouble.addEventListener('click', () => {
+          state.operations.scalarK = 2.0;
+          updateScalarCalculations();
+          redraw();
+        });
+      }
+      if (btnScalarHalf) {
+        btnScalarHalf.addEventListener('click', () => {
+          state.operations.scalarK = 0.5;
+          updateScalarCalculations();
+          redraw();
+        });
+      }
+
+      // Apply scalar to vector itself
+      if (btnApplyScalarSelf) {
+        btnApplyScalarSelf.addEventListener('click', () => {
+          const v = state.vectors[state.operations.scalarVIdx];
+          if (!v) return;
+          const k = state.operations.scalarK;
+          for (let i = 0; i < state.dim; i++) {
+            v.coords[i] = Math.round((v.coords[i] * k) * 10) / 10;
+          }
+          state.operations.scalarK = 1.0;
+          renderVectorCards();
+          updateMatrixView();
+          updateAllOperations();
+          redraw();
+        });
+      }
+
+      // Add scaled vector as new
+      if (btnAddScaledVec) {
+        btnAddScaledVec.addEventListener('click', () => {
+          const v = state.vectors[state.operations.scalarVIdx];
+          if (!v) return;
+          const k = state.operations.scalarK;
+          const scaledCoords = v.coords.map(c => Math.round((c * k) * 10) / 10);
+          addNewVectorFromCoords(`${k.toFixed(1)}·${v.name}`, scaledCoords, '#eab308');
+        });
+      }
+
+      // Tab 3: Dot Product listeners
+      if (selectDotU) {
+        selectDotU.addEventListener('change', (e) => {
+          state.operations.dotUIdx = parseInt(e.target.value) || 0;
+          updateDotCalculations();
+        });
+      }
+      if (selectDotV) {
+        selectDotV.addEventListener('change', (e) => {
+          state.operations.dotVIdx = parseInt(e.target.value) || 0;
+          updateDotCalculations();
+        });
+      }
+
+      // Tab 4: Projection listeners
+      if (selectProjU) {
+        selectProjU.addEventListener('change', (e) => {
+          state.operations.projUIdx = parseInt(e.target.value) || 0;
+          updateProjCalculations();
+          redraw();
+        });
+      }
+      if (selectProjV) {
+        selectProjV.addEventListener('change', (e) => {
+          state.operations.projVIdx = parseInt(e.target.value) || 0;
+          updateProjCalculations();
+          redraw();
+        });
+      }
+      if (btnAddProjVec) {
+        btnAddProjVec.addEventListener('click', () => {
+          const u = state.vectors[state.operations.projUIdx] || state.vectors[0];
+          const v = state.vectors[state.operations.projVIdx] || state.vectors[1];
+          if (!u || !v) return;
+          let magVSq = 0, dot = 0;
+          for (let i = 0; i < state.dim; i++) {
+            magVSq += (v.coords[i]||0) * (v.coords[i]||0);
+            dot += (u.coords[i]||0) * (v.coords[i]||0);
+          }
+          if (magVSq > 1e-6) {
+            const scale = dot / magVSq;
+            const pCoords = v.coords.map(c => Math.round((c * scale) * 10) / 10);
+            addNewVectorFromCoords(`proj_${v.name}(${u.name})`, pCoords, '#06b6d4');
+          }
+        });
+      }
+
+      // Tab 5: Cross & Triple Product listeners
+      if (selectCrossU) {
+        selectCrossU.addEventListener('change', (e) => {
+          state.operations.crossUIdx = parseInt(e.target.value) || 0;
+          updateCrossCalculations();
+          redraw();
+        });
+      }
+      if (selectCrossV) {
+        selectCrossV.addEventListener('change', (e) => {
+          state.operations.crossVIdx = parseInt(e.target.value) || 0;
+          updateCrossCalculations();
+          redraw();
+        });
+      }
+      if (selectTripleW) {
+        selectTripleW.addEventListener('change', (e) => {
+          state.operations.tripleWIdx = parseInt(e.target.value) || 0;
+          updateCrossCalculations();
+        });
+      }
+      if (btnAddCrossVec) {
+        btnAddCrossVec.addEventListener('click', () => {
+          const cu = state.vectors[state.operations.crossUIdx] || state.vectors[0];
+          const cv = state.vectors[state.operations.crossVIdx] || state.vectors[1];
+          if (!cu || !cv) return;
+          const uX = cu.coords[0] || 0, uY = cu.coords[1] || 0, uZ = cu.coords[2] || 0;
+          const vX = cv.coords[0] || 0, vY = cv.coords[1] || 0, vZ = cv.coords[2] || 0;
+          const crossCoords = [
+            Math.round((uY * vZ - uZ * vY) * 10) / 10,
+            Math.round((uZ * vX - uX * vZ) * 10) / 10,
+            Math.round((uX * vY - uY * vX) * 10) / 10
+          ];
+          addNewVectorFromCoords(`(${cu.name}×${cv.name})`, crossCoords, '#c084fc');
+        });
+      }
+
+      // INITIALIZE
+      setDimension(2);
+      updateOperationsSelectors();
+      updateAllOperations();
+      resizeCanvas();
+      setTimeout(resizeCanvas, 50);
+      setTimeout(resizeCanvas, 200);
+
+    })();
+  </script>
+</body>
+</html>
