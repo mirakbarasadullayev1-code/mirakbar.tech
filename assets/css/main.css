@@ -990,6 +990,11 @@ input {
   color: var(--accent);
 }
 
+.note-item > span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .note-item h4 {
   margin: 2px 0 4px;
   font-family: var(--font-display);
@@ -1268,5 +1273,33 @@ input {
 
   .meta-cell:last-child {
     border-bottom: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .btn-index .kbd {
+    display: none;
+  }
+
+  .btn-index {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 33px;
+    height: 33px;
   }
 }
