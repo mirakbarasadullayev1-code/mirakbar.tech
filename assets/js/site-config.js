@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   monogram: "MA",
   domain: "mirakbar.tech",
   email: "2026330182@stu.hit.edu.cn",
-  githubUsername: "", // e.g. "mirakbar-asadullayev"
+  githubUsername: "mirakbarasadullayev1-code",
   githubRepo: "mirakbar.tech",
   location: "University Town of Shenzhen, Nanshan",
   university: "Harbin Institute of Technology, Shenzhen (HITSZ)",
