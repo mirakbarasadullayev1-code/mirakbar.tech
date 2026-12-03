@@ -78,13 +78,19 @@
     });
   }
 
-  // ---------------- Hero Geometric Lattice Canvas ----------------
+  // ---------------- Hero Interactive 3D Abstract Geometry Canvas ----------------
   const heroCanvas = document.getElementById("heroVectorCanvas");
   if (heroCanvas) {
     const ctx = heroCanvas.getContext("2d");
-    let mode = "basis";
-    let pointer = { x: 0.5, y: 0.5 };
-    let tick = 0;
+    let mode = "tesseract";
+    let rotX = 0.42;
+    let rotY = 0.65;
+    let velX = 0.0025;
+    let velY = 0.0055;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let phase4D = 0;
 
     function resizeCanvas(canvas) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -94,11 +100,39 @@
       return { w: rect.width, h: rect.height, dpr };
     }
 
-    heroCanvas.addEventListener("mousemove", (e) => {
-      const r = heroCanvas.getBoundingClientRect();
-      pointer.x = (e.clientX - r.left) / r.width;
-      pointer.y = (e.clientY - r.top) / r.height;
+    // Drag-to-rotate with smooth inertia
+    heroCanvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      velX = 0;
+      velY = 0;
+      heroCanvas.classList.add("is-dragging");
+      heroCanvas.setPointerCapture(e.pointerId);
     });
+
+    heroCanvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      velY = dx * 0.009;
+      velX = dy * 0.009;
+      rotY += velY;
+      rotX += velX;
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      heroCanvas.classList.remove("is-dragging");
+      try {
+        heroCanvas.releasePointerCapture(e.pointerId);
+      } catch {}
+    }
+    heroCanvas.addEventListener("pointerup", endDrag);
+    heroCanvas.addEventListener("pointercancel", endDrag);
 
     document.querySelectorAll("[data-hero-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -109,110 +143,241 @@
       });
     });
 
+    function rotate3D(p, rx, ry) {
+      // Rotate around Y then X
+      const cy = Math.cos(ry), sy = Math.sin(ry);
+      const x1 = p[0] * cy - p[2] * sy;
+      const z1 = p[0] * sy + p[2] * cy;
+      const cx = Math.cos(rx), sx = Math.sin(rx);
+      const y2 = p[1] * cx - z1 * sx;
+      const z2 = p[1] * sx + z1 * cx;
+      return [x1, y2, z2];
+    }
+
+    function project3D(p, w, h, fov = 3.6, scale = 138) {
+      const dist = fov / (fov - p[2]);
+      const cx = w * 0.5;
+      const cy = h * 0.45;
+      return {
+        x: cx + p[0] * scale * dist,
+        y: cy - p[1] * scale * dist,
+        z: p[2],
+        s: dist
+      };
+    }
+
+    // Geometry 1: 4D Tesseract (16 vertices, 32 edges)
+    const tesseractVerts = [];
+    for (let i = 0; i < 16; i++) {
+      tesseractVerts.push([
+        i & 1 ? 1 : -1,
+        i & 2 ? 1 : -1,
+        i & 4 ? 1 : -1,
+        i & 8 ? 1 : -1
+      ]);
+    }
+    const tesseractEdges = [];
+    for (let i = 0; i < 16; i++) {
+      for (let b = 0; b < 4; b++) {
+        const j = i ^ (1 << b);
+        if (i < j) tesseractEdges.push([i, j, b]);
+      }
+    }
+
+    // Geometry 2: Golden-ratio Icosahedron + Inner Octahedron
+    const phi = (1 + Math.sqrt(5)) / 2;
+    const icoVerts = [
+      [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+      [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+      [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
+    ].map((v) => {
+      const len = Math.hypot(v[0], v[1], v[2]);
+      return [v[0] / len, v[1] / len, v[2] / len];
+    });
+    const icoFaces = [
+      [0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],
+      [1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],
+      [3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],
+      [4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]
+    ];
+    const octVerts = [[0.52,0,0],[-0.52,0,0],[0,0.52,0],[0,-0.52,0],[0,0,0.52],[0,0,-0.52]];
+    const octEdges = [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]];
+
+    function drawBackgroundFrame(w, h) {
+      // Subtle editorial crosshair & orbital ring
+      ctx.strokeStyle = "rgba(23, 22, 20, 0.06)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(w * 0.5, h * 0.45, Math.min(w, h) * 0.34, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5 - 12, h * 0.45);
+      ctx.lineTo(w * 0.5 + 12, h * 0.45);
+      ctx.moveTo(w * 0.5, h * 0.45 - 12);
+      ctx.lineTo(w * 0.5, h * 0.45 + 12);
+      ctx.stroke();
+    }
+
+    function drawTesseract(w, h) {
+      const ca = Math.cos(phase4D), sa = Math.sin(phase4D);
+      const cb = Math.cos(phase4D * 0.7), sb = Math.sin(phase4D * 0.7);
+      const baseScale = Math.min(w, h) * 0.285;
+      const pts = tesseractVerts.map(([x, y, z, w4]) => {
+        // 4D rotation in XW and ZW planes
+        const x1 = x * ca - w4 * sa;
+        const w1 = x * sa + w4 * ca;
+        const z1 = z * cb - w1 * sb;
+        const w2 = z * sb + w1 * cb;
+        const p4 = 2.0 / (2.95 - w2);
+        const p3 = rotate3D([x1 * p4, y * p4, z1 * p4], rotX, rotY);
+        return project3D(p3, w, h, 4.2, baseScale);
+      });
+
+      const sortedEdges = tesseractEdges
+        .map(([i, j, bit]) => ({ i, j, bit, z: (pts[i].z + pts[j].z) * 0.5 }))
+        .sort((a, b) => a.z - b.z);
+
+      for (const e of sortedEdges) {
+        const a = pts[e.i], b = pts[e.j];
+        const depthAlpha = Math.max(0.24, Math.min(0.95, 0.52 + e.z * 0.35));
+        if (e.bit === 3) {
+          ctx.strokeStyle = `rgba(22, 101, 81, ${depthAlpha})`; // 4D struts in jade
+          ctx.lineWidth = 1.5;
+        } else if ((e.i & 8) && (e.j & 8)) {
+          ctx.strokeStyle = `rgba(196, 77, 41, ${depthAlpha})`; // Inner/outer cell in terracotta
+          ctx.lineWidth = 1.9;
+        } else {
+          ctx.strokeStyle = `rgba(23, 22, 20, ${depthAlpha * 0.78})`; // Charcoal frame
+          ctx.lineWidth = 1.4;
+        }
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+
+      for (const p of pts) {
+        ctx.fillStyle = p.z > 0 ? "#C44D29" : "#171614";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.3 * p.s, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawIcosahedron(w, h) {
+      const pts3 = icoVerts.map((v) => rotate3D(v, rotX, rotY));
+      const pts2 = pts3.map((v) => project3D(v, w, h, 3.8, 86));
+
+      // Painter's sort triangular facets
+      const faces = icoFaces
+        .map((f, idx) => ({
+          f,
+          idx,
+          z: (pts3[f[0]][2] + pts3[f[1]][2] + pts3[f[2]][2]) / 3
+        }))
+        .sort((a, b) => a.z - b.z);
+
+      for (const item of faces) {
+        const [i, j, k] = item.f;
+        const a = pts2[i], b = pts2[j], c = pts2[k];
+        const shade = Math.max(0.04, Math.min(0.24, 0.13 + item.z * 0.12));
+        ctx.fillStyle =
+          item.idx % 2 === 0
+            ? `rgba(196, 77, 41, ${shade})`
+            : `rgba(22, 101, 81, ${shade * 0.9})`;
+        ctx.strokeStyle = item.z > 0 ? "rgba(23, 22, 20, 0.65)" : "rgba(23, 22, 20, 0.22)";
+        ctx.lineWidth = item.z > 0 ? 1.4 : 0.9;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.lineTo(c.x, c.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Inner counter-rotating octahedron core
+      const corePts = octVerts.map((v) => project3D(rotate3D(v, -rotX * 1.4, -rotY * 1.4), w, h, 3.8, 86));
+      ctx.strokeStyle = "rgba(196, 77, 41, 0.85)";
+      ctx.lineWidth = 1.3;
+      for (const [i, j] of octEdges) {
+        ctx.beginPath();
+        ctx.moveTo(corePts[i].x, corePts[i].y);
+        ctx.lineTo(corePts[j].x, corePts[j].y);
+        ctx.stroke();
+      }
+    }
+
+    function drawMobius(w, h) {
+      const uSteps = 44;
+      const vSteps = 5;
+      const quads = [];
+      for (let i = 0; i < uSteps; i++) {
+        const u0 = (i / uSteps) * Math.PI * 2;
+        const u1 = ((i + 1) / uSteps) * Math.PI * 2;
+        for (let j = 0; j < vSteps; j++) {
+          const v0 = -0.36 + (j / vSteps) * 0.72;
+          const v1 = -0.36 + ((j + 1) / vSteps) * 0.72;
+          const sample = (u, v) => {
+            const r = 0.85 + v * Math.cos(u * 0.5);
+            const x = r * Math.cos(u);
+            const y = r * Math.sin(u);
+            const z = v * Math.sin(u * 0.5);
+            return rotate3D([x, y, z], rotX, rotY);
+          };
+          const p00 = sample(u0, v0), p10 = sample(u1, v0);
+          const p11 = sample(u1, v1), p01 = sample(u0, v1);
+          const zAvg = (p00[2] + p10[2] + p11[2] + p01[2]) * 0.25;
+          quads.push({
+            pts: [p00, p10, p11, p01].map((p) => project3D(p, w, h, 3.8, 92)),
+            z: zAvg,
+            uFrac: i / uSteps,
+            edgeRibbon: j === 0 || j === vSteps - 1
+          });
+        }
+      }
+
+      quads.sort((a, b) => a.z - b.z);
+      for (const q of quads) {
+        const [a, b, c, d] = q.pts;
+        const light = Math.max(0.08, Math.min(0.32, 0.19 + q.z * 0.14));
+        ctx.fillStyle =
+          Math.sin(q.uFrac * Math.PI * 2) >= 0
+            ? `rgba(196, 77, 41, ${light})`
+            : `rgba(22, 101, 81, ${light})`;
+        ctx.strokeStyle = q.z > 0 ? "rgba(23, 22, 20, 0.42)" : "rgba(23, 22, 20, 0.16)";
+        ctx.lineWidth = q.edgeRibbon ? 1.2 : 0.7;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.lineTo(c.x, c.y);
+        ctx.lineTo(d.x, d.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
     function drawHeroCanvas() {
       const { w, h, dpr } = resizeCanvas(heroCanvas);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      const cx = w * 0.5;
-      const cy = h * 0.5;
-      const scale = 28;
-      const driftX = (pointer.x - 0.5) * 0.45;
-      const driftY = (pointer.y - 0.5) * 0.45;
-
-      // Choose transformation matrix based on active mode
-      let m = [1, 0, 0, 1];
-      if (mode === "basis") {
-        m = [
-          1.15 + Math.sin(tick * 0.015) * 0.08 + driftX * 0.4,
-          0.25 + driftY * 0.3,
-          -0.18 + driftX * 0.25,
-          1.05 + Math.cos(tick * 0.015) * 0.08
-        ];
-      } else if (mode === "shear") {
-        m = [1.0, 0.72 + Math.sin(tick * 0.018) * 0.16 + driftX * 0.4, 0.0, 1.0];
-      } else if (mode === "rotate") {
-        const a = tick * 0.012 + driftX * 0.9;
-        m = [Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a)];
+      if (!dragging) {
+        rotX += velX;
+        rotY += velY;
+        // Blend inertia smoothly back to subtle idle spin
+        velX = velX * 0.96 + 0.0018 * 0.04;
+        velY = velY * 0.96 + 0.0045 * 0.04;
       }
+      phase4D += 0.008;
 
-      const project = (gx, gy) => ({
-        x: cx + (m[0] * gx + m[1] * gy) * scale,
-        y: cy - (m[2] * gx + m[3] * gy) * scale
-      });
+      drawBackgroundFrame(w, h);
+      if (mode === "tesseract") drawTesseract(w, h);
+      else if (mode === "icosahedron") drawIcosahedron(w, h);
+      else drawMobius(w, h);
 
-      // Subtle reference grid
-      ctx.strokeStyle = "rgba(23, 22, 20, 0.06)";
-      ctx.lineWidth = 1;
-      for (let i = -8; i <= 8; i++) {
-        ctx.beginPath();
-        ctx.moveTo(cx + i * scale, 0);
-        ctx.lineTo(cx + i * scale, h);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(0, cy + i * scale);
-        ctx.lineTo(w, cy + i * scale);
-        ctx.stroke();
-      }
-
-      // Transformed grid lines
-      ctx.strokeStyle = "rgba(196, 77, 41, 0.22)";
-      ctx.lineWidth = 1.1;
-      for (let i = -4; i <= 4; i++) {
-        const p1 = project(i, -4);
-        const p2 = project(i, 4);
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
-        ctx.stroke();
-
-        const q1 = project(-4, i);
-        const q2 = project(4, i);
-        ctx.beginPath();
-        ctx.moveTo(q1.x, q1.y);
-        ctx.lineTo(q2.x, q2.y);
-        ctx.stroke();
-      }
-
-      // Basis vectors e1 (terracotta) and e2 (jade)
-      const o = project(0, 0);
-      const e1 = project(2, 0);
-      const e2 = project(0, 2);
-      const sum = project(2, 2);
-
-      // Parallelogram fill
-      ctx.fillStyle = "rgba(22, 101, 81, 0.09)";
-      ctx.beginPath();
-      ctx.moveTo(o.x, o.y);
-      ctx.lineTo(e1.x, e1.y);
-      ctx.lineTo(sum.x, sum.y);
-      ctx.lineTo(e2.x, e2.y);
-      ctx.closePath();
-      ctx.fill();
-
-      function drawArrow(from, to, color) {
-        ctx.strokeStyle = color;
-        ctx.fillStyle = color;
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.moveTo(from.x, from.y);
-        ctx.lineTo(to.x, to.y);
-        ctx.stroke();
-
-        const ang = Math.atan2(to.y - from.y, to.x - from.x);
-        ctx.beginPath();
-        ctx.moveTo(to.x, to.y);
-        ctx.lineTo(to.x - 8 * Math.cos(ang - 0.4), to.y - 8 * Math.sin(ang - 0.4));
-        ctx.lineTo(to.x - 8 * Math.cos(ang + 0.4), to.y - 8 * Math.sin(ang + 0.4));
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      drawArrow(o, e1, "#C44D29");
-      drawArrow(o, e2, "#166551");
-
-      tick += 1;
       requestAnimationFrame(drawHeroCanvas);
     }
     requestAnimationFrame(drawHeroCanvas);

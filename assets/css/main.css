@@ -112,24 +112,18 @@ input {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
   background: var(--accent);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  box-shadow: 0 0 0 3px rgba(196, 77, 41, 0.16);
+  flex-shrink: 0;
 }
 
 .brand-text {
@@ -386,7 +380,7 @@ input {
 
 .hero-canvas-wrap {
   position: relative;
-  height: 230px;
+  height: 256px;
   background: #fbf9f5;
   border-bottom: 1px solid var(--border);
 }
@@ -395,6 +389,12 @@ input {
   width: 100%;
   height: 100%;
   display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+#heroVectorCanvas.is-dragging {
+  cursor: grabbing;
 }
 
 .canvas-overlay-controls {
@@ -1301,5 +1301,9 @@ input {
   .icon-btn {
     width: 33px;
     height: 33px;
+  }
+
+  .canvas-overlay-controls .badge {
+    display: none;
   }
 }
