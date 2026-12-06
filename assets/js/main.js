@@ -439,7 +439,7 @@
       const lang = window.SITE_I18N ? window.SITE_I18N.getLang() : "en";
       const rankLabels = {
         en: ["2 (Full)", "1 (Collapsed)"],
-        az: ["2 (Tam)", "1 (Sıxılmış)"],
+        az: ["2 (Tam)", "1 (Natamam)"],
         ru: ["2 (Полный)", "1 (Вырожденный)"]
       }[lang] || ["2 (Full)", "1 (Collapsed)"];
       const rank = Math.abs(det) > 1e-6 ? rankLabels[0] : (a || b || c || d ? rankLabels[1] : "0");
@@ -617,113 +617,113 @@
     },
     az: {
       "0": {
-        badge: "MƏRHƏLƏ 0 · KOMPÜTER SƏRBƏSTLİYİ",
-        title: "Aparat Təminatı, Klaviatura Sürəti və İş Mühiti",
-        summary: "Kod yazmazdan əvvəl maşını dərindən mənimsəmək: CPU/RAM/SSD arxitekturası, kor yazı (>40–50 WPM), zsh terminalı, Git/GitHub və VS Code.",
+        badge: "MƏRHƏLƏ 0 · KOMPÜTER SAVADLILIĞI",
+        title: "Aparat quruluşu, sürətli yazı və iş mühiti",
+        summary: "Böyük layihələrə keçməzdən əvvəl alətlərə tam hakim olmaq: CPU/RAM/SSD məntiqi, klaviaturaya baxmadan yazı (>40–50 WPM), zsh terminalı, Git/GitHub və VS Code.",
         modules: [
-          ["01.01 Aparat, ƏS və Kompüterin İş Prinsipi", "CPU dövrləri, RAM vs SSD, ikilik sistem və əməliyyat sistemi nüvəsi"],
-          ["01.02 Sürətli Yazı və Klaviatura İdarəetməsi", "Klaviaturaya baxmadan yazmaq və qısayollar"],
-          ["01.03 Terminal və Shell Əsasları", "macOS/Linux zsh naviqasiyası, fayl əməliyyatları və icazələr"],
-          ["01.04 Sıfırdan Git və GitHub", "Commit-lər, branch-lər, sinxronizasiya və portfolio paylaşımı"],
-          ["01.05 Developer Mühiti və Alətlər", "VS Code, linterlər, formatlayıcılar və Homebrew"]
+          ["01.01 Kompüterin arxitekturası və ƏS", "CPU iş prinsipi, RAM və SSD fərqi, ikilik sistem və əməliyyat sistemi nüvəsi"],
+          ["01.02 Sürətli yazı və klaviatura vərdişləri", "Klaviaturaya baxmadan yazmaq və əsas qısayollar"],
+          ["01.03 Terminal və Shell əsasları", "macOS/Linux zsh mühitində fayllar, axınlar (pipes) və icazələrlə iş"],
+          ["01.04 Sıfırdan Git və GitHub", "Commit tarixçəsi, branch-lər, uzaq repozitoriya ilə sinxronizasiya"],
+          ["01.05 İş mühiti və alətlər", "VS Code tənzimləmələri, linterlər, formatlayıcılar və Homebrew"]
         ]
       },
       "1": {
         badge: "MƏRHƏLƏ 1 · PROQRAMLAŞDIRMA ƏSASLARI",
-        title: "Python Sintaksisi, Debug və 10 Mini-Layihə",
-        summary: "Məsələlərin hissələrə bölünməsi, psevdokod, Python verilən strukturları, xətaların təhlili və 10 praktiki CLI/API layihəsi.",
+        title: "Python sintaksisi, xəta təhlili və 10 kiçik layihə",
+        summary: "Məsələni hissələrə bölməyi öyrənmək, psevdokod yazmaq, Python verilən strukturlarını tətbiq etmək və 10 müstəqil CLI/API proqramı hazırlamaq.",
         modules: [
-          ["02.01 Proqramçı Kimi Düşünmək", "Alqoritmik dekompozisiya, blok-sxemlər və məntiq"],
-          ["02.02 Python Əsasları və İlk Proqramlar", "Tiplər, dövrlər, funksiyalar, lüğətlər və fayl əməliyyatları"],
-          ["02.03 Debug və Problemlərin Həlli", "Traceback oxumaq və kənar halları yoxlamaq"],
-          ["02.04 10 Ardıcıl Başlanğıc Layihəsi", "Valyuta çeviricisindən parol generatoru və Markdown avtomatlaşdırmasına"]
+          ["02.01 Proqramçı düşüncəsi", "Problemi alt-məsələlərə bölmək, alqoritmik addımlar və məntiq"],
+          ["02.02 Python əsasları və ilk proqramlar", "Verilən tipləri, dövrlər, funksiyalar, lüğətlər və fayllarla iş"],
+          ["02.03 Xətaların tapılması (Debug)", "Traceback oxumaq və kənar halları yoxlamaq vərdişi"],
+          ["02.04 10 Praktiki Python layihəsi", "Valyuta çeviricisindən parol generatoru və Markdown avtomatlaşdırmasına qədər"]
         ]
       },
       "2": {
-        badge: "MƏRHƏLƏ 2 · ƏSAS CS ARXİTEKTURASI",
-        title: "Verilən Strukturları, C Yaddaş Modeli, ƏS və Şəbəkə",
-        summary: "Yüksək səviyyəli Python kodunun altında baş verənləri anlamaq: Stack vs Heap, C göstəriciləri, Big-O mürəkkəbliyi, virtual yaddaş və TCP/IP + HTTP.",
+        badge: "MƏRHƏLƏ 2 · KOMPÜTER ELMLƏRİNİN ÖZƏYİ",
+        title: "Verilən strukturları, C-də yaddaş, ƏS və şəbəkələr",
+        summary: "Python kimi yüksək səviyyəli dillərin altında nə baş verdiyini anlamaq: Stack və Heap, C-də göstəricilər, Big-O qiymətləndirməsi, virtual yaddaş və TCP/IP + HTTP.",
         modules: [
-          ["03.01 Verilən Strukturları və Alqoritmlər", "Big-O analizi, massivlər, bağlı siyahılar, xəritələr, ağaclar"],
-          ["03.02 Kod Necə İşləyir (C və Yaddaş)", "Kompilyatorlar, göstəricilər, malloc/free və stack çərçivələri"],
-          ["03.03 Əməliyyat Sistemləri və Fayl Sistemləri", "Proseslər, axınlar, virtual yaddaş və sistem çağırışları"],
-          ["03.04 Kompüter Şəbəkələri və Veb", "IP, TCP/UDP, DNS, HTTP/HTTPS, REST API və JSON"]
+          ["03.01 Verilən strukturları və alqoritmlər", "Big-O mürəkkəbliyi, massivlər, bağlı siyahılar, heş-cədvəllər, ağaclar"],
+          ["03.02 Kodun aparatda icrası (C və yaddaş)", "Kompilyatorlar, göstəricilər, malloc/free və yaddaş idarəetməsi"],
+          ["03.03 Əməliyyat sistemləri", "Proseslər, axınlar (threads), paralellik, virtual yaddaş və sistem çağırışları"],
+          ["03.04 Kompüter şəbəkələri və Veb", "IP, TCP/UDP, DNS, HTTP/HTTPS, REST API və JSON"]
         ]
       },
       "3": {
-        badge: "MƏRHƏLƏ 3 · KURSLAR VƏ C++ KÖRPÜSÜ",
-        title: "Harvard CS50x, MIT Missing Semester və HITSZ 2-ci Kurs Hazırlığı",
-        summary: "Dünya səviyyəli pulsuz proqramlar və JetBrains CLion ilə HITSZ-in 2-ci kurs C++ OOP və Verilən Strukturları fənlərinə keçid.",
+        badge: "MƏRHƏLƏ 3 · KURSLAR VƏ C++ HAZIRLIĞI",
+        title: "Harvard CS50x, MIT Missing Semester və 2-ci kursa keçid",
+        summary: "Dünyanın aparıcı açıq proqramları ilə yanaşı, JetBrains CLion üzərindən HITSZ-in 2-ci kurs C++ OOP və Verilən Strukturları fənlərinə hazırlıq.",
         modules: [
-          ["04.01 Ən Yaxşı Pulsuz Proqramlar", "Harvard CS50x, MIT Missing Semester, OSSU və TeachYourselfCS"],
-          ["04.02 Kanallar və Kitablar", "3Blue1Brown, Ben Eater, Computerphile, NeetCode və ThePrimeagen"],
-          ["04.03 İnteraktiv Təcrübə Platformaları", "Exercism, LeetCode, freeCodeCamp və HackerRank"],
-          ["04.04 GitHub Student Pack və HITSZ C++ Körpüsü", "JetBrains CLion, Copilot və C++ göstəriciləri/OOP hazırlığı"]
+          ["04.01 Seçilmiş açıq kurslar", "Harvard CS50x, MIT Missing Semester, OSSU və TeachYourselfCS"],
+          ["04.02 Texniki kanallar və kitablar", "3Blue1Brown, Ben Eater, Computerphile, NeetCode və ThePrimeagen"],
+          ["04.03 Təcrübə platformaları", "Exercism, LeetCode, freeCodeCamp və HackerRank"],
+          ["04.04 GitHub Student Pack və C++ keçidi", "JetBrains CLion, Copilot və C++-da göstəricilər/OOP üzrə ilkin məşqlər"]
         ]
       },
       "4": {
-        badge: "MƏRHƏLƏ 4 · SİSTEMLİ TƏCRÜBƏ",
-        title: "Tutorial Tələsindən Çıxış və Həftəlik Qrafik",
-        summary: "80/20 layihə metodu, Feynman izah üsulu və həftəlik 10–20 saatlıq praktik məşğələ cədvəli ilə davamlı inkişaf.",
+        badge: "MƏRHƏLƏ 4 · DAVAMLI PRAKTİKA",
+        title: "Nəzəriyyədən real layihələrə və həftəlik rejim",
+        summary: "80/20 layihə prinsipi (daha çox kod, daha az passiv video), Feynman metodu və həftəlik 10–20 saatlıq praktik cədvəl.",
         modules: [
-          ["05.01 Tutorial Tələsindən Çıxış", "Rəsmi sənədləri oxumaq və müstəqil layihə qurmaq"],
-          ["05.02 Həftəlik Dərs və Praktika Cədvəli", "HITSZ riyaziyyat/fizika dərsləri ilə axşam kodlaşdırma balansını qurmaq"]
+          ["05.01 Passiv öyrənmədən real koda", "Rəsmi sənədlərdən istifadə və müstəqil layihə qurmaq"],
+          ["05.02 Həftəlik dərs və praktika balansı", "HITSZ riyaziyyat/fizika mühazirələri ilə axşam kodlaşdırmasının planlanması"]
         ]
       }
     },
     ru: {
       "0": {
-        badge: "ЭТАП 0 · СВОБОДНОЕ ВЛАДЕНИЕ ПК",
-        title: "Железо, скорость печати и рабочее окружение",
-        summary: "До написания больших программ — полное освоение машины: архитектура CPU/RAM/SSD, слепая печать (>40–50 WPM), терминал zsh, Git/GitHub и VS Code.",
+        badge: "ЭТАП 0 · ВЛАДЕНИЕ КОМПЬЮТЕРОМ",
+        title: "Архитектура ПК, скорость печати и рабочая среда",
+        summary: "База перед большой разработкой: как устроены CPU/RAM/SSD, слепая печать (>40–50 WPM), терминал zsh, Git/GitHub и настройка VS Code.",
         modules: [
-          ["01.01 Железо, ОС и логика компьютера", "Цикл CPU, RAM vs SSD, двоичный код и ядро ОС"],
-          ["01.02 Слепая печать и клавиатура", "Работа без взгляда на клавиши и быстрые хоткеи"],
-          ["01.03 Основы терминала и Shell", "Навигация в macOS/Linux zsh, каналы, файлы и права доступа"],
-          ["01.04 Git и GitHub с нуля", "Коммиты, ветки, удалённый репозиторий и публикация проектов"],
-          ["01.05 Среда разработки", "Настройка VS Code, линтеры, форматтеры и Homebrew"]
+          ["01.01 Архитектура железа и ОС", "Как работает процессор, память RAM vs SSD, двоичная логика и ядро ОС"],
+          ["01.02 Слепая печать и горячие клавиши", "Набор текста не глядя на клавиатуру и быстрая навигация"],
+          ["01.03 Терминал и Shell", "Работа в macOS/Linux zsh, конвейеры (pipes), файлы и права доступа"],
+          ["01.04 Git и GitHub с нуля", "История коммитов, ветки, удалённый репозиторий и публикация кода"],
+          ["01.05 Среда разработки", "Настройка VS Code, линтеров, форматтеров и Homebrew"]
         ]
       },
       "1": {
         badge: "ЭТАП 1 · ОСНОВЫ ПРОГРАММИРОВАНИЯ",
-        title: "Синтаксис Python, отладка и 10 мини-проектов",
-        summary: "Развитие алгоритмического мышления через декомпозицию, псевдокод, структуры данных Python, разбор ошибок и 10 реальных CLI/API утилит.",
+        title: "Ядро Python, отладка и 10 практических проектов",
+        summary: "Развитие алгоритмического мышления через декомпозицию, псевдокод, структуры данных Python, разбор ошибок и 10 небольших CLI/API программ.",
         modules: [
-          ["02.01 Мышление программиста", "Декомпозиция задач, блок-схемы, псевдокод и инварианты"],
-          ["02.02 Ядро Python и первые программы", "Типы, циклы, функции, словари, списки и работа с файлами"],
-          ["02.03 Отладка и поиск решений", "Чтение traceback, изоляция багов и граничных случаев"],
+          ["02.01 Алгоритмическое мышление", "Разбиение задачи на шаги, псевдокод и поиск инвариантов"],
+          ["02.02 Основы Python и первые утилиты", "Типы данных, циклы, функции, словари, списки и работа с файлами"],
+          ["02.03 Отладка и поиск ошибок", "Чтение traceback, проверка граничных условий и пошаговый разбор"],
           ["02.04 10 последовательных мини-проектов", "От конвертера валют и генератора паролей до автоматизации Markdown"]
         ]
       },
       "2": {
-        badge: "ЭТАП 2 · ЯДРО COMPUTER SCIENCE",
+        badge: "ЭТАП 2 · ОСНОВЫ COMPUTER SCIENCE",
         title: "Структуры данных, память в C, ОС и сети",
-        summary: "Понимание того, что происходит под капотом Python: стек и куча, указатели в C, сложность Big-O, виртуальная память и TCP/IP + HTTP.",
+        summary: "Понимание того, что скрыто за высокоуровневым кодом: стек и куча, указатели в C, оценка сложности Big-O, виртуальная память и TCP/IP + HTTP.",
         modules: [
-          ["03.01 Структуры данных и алгоритмы", "Анализ Big-O, массивы, связные списки, хеш-таблицы, деревья"],
-          ["03.02 Как код работает на уровне железа (C)", "Компиляторы, указатели, malloc/free и стековые фреймы"],
-          ["03.03 Операционные системы и файловые системы", "Процессы, потоки, конкурентность, виртуальная память и сисколы"],
-          ["03.04 Компьютерные сети и Web", "IP, TCP/UDP, DNS, HTTP/HTTPS, REST API и JSON"]
+          ["03.01 Структуры данных и алгоритмы", "Big-O, массивы, связные списки, хеш-таблицы, деревья и сортировки"],
+          ["03.02 Работа кода с памятью (C)", "Компиляторы, указатели, malloc/free и устройство стека"],
+          ["03.03 Операционные системы", "Процессы, потоки, конкурентность, виртуальная память и системные вызовы"],
+          ["03.04 Сети и веб-протоколы", "IP, TCP/UDP, DNS, HTTP/HTTPS, REST API и JSON"]
         ]
       },
       "3": {
         badge: "ЭТАП 3 · КУРСЫ И МОСТ К C++",
-        title: "Harvard CS50x, MIT Missing Semester и подготовка к 2 курсу HITSZ",
-        summary: "Лучшие мировые открытые курсы и переход к профильным предметам 2 курса HITSZ (ООП на C++ и структуры данных) в JetBrains CLion.",
+        title: "Harvard CS50x, MIT Missing Semester и подготовка ко 2 курсу HITSZ",
+        summary: "Сочетание сильнейших мировых курсов и ранней практики в JetBrains CLion перед профильными предметами 2-го курса HITSZ (ООП на C++ и структуры данных).",
         modules: [
-          ["04.01 Золотой стандарт курсов", "Harvard CS50x, MIT Missing Semester, OSSU и TeachYourselfCS"],
-          ["04.02 Каналы, книги и справочники", "3Blue1Brown, Ben Eater, Computerphile, NeetCode и ThePrimeagen"],
-          ["04.03 Интерактивные тренажёры", "Exercism, LeetCode, freeCodeCamp и HackerRank"],
-          ["04.04 GitHub Student Pack и C++ для HITSZ", "JetBrains CLion, Copilot и ранняя проработка указателей и ООП в C++"]
+          ["04.01 Опорные курсы", "Harvard CS50x, MIT Missing Semester, OSSU и TeachYourselfCS"],
+          ["04.02 Каналы и книги", "3Blue1Brown, Ben Eater, Computerphile, NeetCode и ThePrimeagen"],
+          ["04.03 Интерактивная практика", "Exercism, LeetCode, freeCodeCamp и HackerRank"],
+          ["04.04 GitHub Student Pack и C++", "JetBrains CLion, Copilot и ранняя проработка указателей и ООП на C++"]
         ]
       },
       "4": {
-        badge: "ЭТАП 4 · ОСОЗНАННАЯ ПРАКТИКА",
-        title: "Выход из туториалов и недельный ритм",
-        summary: "Долгосрочный прогресс по правилу 80/20 (проектный метод), метод Фейнмана и чёткое расписание по 10–20 часов практики в неделю.",
+        badge: "ЭТАП 4 · СИСТЕМА ПРАКТИКИ",
+        title: "Проектный подход и недельный ритм",
+        summary: "Правило 80/20 в пользу собственного кода вместо бесконечных видеоуроков, метод Фейнмана и чёткое расписание на 10–20 часов практики в неделю.",
         modules: [
-          ["05.01 Выход из Tutorial Hell", "Чтение официальной документации и самостоятельная разработка"],
-          ["05.02 Недельное расписание и цели", "Баланс между лекциями математики/физики в HITSZ и вечерним кодом"]
+          ["05.01 От уроков к самостоятельной разработке", "Работа с официальной документацией и решение задач без подсказок"],
+          ["05.02 Недельный баланс учёбы и кода", "Сочетание лекций по математике/физике в HITSZ с вечерней практикой"]
         ]
       }
     }
