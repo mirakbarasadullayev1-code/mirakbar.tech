@@ -13,10 +13,11 @@
   <meta property="og:description" content="Computer Science & Technology undergraduate at HITSZ (Class of 2026). Interactive STEM labs, CS Ground Zero roadmap, and study notes." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/main.css" />
 </head>
 <body id="top">
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
   <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
@@ -91,41 +92,23 @@
             </div>
           </div>
 
-          <aside class="hero-panel" aria-label="Academic dossier and interactive 3D geometry">
-            <div class="hero-panel-bar">
-              <span>ABSTRACT 3D GEOMETRY</span>
-              <span data-shenzhen-time>--:--:-- UTC+8</span>
-            </div>
+          <div class="hero-sculpture" aria-label="Interactive 3D composition">
             <div class="hero-canvas-wrap">
               <canvas id="heroVectorCanvas"></canvas>
-              <div class="canvas-overlay-controls">
-                <div class="canvas-pills" role="group" aria-label="Abstract 3D figure">
-                  <button class="pill-btn is-active" type="button" data-hero-mode="tesseract">Tesseract</button>
-                  <button class="pill-btn" type="button" data-hero-mode="icosahedron">Icosahedron</button>
-                  <button class="pill-btn" type="button" data-hero-mode="mobius">Möbius</button>
-                </div>
-                <span class="badge" style="pointer-events:auto;">Drag to rotate</span>
-              </div>
             </div>
-            <div class="hero-dossier-rows">
-              <div class="dossier-item">
-                <span class="dossier-label">Institution</span>
-                <span class="dossier-val">HITSZ (C9 League)</span>
+            <div class="sculpture-controls">
+              <div class="canvas-pills" role="group" aria-label="3D composition switcher">
+                <button class="pill-btn is-active" type="button" data-hero-mode="astrolabe">Astrolabe</button>
+                <button class="pill-btn" type="button" data-hero-mode="lorenz">Lorenz Flow</button>
+                <button class="pill-btn" type="button" data-hero-mode="helix">Double Helix</button>
               </div>
-              <div class="dossier-item">
-                <span class="dossier-label">Cohort</span>
-                <span class="dossier-val">Class of 2026 · CS-1</span>
-              </div>
-              <div class="dossier-item">
-                <span class="dossier-label">Campus Base</span>
-                <span class="dossier-val">Nanshan, Shenzhen</span>
-              </div>
-              <div class="dossier-item">
-                <span class="dossier-label">Degree Target</span>
-                <span class="dossier-val">B.Eng. · 113.5 Credits</span>
-              </div>
+              <span class="sculpture-hint">
+                <span>Drag to rotate</span>
+                <span>·</span>
+                <span data-shenzhen-time>--:--:-- UTC+8</span>
+              </span>
             </div>
-          </aside>
+          </div>
         </div>
 
         <div class="meta-strip">

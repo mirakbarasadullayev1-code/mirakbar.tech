@@ -78,19 +78,19 @@
     });
   }
 
-  // ---------------- Hero Interactive 3D Abstract Geometry Canvas ----------------
+  // ---------------- Hero Interactive 3D Sculptures (Nocturne Gold) ----------------
   const heroCanvas = document.getElementById("heroVectorCanvas");
   if (heroCanvas) {
     const ctx = heroCanvas.getContext("2d");
-    let mode = "tesseract";
+    let mode = "astrolabe";
     let rotX = 0.42;
     let rotY = 0.65;
-    let velX = 0.0025;
-    let velY = 0.0055;
+    let velX = 0.0018;
+    let velY = 0.0042;
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
-    let phase4D = 0;
+    let tick = 0;
 
     function resizeCanvas(canvas) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -100,7 +100,6 @@
       return { w: rect.width, h: rect.height, dpr };
     }
 
-    // Drag-to-rotate with smooth inertia
     heroCanvas.addEventListener("pointerdown", (e) => {
       dragging = true;
       lastX = e.clientX;
@@ -117,8 +116,8 @@
       const dy = e.clientY - lastY;
       lastX = e.clientX;
       lastY = e.clientY;
-      velY = dx * 0.009;
-      velX = dy * 0.009;
+      velY = dx * 0.0085;
+      velX = dy * 0.0085;
       rotY += velY;
       rotX += velX;
     });
@@ -144,7 +143,6 @@
     });
 
     function rotate3D(p, rx, ry) {
-      // Rotate around Y then X
       const cy = Math.cos(ry), sy = Math.sin(ry);
       const x1 = p[0] * cy - p[2] * sy;
       const z1 = p[0] * sy + p[2] * cy;
@@ -154,209 +152,236 @@
       return [x1, y2, z2];
     }
 
-    function project3D(p, w, h, fov = 3.6, scale = 138) {
+    function project3D(p, w, h, fov, scale) {
       const dist = fov / (fov - p[2]);
-      const cx = w * 0.5;
-      const cy = h * 0.45;
       return {
-        x: cx + p[0] * scale * dist,
-        y: cy - p[1] * scale * dist,
+        x: w * 0.5 + p[0] * scale * dist,
+        y: h * 0.5 - p[1] * scale * dist,
         z: p[2],
         s: dist
       };
     }
 
-    // Geometry 1: 4D Tesseract (16 vertices, 32 edges)
-    const tesseractVerts = [];
-    for (let i = 0; i < 16; i++) {
-      tesseractVerts.push([
-        i & 1 ? 1 : -1,
-        i & 2 ? 1 : -1,
-        i & 4 ? 1 : -1,
-        i & 8 ? 1 : -1
-      ]);
+    // ---- Composition 1: Celestial Harmonic Astrolabe (Fibonacci Core + Crown Wave + Gyro Rings) ----
+    const fibSphere = [];
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < 150; i++) {
+      const y = 1 - (i / 149) * 2;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = goldenAngle * i;
+      fibSphere.push([Math.cos(theta) * r * 0.52, y * 0.52, Math.sin(theta) * r * 0.52]);
     }
-    const tesseractEdges = [];
-    for (let i = 0; i < 16; i++) {
-      for (let b = 0; b < 4; b++) {
-        const j = i ^ (1 << b);
-        if (i < j) tesseractEdges.push([i, j, b]);
+
+    const crownPts = [];
+    const crownEdges = [];
+    const crownU = 60, crownV = 10;
+    for (let i = 0; i < crownU; i++) {
+      const u = (i / crownU) * Math.PI * 2;
+      const waveR = 1.05 + 0.22 * Math.cos(5 * u);
+      const waveZ = 0.28 * Math.sin(3 * u);
+      for (let j = 0; j < crownV; j++) {
+        const v = (j / crownV) * Math.PI * 2 + u * 2.5;
+        const tube = 0.14;
+        const rLocal = waveR + tube * Math.cos(v);
+        crownPts.push([
+          rLocal * Math.cos(u),
+          rLocal * Math.sin(u),
+          waveZ + tube * Math.sin(v)
+        ]);
+        const idx = i * crownV + j;
+        crownEdges.push([idx, ((i + 1) % crownU) * crownV + j]);
+        if (j % 2 === 0) crownEdges.push([idx, i * crownV + ((j + 1) % crownV)]);
       }
     }
 
-    // Geometry 2: Golden-ratio Icosahedron + Inner Octahedron
-    const phi = (1 + Math.sqrt(5)) / 2;
-    const icoVerts = [
-      [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
-      [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
-      [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
-    ].map((v) => {
-      const len = Math.hypot(v[0], v[1], v[2]);
-      return [v[0] / len, v[1] / len, v[2] / len];
-    });
-    const icoFaces = [
-      [0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],
-      [1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],
-      [3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],
-      [4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]
-    ];
-    const octVerts = [[0.52,0,0],[-0.52,0,0],[0,0.52,0],[0,-0.52,0],[0,0,0.52],[0,0,-0.52]];
-    const octEdges = [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]];
+    const innerOct = [[0.72,0,0],[-0.72,0,0],[0,0.72,0],[0,-0.72,0],[0,0,0.72],[0,0,-0.72]];
+    const innerOctEdges = [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]];
 
-    function drawBackgroundFrame(w, h) {
-      // Subtle editorial crosshair & orbital ring
-      ctx.strokeStyle = "rgba(23, 22, 20, 0.06)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(w * 0.5, h * 0.45, Math.min(w, h) * 0.34, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(w * 0.5 - 12, h * 0.45);
-      ctx.lineTo(w * 0.5 + 12, h * 0.45);
-      ctx.moveTo(w * 0.5, h * 0.45 - 12);
-      ctx.lineTo(w * 0.5, h * 0.45 + 12);
-      ctx.stroke();
+    // ---- Composition 2: Lorenz Strange Attractor Flow ----
+    const lorenzPts = [];
+    let lx = 0.1, ly = 0, lz = 0;
+    const dt = 0.0065, sigma = 10, rho = 28, beta = 8 / 3;
+    for (let i = 0; i < 1600; i++) {
+      const dx = sigma * (ly - lx);
+      const dy = lx * (rho - lz) - ly;
+      const dz = lx * ly - beta * lz;
+      lx += dx * dt;
+      ly += dy * dt;
+      lz += dz * dt;
+      if (i > 120 && i % 2 === 0) {
+        lorenzPts.push([lx * 0.056, (lz - 25) * 0.056, ly * 0.056]);
+      }
     }
 
-    function drawTesseract(w, h) {
-      const ca = Math.cos(phase4D), sa = Math.sin(phase4D);
-      const cb = Math.cos(phase4D * 0.7), sb = Math.sin(phase4D * 0.7);
-      const baseScale = Math.min(w, h) * 0.285;
-      const pts = tesseractVerts.map(([x, y, z, w4]) => {
-        // 4D rotation in XW and ZW planes
-        const x1 = x * ca - w4 * sa;
-        const w1 = x * sa + w4 * ca;
-        const z1 = z * cb - w1 * sb;
-        const w2 = z * sb + w1 * cb;
-        const p4 = 2.0 / (2.95 - w2);
-        const p3 = rotate3D([x1 * p4, y * p4, z1 * p4], rotX, rotY);
-        return project3D(p3, w, h, 4.2, baseScale);
+    // ---- Composition 3: Double Helix Toroidal Ring ----
+    const helixA = [], helixB = [], helixRungs = [];
+    const helixSteps = 160;
+    for (let i = 0; i < helixSteps; i++) {
+      const t = (i / helixSteps) * Math.PI * 2;
+      const turns = 7;
+      const rMajor = 0.96;
+      const rMinor = 0.25;
+      const makeStrand = (offset) => {
+        const a = turns * t + offset;
+        const rr = rMajor + rMinor * Math.cos(a);
+        return [rr * Math.cos(t), rr * Math.sin(t), rMinor * Math.sin(a)];
+      };
+      helixA.push(makeStrand(0));
+      helixB.push(makeStrand(Math.PI));
+      if (i % 4 === 0) helixRungs.push(i);
+    }
+
+    function drawOrbitalRings(w, h, scale) {
+      const cx = w * 0.5, cy = h * 0.5;
+      const rings = [
+        { rx: 1.56, ry: 0.58, tilt: 0.42 + rotY * 0.18, speed: 1, color: "rgba(217, 179, 114, 0.22)", dot: "#D9B372" },
+        { rx: 1.62, ry: 0.64, tilt: -0.68 - rotX * 0.22, speed: -0.75, color: "rgba(111, 179, 155, 0.20)", dot: "#6FB39B" },
+        { rx: 1.38, ry: 1.38, tilt: 0, speed: 0.45, color: "rgba(244, 241, 234, 0.07)", dot: "#F4F1EA" }
+      ];
+      for (let idx = 0; idx < rings.length; idx++) {
+        const rg = rings[idx];
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rg.tilt);
+        ctx.strokeStyle = rg.color;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, scale * rg.rx, scale * rg.ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const ang = tick * 0.015 * rg.speed + idx * 2.1;
+        ctx.fillStyle = rg.dot;
+        ctx.beginPath();
+        ctx.arc(Math.cos(ang) * scale * rg.rx, Math.sin(ang) * scale * rg.ry, 2.7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawAstrolabe(w, h, scale) {
+      drawOrbitalRings(w, h, scale);
+
+      // 1. Inner rotating octahedron crystal
+      const octProj = innerOct.map((v) =>
+        project3D(rotate3D(v, -rotX * 0.7 + tick * 0.004, -rotY * 0.7 - tick * 0.006), w, h, 4.6, scale)
+      );
+      ctx.strokeStyle = "rgba(217, 179, 114, 0.42)";
+      ctx.lineWidth = 1;
+      for (const [i, j] of innerOctEdges) {
+        ctx.beginPath();
+        ctx.moveTo(octProj[i].x, octProj[i].y);
+        ctx.lineTo(octProj[j].x, octProj[j].y);
+        ctx.stroke();
+      }
+
+      // 2. Crown wave mesh + points
+      const crownProj = crownPts.map((pt, idx) => {
+        const breathe = 1 + 0.03 * Math.sin(tick * 0.02 + idx * 0.04);
+        const r = rotate3D([pt[0] * breathe, pt[1] * breathe, pt[2] * breathe], rotX, rotY);
+        return project3D(r, w, h, 4.6, scale);
       });
 
-      const sortedEdges = tesseractEdges
-        .map(([i, j, bit]) => ({ i, j, bit, z: (pts[i].z + pts[j].z) * 0.5 }))
-        .sort((a, b) => a.z - b.z);
-
-      for (const e of sortedEdges) {
-        const a = pts[e.i], b = pts[e.j];
-        const depthAlpha = Math.max(0.24, Math.min(0.95, 0.52 + e.z * 0.35));
-        if (e.bit === 3) {
-          ctx.strokeStyle = `rgba(22, 101, 81, ${depthAlpha})`; // 4D struts in jade
-          ctx.lineWidth = 1.5;
-        } else if ((e.i & 8) && (e.j & 8)) {
-          ctx.strokeStyle = `rgba(196, 77, 41, ${depthAlpha})`; // Inner/outer cell in terracotta
-          ctx.lineWidth = 1.9;
-        } else {
-          ctx.strokeStyle = `rgba(23, 22, 20, ${depthAlpha * 0.78})`; // Charcoal frame
-          ctx.lineWidth = 1.4;
-        }
+      ctx.lineWidth = 0.6;
+      for (let k = 0; k < crownEdges.length; k++) {
+        const a = crownProj[crownEdges[k][0]], b = crownProj[crownEdges[k][1]];
+        const zAvg = (a.z + b.z) * 0.5;
+        const alpha = Math.max(0.06, Math.min(0.32, 0.16 + zAvg * 0.1));
+        ctx.strokeStyle = `rgba(217, 179, 114, ${alpha})`;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
         ctx.stroke();
       }
 
-      for (const p of pts) {
-        ctx.fillStyle = p.z > 0 ? "#C44D29" : "#171614";
+      // 3. Combine Fibonacci core + crown points and depth-sort
+      const allPts = [];
+      for (let i = 0; i < fibSphere.length; i++) {
+        const r = rotate3D(fibSphere[i], rotX + tick * 0.003, rotY - tick * 0.004);
+        const p = project3D(r, w, h, 4.6, scale);
+        allPts.push({ x: p.x, y: p.y, z: p.z, s: p.s, kind: i % 3 === 0 ? "sage" : "gold" });
+      }
+      for (let i = 0; i < crownProj.length; i++) {
+        allPts.push({ x: crownProj[i].x, y: crownProj[i].y, z: crownProj[i].z, s: crownProj[i].s, kind: i % 5 === 0 ? "gold" : "bone" });
+      }
+
+      allPts.sort((a, b) => a.z - b.z);
+      for (const p of allPts) {
+        const t = Math.max(0, Math.min(1, (p.z + 1.4) / 2.8));
+        const alpha = 0.22 + t * 0.76;
+        if (p.kind === "gold") ctx.fillStyle = `rgba(217, 179, 114, ${alpha})`;
+        else if (p.kind === "sage") ctx.fillStyle = `rgba(111, 179, 155, ${alpha})`;
+        else ctx.fillStyle = `rgba(244, 241, 234, ${alpha * 0.9})`;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.3 * p.s, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, (0.85 + t * 1.15) * p.s, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
-    function drawIcosahedron(w, h) {
-      const pts3 = icoVerts.map((v) => rotate3D(v, rotX, rotY));
-      const pts2 = pts3.map((v) => project3D(v, w, h, 3.8, 86));
+    function drawLorenz(w, h, scale) {
+      drawOrbitalRings(w, h, scale);
+      const pts = lorenzPts.map((pt) => project3D(rotate3D(pt, rotX, rotY), w, h, 4.6, scale * 0.98));
 
-      // Painter's sort triangular facets
-      const faces = icoFaces
-        .map((f, idx) => ({
-          f,
-          idx,
-          z: (pts3[f[0]][2] + pts3[f[1]][2] + pts3[f[2]][2]) / 3
-        }))
-        .sort((a, b) => a.z - b.z);
-
-      for (const item of faces) {
-        const [i, j, k] = item.f;
-        const a = pts2[i], b = pts2[j], c = pts2[k];
-        const shade = Math.max(0.04, Math.min(0.24, 0.13 + item.z * 0.12));
-        ctx.fillStyle =
-          item.idx % 2 === 0
-            ? `rgba(196, 77, 41, ${shade})`
-            : `rgba(22, 101, 81, ${shade * 0.9})`;
-        ctx.strokeStyle = item.z > 0 ? "rgba(23, 22, 20, 0.65)" : "rgba(23, 22, 20, 0.22)";
-        ctx.lineWidth = item.z > 0 ? 1.4 : 0.9;
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i];
+        const t = Math.max(0, Math.min(1, (b.z + 1.4) / 2.8));
+        const pulse = Math.abs(((i - Math.floor(tick * 1.8)) % 120 + 120) % 120) < 12;
+        ctx.strokeStyle = pulse
+          ? `rgba(111, 179, 155, ${0.45 + t * 0.5})`
+          : `rgba(217, 179, 114, ${0.12 + t * 0.34})`;
+        ctx.lineWidth = pulse ? 1.5 : 0.75;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
-        ctx.lineTo(c.x, c.y);
-        ctx.closePath();
-        ctx.fill();
         ctx.stroke();
       }
 
-      // Inner counter-rotating octahedron core
-      const corePts = octVerts.map((v) => project3D(rotate3D(v, -rotX * 1.4, -rotY * 1.4), w, h, 3.8, 86));
-      ctx.strokeStyle = "rgba(196, 77, 41, 0.85)";
-      ctx.lineWidth = 1.3;
-      for (const [i, j] of octEdges) {
+      for (let i = 0; i < pts.length; i += 2) {
+        const p = pts[i];
+        const t = Math.max(0, Math.min(1, (p.z + 1.4) / 2.8));
+        ctx.fillStyle = i % 6 === 0 ? `rgba(244, 241, 234, ${0.25 + t * 0.7})` : `rgba(217, 179, 114, ${0.2 + t * 0.7})`;
         ctx.beginPath();
-        ctx.moveTo(corePts[i].x, corePts[i].y);
-        ctx.lineTo(corePts[j].x, corePts[j].y);
-        ctx.stroke();
+        ctx.arc(p.x, p.y, (0.8 + t * 1.1) * p.s, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
 
-    function drawMobius(w, h) {
-      const uSteps = 44;
-      const vSteps = 5;
-      const quads = [];
-      for (let i = 0; i < uSteps; i++) {
-        const u0 = (i / uSteps) * Math.PI * 2;
-        const u1 = ((i + 1) / uSteps) * Math.PI * 2;
-        for (let j = 0; j < vSteps; j++) {
-          const v0 = -0.36 + (j / vSteps) * 0.72;
-          const v1 = -0.36 + ((j + 1) / vSteps) * 0.72;
-          const sample = (u, v) => {
-            const r = 0.85 + v * Math.cos(u * 0.5);
-            const x = r * Math.cos(u);
-            const y = r * Math.sin(u);
-            const z = v * Math.sin(u * 0.5);
-            return rotate3D([x, y, z], rotX, rotY);
-          };
-          const p00 = sample(u0, v0), p10 = sample(u1, v0);
-          const p11 = sample(u1, v1), p01 = sample(u0, v1);
-          const zAvg = (p00[2] + p10[2] + p11[2] + p01[2]) * 0.25;
-          quads.push({
-            pts: [p00, p10, p11, p01].map((p) => project3D(p, w, h, 3.8, 92)),
-            z: zAvg,
-            uFrac: i / uSteps,
-            edgeRibbon: j === 0 || j === vSteps - 1
-          });
-        }
-      }
+    function drawHelix(w, h, scale) {
+      drawOrbitalRings(w, h, scale);
+      const pA = helixA.map((pt) => project3D(rotate3D(pt, rotX, rotY), w, h, 4.6, scale));
+      const pB = helixB.map((pt) => project3D(rotate3D(pt, rotX, rotY), w, h, 4.6, scale));
 
-      quads.sort((a, b) => a.z - b.z);
-      for (const q of quads) {
-        const [a, b, c, d] = q.pts;
-        const light = Math.max(0.08, Math.min(0.32, 0.19 + q.z * 0.14));
-        ctx.fillStyle =
-          Math.sin(q.uFrac * Math.PI * 2) >= 0
-            ? `rgba(196, 77, 41, ${light})`
-            : `rgba(22, 101, 81, ${light})`;
-        ctx.strokeStyle = q.z > 0 ? "rgba(23, 22, 20, 0.42)" : "rgba(23, 22, 20, 0.16)";
-        ctx.lineWidth = q.edgeRibbon ? 1.2 : 0.7;
+      // Rungs connecting the two strands
+      ctx.lineWidth = 0.85;
+      for (const idx of helixRungs) {
+        const a = pA[idx], b = pB[idx];
+        const zAvg = (a.z + b.z) * 0.5;
+        ctx.strokeStyle = `rgba(244, 241, 234, ${Math.max(0.1, Math.min(0.42, 0.22 + zAvg * 0.14))})`;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
-        ctx.lineTo(c.x, c.y);
-        ctx.lineTo(d.x, d.y);
-        ctx.closePath();
-        ctx.fill();
         ctx.stroke();
       }
+
+      const renderStrand = (arr, rgb) => {
+        for (let i = 0; i < arr.length; i++) {
+          const a = arr[i], b = arr[(i + 1) % arr.length];
+          const t = Math.max(0, Math.min(1, (a.z + 1.3) / 2.6));
+          ctx.strokeStyle = `rgba(${rgb}, ${0.2 + t * 0.55})`;
+          ctx.lineWidth = 1.2 * a.s;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(${rgb}, ${0.3 + t * 0.68})`;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, (1.1 + t * 1.1) * a.s, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+
+      renderStrand(pA, "217, 179, 114");
+      renderStrand(pB, "111, 179, 155");
     }
 
     function drawHeroCanvas() {
@@ -367,16 +392,15 @@
       if (!dragging) {
         rotX += velX;
         rotY += velY;
-        // Blend inertia smoothly back to subtle idle spin
-        velX = velX * 0.96 + 0.0018 * 0.04;
-        velY = velY * 0.96 + 0.0045 * 0.04;
+        velX = velX * 0.96 + 0.0014 * 0.04;
+        velY = velY * 0.96 + 0.0038 * 0.04;
       }
-      phase4D += 0.008;
+      tick += 1;
 
-      drawBackgroundFrame(w, h);
-      if (mode === "tesseract") drawTesseract(w, h);
-      else if (mode === "icosahedron") drawIcosahedron(w, h);
-      else drawMobius(w, h);
+      const scale = Math.min(w, h) * 0.27;
+      if (mode === "astrolabe") drawAstrolabe(w, h, scale);
+      else if (mode === "lorenz") drawLorenz(w, h, scale);
+      else drawHelix(w, h, scale);
 
       requestAnimationFrame(drawHeroCanvas);
     }
@@ -437,7 +461,7 @@
       });
 
       // Fixed coordinate axes
-      pctx.strokeStyle = "rgba(23, 22, 20, 0.14)";
+      pctx.strokeStyle = "rgba(244, 241, 234, 0.15)";
       pctx.lineWidth = 1;
       pctx.beginPath();
       pctx.moveTo(0, cy);
@@ -447,7 +471,7 @@
       pctx.stroke();
 
       // Transformed span grid
-      pctx.strokeStyle = "rgba(196, 77, 41, 0.22)";
+      pctx.strokeStyle = "rgba(217, 179, 114, 0.22)";
       for (let i = -5; i <= 5; i++) {
         const p1 = tx(i, -5);
         const p2 = tx(i, 5);
@@ -470,7 +494,7 @@
       const v2 = tx(0, 1);
       const v12 = tx(1, 1);
 
-      pctx.fillStyle = Math.abs(det) < 1e-6 ? "rgba(196, 77, 41, 0.18)" : "rgba(22, 101, 81, 0.14)";
+      pctx.fillStyle = Math.abs(det) < 1e-6 ? "rgba(217, 143, 84, 0.22)" : "rgba(111, 179, 155, 0.18)";
       pctx.beginPath();
       pctx.moveTo(o.x, o.y);
       pctx.lineTo(v1.x, v1.y);
@@ -496,8 +520,8 @@
         pctx.fillText(label, to.x + 7, to.y - 6);
       }
 
-      vec(v1, "#C44D29", `î'(${a}, ${c})`);
-      vec(v2, "#166551", `ĵ'(${b}, ${d})`);
+      vec(v1, "#D9B372", `î'(${a}, ${c})`);
+      vec(v2, "#6FB39B", `ĵ'(${b}, ${d})`);
     }
 
     Object.values(inputs).forEach((inp) => inp.addEventListener("input", renderMatrixSandbox));
@@ -746,4 +770,103 @@
       links[selectedIdx].click();
     }
   });
+
+  // ---------------- Smooth Inertia Scroll & Section Reveals ----------------
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Scroll Progress Bar
+  const progressBar = document.getElementById("scrollProgress");
+  function updateProgress() {
+    if (!progressBar) return;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+    progressBar.style.width = `${pct.toFixed(2)}%`;
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  // Smooth Reveal on Scroll
+  const revealTargets = document.querySelectorAll(".section-header, .card, .sandbox-panel, .lab-card, .meta-strip");
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    revealTargets.forEach((el, idx) => {
+      el.classList.add("reveal");
+      el.style.transitionDelay = `${(idx % 3) * 65}ms`;
+    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
+    );
+    revealTargets.forEach((el) => observer.observe(el));
+  }
+
+  // Smooth Wheel Inertia & Eased Anchor Navigation
+  if (!prefersReducedMotion) {
+    let targetScroll = window.scrollY;
+    let currentScroll = window.scrollY;
+    let scrollingRaf = null;
+
+    function animateScroll() {
+      const diff = targetScroll - currentScroll;
+      if (Math.abs(diff) < 0.45) {
+        currentScroll = targetScroll;
+        window.scrollTo(0, targetScroll);
+        scrollingRaf = null;
+        return;
+      }
+      currentScroll += diff * 0.115;
+      window.scrollTo(0, currentScroll);
+      scrollingRaf = requestAnimationFrame(animateScroll);
+    }
+
+    window.addEventListener(
+      "wheel",
+      (e) => {
+        if (backdrop?.classList.contains("is-open") || e.ctrlKey || e.metaKey) return;
+        if (Math.abs(e.deltaY) < 0.5) return;
+        e.preventDefault();
+        if (!scrollingRaf) {
+          currentScroll = window.scrollY;
+          targetScroll = window.scrollY;
+        }
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        targetScroll = Math.max(0, Math.min(maxY, targetScroll + e.deltaY * 1.05));
+        if (!scrollingRaf) scrollingRaf = requestAnimationFrame(animateScroll);
+      },
+      { passive: false }
+    );
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollingRaf) {
+          currentScroll = window.scrollY;
+          targetScroll = window.scrollY;
+        }
+      },
+      { passive: true }
+    );
+
+    // Smooth anchor links (#about, #labs, etc.)
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const id = anchor.getAttribute("href");
+        if (!id || id === "#") return;
+        const target = id === "#top" ? document.body : document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        const headerOffset = 72;
+        const destY = id === "#top" ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset);
+        currentScroll = window.scrollY;
+        targetScroll = destY;
+        if (!scrollingRaf) scrollingRaf = requestAnimationFrame(animateScroll);
+      });
+    });
+  }
 })();
