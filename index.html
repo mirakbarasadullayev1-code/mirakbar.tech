@@ -30,18 +30,23 @@
       </a>
 
       <nav class="primary-nav" aria-label="Primary sections">
-        <a href="#about">About</a>
-        <a href="#labs">STEM Labs</a>
-        <a href="/labs/">Workbench</a>
-        <a href="#learning">Learning</a>
-        <a href="#interests">Interests</a>
-        <a href="/notes/">Notes</a>
-        <a href="#contact">Contact</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#labs" data-i18n="nav.labs">STEM Labs</a>
+        <a href="/labs/" data-i18n="nav.workbench">Workbench</a>
+        <a href="#learning" data-i18n="nav.learning">Learning</a>
+        <a href="#interests" data-i18n="nav.interests">Interests</a>
+        <a href="/notes/" data-i18n="nav.notes">Notes</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-btn is-active" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-lang-btn="az" aria-pressed="false">AZ</button>
+          <button class="lang-btn" type="button" data-lang-btn="ru" aria-pressed="false">RU</button>
+        </div>
         <button class="btn-index" type="button" data-open-index aria-label="Open site index">
-          <span>Index</span>
+          <span data-i18n="header.index">Index</span>
           <span class="kbd">⌘K</span>
         </button>
         <a class="icon-btn" data-github-link href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub">
@@ -57,13 +62,13 @@
     </div>
 
     <div id="mobileDrawer" class="mobile-drawer">
-      <a href="#about">About</a>
-      <a href="#labs">STEM Labs</a>
-      <a href="/labs/">Interactive Workbench</a>
-      <a href="#learning">Learning &amp; Roadmap</a>
-      <a href="#interests">Interests</a>
-      <a href="/notes/">Study Notes</a>
-      <a href="#contact">Contact</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#labs" data-i18n="nav.labs">STEM Labs</a>
+      <a href="/labs/" data-i18n="nav.workbench">Workbench</a>
+      <a href="#learning" data-i18n="nav.learning">Learning</a>
+      <a href="#interests" data-i18n="nav.interests">Interests</a>
+      <a href="/notes/" data-i18n="nav.notes">Notes</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
     </div>
   </header>
 
@@ -75,17 +80,17 @@
           <div>
             <div class="kicker">
               <span class="kicker-dot"></span>
-              <span>Azerbaijan → Shenzhen · HITSZ CS26</span>
+              <span data-i18n="hero.kicker">Azerbaijan → Shenzhen · HITSZ CS26</span>
             </div>
-            <h1>
+            <h1 data-i18n-html="hero.title">
               Learning computer science from <span class="underline-accent">first principles</span> — math, systems, and real software.
             </h1>
-            <p class="hero-lead">
+            <p class="hero-lead" data-i18n-html="hero.lead">
               I'm <strong>Mirakbar Asadullayev</strong>, an undergraduate student in the <strong>School of Computer Science &amp; Technology</strong> at <strong>Harbin Institute of Technology, Shenzhen (HITSZ)</strong>. This space documents who I am, where I study, how I progress from ground zero to C++ &amp; systems, and the interactive STEM tools I use and build.
             </p>
             <div class="hero-cta-row">
-              <a class="btn btn-primary" href="#learning">Explore learning roadmap ↓</a>
-              <a class="btn btn-accent" href="/labs/">Open STEM Labs →</a>
+              <a class="btn btn-primary" href="#learning" data-i18n="hero.ctaRoadmap">Explore learning roadmap ↓</a>
+              <a class="btn btn-accent" href="/labs/" data-i18n="hero.ctaLabs">Open STEM Labs →</a>
               <button class="btn btn-ghost mono" type="button" data-copy="2026330182@stu.hit.edu.cn">
                 2026330182@stu.hit.edu.cn
               </button>
@@ -98,12 +103,12 @@
             </div>
             <div class="sculpture-controls">
               <div class="canvas-pills" role="group" aria-label="3D composition switcher">
-                <button class="pill-btn is-active" type="button" data-hero-mode="astrolabe">Astrolabe</button>
-                <button class="pill-btn" type="button" data-hero-mode="lorenz">Lorenz Flow</button>
-                <button class="pill-btn" type="button" data-hero-mode="helix">Double Helix</button>
+                <button class="pill-btn is-active" type="button" data-hero-mode="astrolabe" data-i18n="hero.mode.astrolabe">Astrolabe</button>
+                <button class="pill-btn" type="button" data-hero-mode="lorenz" data-i18n="hero.mode.lorenz">Lorenz Flow</button>
+                <button class="pill-btn" type="button" data-hero-mode="helix" data-i18n="hero.mode.helix">Double Helix</button>
               </div>
               <span class="sculpture-hint">
-                <span>Drag to rotate</span>
+                <span data-i18n="hero.dragHint">Drag to rotate</span>
                 <span>·</span>
                 <span data-shenzhen-time>--:--:-- UTC+8</span>
               </span>
@@ -113,20 +118,20 @@
 
         <div class="meta-strip">
           <div class="meta-cell">
-            <div class="meta-cell-k">01 / WHO I AM</div>
-            <div class="meta-cell-v">Mirakbar Asadullayev · Azerbaijan → China</div>
+            <div class="meta-cell-k" data-i18n="meta.1.k">01 / WHO I AM</div>
+            <div class="meta-cell-v" data-i18n="meta.1.v">Mirakbar Asadullayev · Azerbaijan → China</div>
           </div>
           <div class="meta-cell">
-            <div class="meta-cell-k">02 / WHERE I STUDY</div>
-            <div class="meta-cell-v">Harbin Institute of Technology, Shenzhen</div>
+            <div class="meta-cell-k" data-i18n="meta.2.k">02 / WHERE I STUDY</div>
+            <div class="meta-cell-v" data-i18n="meta.2.v">Harbin Institute of Technology, Shenzhen</div>
           </div>
           <div class="meta-cell">
-            <div class="meta-cell-k">03 / CORE FOCUS</div>
-            <div class="meta-cell-v">Python, C/C++, Linear Algebra, Calculus</div>
+            <div class="meta-cell-k" data-i18n="meta.3.k">03 / CORE FOCUS</div>
+            <div class="meta-cell-v" data-i18n="meta.3.v">Python, C/C++, Linear Algebra, Calculus</div>
           </div>
           <div class="meta-cell">
-            <div class="meta-cell-k">04 / FUTURE TRACKS</div>
-            <div class="meta-cell-v">Artificial Intelligence &amp; Cybersecurity</div>
+            <div class="meta-cell-k" data-i18n="meta.4.k">04 / FUTURE TRACKS</div>
+            <div class="meta-cell-v" data-i18n="meta.4.v">Artificial Intelligence &amp; Cybersecurity</div>
           </div>
         </div>
       </div>
@@ -137,10 +142,10 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-index">01 / Identity &amp; Academic Home</div>
-            <h2 class="section-title">Who I am &amp; where I study</h2>
+            <div class="section-index" data-i18n="about.idx">01 / Identity &amp; Academic Home</div>
+            <h2 class="section-title" data-i18n="about.title">Who I am &amp; where I study</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="about.desc">
             Bridging Baku and Shenzhen's University Town — combining C9 mathematical rigor with hands-on software engineering.
           </p>
         </div>
@@ -148,74 +153,74 @@
         <div class="two-col">
           <article class="card">
             <div class="badge-row">
-              <span class="badge badge-accent">CS26 Undergraduate</span>
-              <span class="badge badge-jade">Greater Bay Area</span>
-              <span class="badge">Multilingual</span>
+              <span class="badge badge-accent" data-i18n="about.badge1">CS26 Undergraduate</span>
+              <span class="badge badge-jade" data-i18n="about.badge2">Greater Bay Area</span>
+              <span class="badge" data-i18n="about.badge3">Multilingual</span>
             </div>
-            <h3 style="font-family:var(--font-display);margin:0 0 12px;font-size:1.3rem;">
+            <h3 style="font-family:var(--font-display);margin:0 0 12px;font-size:1.3rem;" data-i18n="about.storyTitle">
               From ground zero to bare-metal CS in Shenzhen
             </h3>
-            <p style="color:var(--ink-secondary);margin:0 0 14px;">
+            <p style="color:var(--ink-secondary);margin:0 0 14px;" data-i18n-html="about.p1">
               I am an international undergraduate student in the <strong>School of Computer Science &amp; Technology</strong> at <strong>Harbin Institute of Technology, Shenzhen (HITSZ)</strong> — one of China's elite C9 League engineering universities. My campus sits inside Shenzhen's University Town in Nanshan District, adjacent to Tsinghua SIGS, Peking University Shenzhen, and a 20 km innovation corridor shared with Tencent, Huawei, DJI, and BYD.
             </p>
-            <p style="color:var(--ink-secondary);margin:0 0 16px;">
+            <p style="color:var(--ink-secondary);margin:0 0 16px;" data-i18n-html="about.p2">
               My learning philosophy is deliberate and bottom-up: rather than memorizing surface-level syntax, I build mental models from hardware, shell fluency, and Python fundamentals up to C memory layout, C++ object-oriented architecture, and formal proof-based mathematics. Alongside university coursework, I also study how Shenzhen's hardware manufacturing ecosystem connects to international trade and cross-border logistics.
             </p>
 
             <div class="lang-grid">
               <div class="lang-box">
-                <strong>Azerbaijani &amp; Russian</strong>
-                <span>Native / Business Fluency</span>
+                <strong data-i18n="about.lang1.k">Azerbaijani &amp; Russian</strong>
+                <span data-i18n="about.lang1.v">Native / Business Fluency</span>
               </div>
               <div class="lang-box">
-                <strong>English</strong>
-                <span>Academic &amp; Technical Medium</span>
+                <strong data-i18n="about.lang2.k">English</strong>
+                <span data-i18n="about.lang2.v">Academic &amp; Technical Medium</span>
               </div>
               <div class="lang-box">
-                <strong>Chinese (中文)</strong>
-                <span>Elementary Chinese I · HITSZ</span>
+                <strong data-i18n="about.lang3.k">Chinese (中文)</strong>
+                <span data-i18n="about.lang3.v">Elementary Chinese I · HITSZ</span>
               </div>
               <div class="lang-box">
-                <strong>Code Languages</strong>
-                <span>Python · C / C++ · Shell (zsh) · HTML/JS</span>
+                <strong data-i18n="about.lang4.k">Code Languages</strong>
+                <span data-i18n="about.lang4.v">Python · C / C++ · Shell (zsh) · HTML/JS</span>
               </div>
             </div>
           </article>
 
           <aside class="card">
-            <div class="section-index" style="margin-bottom:10px;">Academic Dossier</div>
+            <div class="section-index" style="margin-bottom:10px;" data-i18n="about.dossierTitle">Academic Dossier</div>
             <table class="ledger">
               <tbody>
                 <tr>
-                  <th>Full Name</th>
-                  <td>Mirakbar Asadullayev</td>
+                  <th data-i18n="dossier.name.k">Full Name</th>
+                  <td data-i18n="dossier.name.v">Mirakbar Asadullayev</td>
                 </tr>
                 <tr>
-                  <th>University</th>
-                  <td>Harbin Institute of Technology, Shenzhen (哈尔滨工业大学（深圳）)</td>
+                  <th data-i18n="dossier.uni.k">University</th>
+                  <td data-i18n="dossier.uni.v">Harbin Institute of Technology, Shenzhen (哈尔滨工业大学（深圳）)</td>
                 </tr>
                 <tr>
-                  <th>Department</th>
-                  <td>School of Computer Science &amp; Technology (计算机科学与技术学院)</td>
+                  <th data-i18n="dossier.dept.k">Department</th>
+                  <td data-i18n="dossier.dept.v">School of Computer Science &amp; Technology (计算机科学与技术学院)</td>
                 </tr>
                 <tr>
-                  <th>Cohort</th>
-                  <td>Class of 2026 · 26级计算机（留学生）1班</td>
+                  <th data-i18n="dossier.cohort.k">Cohort</th>
+                  <td data-i18n="dossier.cohort.v">Class of 2026 · 26级计算机（留学生）1班</td>
                 </tr>
                 <tr>
-                  <th>Degree Benchmark</th>
-                  <td>B.Eng. Computer Science &amp; Technology (113.5 Credits)</td>
+                  <th data-i18n="dossier.deg.k">Degree Benchmark</th>
+                  <td data-i18n="dossier.deg.v">B.Eng. Computer Science &amp; Technology (113.5 Credits)</td>
                 </tr>
                 <tr>
-                  <th>Fall 2026 Courses</th>
-                  <td>Mathematical Analysis, Engineering Algebra &amp; Geometry, Discrete Math, University Physics, Elementary Chinese I</td>
+                  <th data-i18n="dossier.courses.k">Fall 2026 Courses</th>
+                  <td data-i18n="dossier.courses.v">Mathematical Analysis, Engineering Algebra &amp; Geometry, Discrete Math, University Physics, Elementary Chinese I</td>
                 </tr>
                 <tr>
-                  <th>Campus Ecosystem</th>
-                  <td>UTSZ Library &amp; Silent Study Pods · HSIYC International Youth Club</td>
+                  <th data-i18n="dossier.campus.k">Campus Ecosystem</th>
+                  <td data-i18n="dossier.campus.v">UTSZ Library &amp; Silent Study Pods · HSIYC International Youth Club</td>
                 </tr>
                 <tr>
-                  <th>Student Mailbox</th>
+                  <th data-i18n="dossier.mail.k">Student Mailbox</th>
                   <td class="mono">2026330182@stu.hit.edu.cn</td>
                 </tr>
               </tbody>
@@ -230,10 +235,10 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-index">02 / Interactive STEM Labs &amp; Projects</div>
-            <h2 class="section-title">Computational laboratories &amp; practice builds</h2>
+            <div class="section-index" data-i18n="labs.idx">02 / Interactive STEM Labs &amp; Projects</div>
+            <h2 class="section-title" data-i18n="labs.title">Computational laboratories &amp; practice builds</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="labs.desc">
             Self-contained math &amp; physics instruments built for my Year 1 HITSZ coursework, plus my Python Ground Zero project track.
           </p>
         </div>
@@ -243,16 +248,16 @@
           <div class="sandbox-panel">
             <div class="sandbox-top">
               <div>
-                <span class="badge badge-jade">Live Preview · MATH1002E</span>
-                <strong style="display:block;margin-top:6px;font-family:var(--font-display);font-size:1.1rem;">
+                <span class="badge badge-jade" data-i18n="labs.sandboxBadge">Live Preview · MATH1002E</span>
+                <strong style="display:block;margin-top:6px;font-family:var(--font-display);font-size:1.1rem;" data-i18n="labs.sandboxTitle">
                   2×2 Linear Transformation &amp; Span Sandbox
                 </strong>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="pill-btn" type="button" data-matrix-preset="identity">I</button>
-                <button class="pill-btn" type="button" data-matrix-preset="shear">Shear</button>
-                <button class="pill-btn" type="button" data-matrix-preset="rotate">Rot 90°</button>
-                <button class="pill-btn" type="button" data-matrix-preset="singular">Rank 1</button>
+                <button class="pill-btn" type="button" data-matrix-preset="identity" data-i18n="labs.presetI">I</button>
+                <button class="pill-btn" type="button" data-matrix-preset="shear" data-i18n="labs.presetShear">Shear</button>
+                <button class="pill-btn" type="button" data-matrix-preset="rotate" data-i18n="labs.presetRot">Rot 90°</button>
+                <button class="pill-btn" type="button" data-matrix-preset="singular" data-i18n="labs.presetRank1">Rank 1</button>
               </div>
             </div>
 
@@ -279,43 +284,43 @@
 
             <div class="telemetry-strip">
               <div class="telemetry-box">
-                <span>Determinant det(A)</span>
+                <span data-i18n="labs.det">Determinant det(A)</span>
                 <strong id="matDet">1.06</strong>
               </div>
               <div class="telemetry-box">
-                <span>Trace tr(A)</span>
+                <span data-i18n="labs.trace">Trace tr(A)</span>
                 <strong id="matTrace">2.25</strong>
               </div>
               <div class="telemetry-box">
-                <span>Column Space Rank</span>
+                <span data-i18n="labs.rank">Column Space Rank</span>
                 <strong id="matRank">2 (Full)</strong>
               </div>
             </div>
 
-            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px;">
-              <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">Area scaling factor = |det(A)|</span>
-              <a class="btn btn-accent" style="padding:7px 12px;font-size:0.82rem;" href="/labs/?app=matrix-laboratory">Open full Matrix Lab →</a>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px;gap:8px;flex-wrap:wrap;">
+              <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);" data-i18n="labs.areaNote">Area scaling factor = |det(A)|</span>
+              <a class="btn btn-accent" style="padding:7px 12px;font-size:0.82rem;" href="/labs/?app=matrix-laboratory" data-i18n="labs.openMatrix">Open full Matrix Lab →</a>
             </div>
           </div>
 
           <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <div class="badge-row">
-                <span class="badge badge-accent">CS Ground Zero</span>
-                <span class="badge">Python Practice Track</span>
+                <span class="badge badge-accent" data-i18n="labs.projBadge1">CS Ground Zero</span>
+                <span class="badge" data-i18n="labs.projBadge2">Python Practice Track</span>
               </div>
-              <h3 style="font-family:var(--font-display);margin:0 0 8px;font-size:1.22rem;">
+              <h3 style="font-family:var(--font-display);margin:0 0 8px;font-size:1.22rem;" data-i18n="labs.projTitle">
                 10 Progressive Python &amp; CLI Builds
               </h3>
-              <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-secondary);">
+              <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-secondary);" data-i18n="labs.projDesc">
                 To avoid tutorial hell, every core programming concept is cemented by building standalone tools from scratch and pushing them via Git.
               </p>
 
               <div class="canvas-pills" style="margin-bottom:10px;">
-                <button class="pill-btn is-active" type="button" data-proj-filter="all">All (10)</button>
-                <button class="pill-btn" type="button" data-proj-filter="core">Python Core</button>
-                <button class="pill-btn" type="button" data-proj-filter="io">Files &amp; OS</button>
-                <button class="pill-btn" type="button" data-proj-filter="net">APIs &amp; Security</button>
+                <button class="pill-btn is-active" type="button" data-proj-filter="all" data-i18n="labs.filterAll">All (10)</button>
+                <button class="pill-btn" type="button" data-proj-filter="core" data-i18n="labs.filterCore">Python Core</button>
+                <button class="pill-btn" type="button" data-proj-filter="io" data-i18n="labs.filterIo">Files &amp; OS</button>
+                <button class="pill-btn" type="button" data-proj-filter="net" data-i18n="labs.filterNet">APIs &amp; Security</button>
               </div>
 
               <div class="project-grid">
@@ -368,73 +373,73 @@
         <div class="three-col">
           <a class="lab-card" href="/labs/?app=matrix-laboratory">
             <div>
-              <span class="badge badge-accent">Linear Algebra</span>
-              <h3 style="margin-top:10px;">Matrix Computation Laboratory</h3>
-              <p>Arbitrary-dimension matrix multiplication, LU factorization, elimination matrices, exact fraction mode, and Gauss-Jordan RREF.</p>
+              <span class="badge badge-accent" data-i18n="labs.c1.tag">Linear Algebra</span>
+              <h3 style="margin-top:10px;" data-i18n="labs.c1.title">Matrix Computation Laboratory</h3>
+              <p data-i18n="labs.c1.desc">Arbitrary-dimension matrix multiplication, LU factorization, elimination matrices, exact fraction mode, and Gauss-Jordan RREF.</p>
             </div>
             <div class="lab-card-foot">
               <span>MATH1002E · Exact Engine</span>
-              <span>Launch →</span>
+              <span data-i18n="labs.launch">Launch →</span>
             </div>
           </a>
 
           <a class="lab-card" href="/labs/?app=vector-matrix-visualizer">
             <div>
-              <span class="badge badge-jade">Geometry</span>
-              <h3 style="margin-top:10px;">Vector &amp; Matrix Visualizer</h3>
-              <p>Interactive 2D linear combinations (c₁v₁ + c₂v₂), dynamic span grids, orthogonality checks, and multi-dimensional projections.</p>
+              <span class="badge badge-jade" data-i18n="labs.c2.tag">Geometry</span>
+              <h3 style="margin-top:10px;" data-i18n="labs.c2.title">Vector &amp; Matrix Visualizer</h3>
+              <p data-i18n="labs.c2.desc">Interactive 2D linear combinations (c₁v₁ + c₂v₂), dynamic span grids, orthogonality checks, and multi-dimensional projections.</p>
             </div>
             <div class="lab-card-foot">
               <span>Basis &amp; Span</span>
-              <span>Launch →</span>
+              <span data-i18n="labs.launch">Launch →</span>
             </div>
           </a>
 
           <a class="lab-card" href="/labs/?app=matrix-systems-workbench">
             <div>
-              <span class="badge badge-accent">Linear Systems</span>
-              <h3 style="margin-top:10px;">Matrix &amp; Linear Systems Workbench</h3>
-              <p>Step-by-step Gaussian solver, det(A) area scaling, matrix inversion, and eigenvalue/eigenvector explorer.</p>
+              <span class="badge badge-accent" data-i18n="labs.c3.tag">Linear Systems</span>
+              <h3 style="margin-top:10px;" data-i18n="labs.c3.title">Matrix &amp; Linear Systems Workbench</h3>
+              <p data-i18n="labs.c3.desc">Step-by-step Gaussian solver, det(A) area scaling, matrix inversion, and eigenvalue/eigenvector explorer.</p>
             </div>
             <div class="lab-card-foot">
               <span>Gaussian &amp; Eigen</span>
-              <span>Launch →</span>
+              <span data-i18n="labs.launch">Launch →</span>
             </div>
           </a>
 
           <a class="lab-card" href="/labs/?app=calculus-riemann-lab">
             <div>
-              <span class="badge badge-jade">Calculus</span>
-              <h3 style="margin-top:10px;">Calculus &amp; Riemann Laboratory</h3>
-              <p>Left, Right, Midpoint, Trapezoidal &amp; Simpson numerical integration with error tracking and tangent/concavity scanning.</p>
+              <span class="badge badge-jade" data-i18n="labs.c4.tag">Calculus</span>
+              <h3 style="margin-top:10px;" data-i18n="labs.c4.title">Calculus &amp; Riemann Laboratory</h3>
+              <p data-i18n="labs.c4.desc">Left, Right, Midpoint, Trapezoidal &amp; Simpson numerical integration with error tracking and tangent/concavity scanning.</p>
             </div>
             <div class="lab-card-foot">
               <span>Stewart Calculus</span>
-              <span>Launch →</span>
+              <span data-i18n="labs.launch">Launch →</span>
             </div>
           </a>
 
           <a class="lab-card" href="/labs/?app=precalculus-function-studio">
             <div>
-              <span class="badge">Analysis Prep</span>
-              <h3 style="margin-top:10px;">Precalculus &amp; Function Studio</h3>
-              <p>Real-time a·f(b(x−h))+k function transformations, trigonometric unit circle coordinate tracker, and secant-to-tangent limits.</p>
+              <span class="badge" data-i18n="labs.c5.tag">Analysis Prep</span>
+              <h3 style="margin-top:10px;" data-i18n="labs.c5.title">Precalculus &amp; Function Studio</h3>
+              <p data-i18n="labs.c5.desc">Real-time a·f(b(x−h))+k function transformations, trigonometric unit circle coordinate tracker, and secant-to-tangent limits.</p>
             </div>
             <div class="lab-card-foot">
               <span>Functions &amp; Limits</span>
-              <span>Launch →</span>
+              <span data-i18n="labs.launch">Launch →</span>
             </div>
           </a>
 
           <a class="lab-card" href="/labs/?app=physics-mechanics-sandbox">
             <div>
-              <span class="badge badge-accent">Physics</span>
-              <h3 style="margin-top:10px;">Physics Mechanics Sandbox</h3>
-              <p>2D ballistic trajectories with quadratic air drag and gravitational presets, plus a damped harmonic oscillator phase visualizer.</p>
+              <span class="badge badge-accent" data-i18n="labs.c6.tag">Physics</span>
+              <h3 style="margin-top:10px;" data-i18n="labs.c6.title">Physics Mechanics Sandbox</h3>
+              <p data-i18n="labs.c6.desc">2D ballistic trajectories with quadratic air drag and gravitational presets, plus a damped harmonic oscillator phase visualizer.</p>
             </div>
             <div class="lab-card-foot">
               <span>PHYS1001 · Mechanics</span>
-              <span>Launch →</span>
+              <span data-i18n="labs.launch">Launch →</span>
             </div>
           </a>
         </div>
@@ -446,56 +451,56 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-index">03 / Where &amp; How I Learn</div>
-            <h2 class="section-title">Curriculum architecture &amp; self-study roadmap</h2>
+            <div class="section-index" data-i18n="learn.idx">03 / Where &amp; How I Learn</div>
+            <h2 class="section-title" data-i18n="learn.title">Curriculum architecture &amp; self-study roadmap</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="learn.desc">
             Combining HITSZ's 113.5-credit Computer Science degree with my structured CS Ground Zero progression.
           </p>
         </div>
 
         <div class="tab-bar" role="tablist" aria-label="Learning architecture tabs">
-          <button class="tab-btn is-active" type="button" data-tab-target="hitsz">HITSZ CS26 Degree (113.5 Cr)</button>
-          <button class="tab-btn" type="button" data-tab-target="groundzero">CS Ground Zero Roadmap (Phases 0–4)</button>
-          <button class="tab-btn" type="button" data-tab-target="stack">Study Stack &amp; Curricula</button>
+          <button class="tab-btn is-active" type="button" data-tab-target="hitsz" data-i18n="learn.tab1">HITSZ CS26 Degree (113.5 Cr)</button>
+          <button class="tab-btn" type="button" data-tab-target="groundzero" data-i18n="learn.tab2">CS Ground Zero Roadmap (Phases 0–4)</button>
+          <button class="tab-btn" type="button" data-tab-target="stack" data-i18n="learn.tab3">Study Stack &amp; Curricula</button>
         </div>
 
         <!-- Tab 1: HITSZ CS26 -->
         <div class="tab-panel is-active" data-tab-panel="hitsz">
           <div class="two-col">
             <div class="card">
-              <h3 style="font-family:var(--font-display);margin:0 0 16px;">113.5 Credit Allocation</h3>
+              <h3 style="font-family:var(--font-display);margin:0 0 16px;" data-i18n="learn.creditsTitle">113.5 Credit Allocation</h3>
               <div class="credit-row">
                 <div class="credit-meta">
-                  <span><strong>Public Basic Courses</strong> (Math, Physics, Language)</span>
+                  <span data-i18n-html="learn.cr1"><strong>Public Basic Courses</strong> (Math, Physics, Language)</span>
                   <span class="mono">46.5 CR · 41.0%</span>
                 </div>
                 <div class="credit-track"><div class="credit-fill" style="width:41%;background:var(--accent);"></div></div>
               </div>
               <div class="credit-row">
                 <div class="credit-meta">
-                  <span><strong>Major Compulsory Core</strong> (DSA, OS, Architecture, Compilers)</span>
+                  <span data-i18n-html="learn.cr2"><strong>Major Compulsory Core</strong> (DSA, OS, Architecture, Compilers)</span>
                   <span class="mono">37.0 CR · 32.6%</span>
                 </div>
                 <div class="credit-track"><div class="credit-fill" style="width:32.6%;background:var(--jade);"></div></div>
               </div>
               <div class="credit-row">
                 <div class="credit-meta">
-                  <span><strong>Major Professional Electives</strong> (Algorithms, Databases, Parallel)</span>
+                  <span data-i18n-html="learn.cr3"><strong>Major Professional Electives</strong> (Algorithms, Databases, Parallel)</span>
                   <span class="mono">12.0 CR · 10.6%</span>
                 </div>
                 <div class="credit-track"><div class="credit-fill" style="width:10.6%;background:var(--ink);"></div></div>
               </div>
               <div class="credit-row">
                 <div class="credit-meta">
-                  <span><strong>Practical Training &amp; Senior Thesis</strong> (Internship &amp; Capstone)</span>
+                  <span data-i18n-html="learn.cr4"><strong>Practical Training &amp; Senior Thesis</strong> (Internship &amp; Capstone)</span>
                   <span class="mono">10.0 CR · 8.8%</span>
                 </div>
                 <div class="credit-track"><div class="credit-fill" style="width:8.8%;background:var(--amber);"></div></div>
               </div>
               <div class="credit-row">
                 <div class="credit-meta">
-                  <span><strong>Specialization Concentration</strong> (AI or Cybersecurity Track)</span>
+                  <span data-i18n-html="learn.cr5"><strong>Specialization Concentration</strong> (AI or Cybersecurity Track)</span>
                   <span class="mono">8.0 CR · 7.0%</span>
                 </div>
                 <div class="credit-track"><div class="credit-fill" style="width:7%;background:#6c5ce7;"></div></div>
@@ -503,32 +508,32 @@
             </div>
 
             <div class="card">
-              <h3 style="font-family:var(--font-display);margin:0 0 14px;">Year 1 Core Foundations &amp; 4-Year Arc</h3>
+              <h3 style="font-family:var(--font-display);margin:0 0 14px;" data-i18n="learn.year1Title">Year 1 Core Foundations &amp; 4-Year Arc</h3>
               <table class="ledger">
                 <tbody>
                   <tr>
                     <th>MATH1001 · 5.5 CR</th>
-                    <td>Mathematical Analysis (ε-δ proofs, Riemann integration, series)</td>
+                    <td data-i18n="learn.y1.math">Mathematical Analysis (ε-δ proofs, Riemann integration, series)</td>
                   </tr>
                   <tr>
                     <th>MATH1002 · 4.0 CR</th>
-                    <td>Engineering Algebra &amp; Geometry (matrices, eigenvalues, SVD)</td>
+                    <td data-i18n="learn.y1.alg">Engineering Algebra &amp; Geometry (matrices, eigenvalues, SVD)</td>
                   </tr>
                   <tr>
                     <th>CS1001 · 4.0 CR</th>
-                    <td>Discrete Mathematics (logic, sets, posets, graphs, automata)</td>
+                    <td data-i18n="learn.y1.disc">Discrete Mathematics (logic, sets, posets, graphs, automata)</td>
                   </tr>
                   <tr>
                     <th>PHYS1001 · 4.0 CR</th>
-                    <td>University Physics (mechanics, oscillations, thermodynamics, EM)</td>
+                    <td data-i18n="learn.y1.phys">University Physics (mechanics, oscillations, thermodynamics, EM)</td>
                   </tr>
                   <tr>
                     <th>CS1002 · 3.5 CR</th>
-                    <td>Programming Fundamentals (C/C++, pointers, dynamic memory, OOP)</td>
+                    <td data-i18n="learn.y1.prog">Programming Fundamentals (C/C++, pointers, dynamic memory, OOP)</td>
                   </tr>
                   <tr>
-                    <th>Year 2 → Year 4</th>
-                    <td>DSA &amp; OS → AI / Cybersecurity Specialization → Industry Practicum &amp; Thesis</td>
+                    <th data-i18n="learn.y1.arcK">Year 2 → Year 4</th>
+                    <td data-i18n="learn.y1.arcV">DSA &amp; OS → AI / Cybersecurity Specialization → Industry Practicum &amp; Thesis</td>
                   </tr>
                 </tbody>
               </table>
@@ -542,24 +547,24 @@
             <div class="phase-selector">
               <div class="phase-list" role="tablist" aria-label="CS Ground Zero phases">
                 <button class="phase-btn is-active" type="button" data-phase="0">
-                  <strong>Phase 0 · Computer Fluency</strong>
-                  <span>Hardware, zsh, Git &amp; VS Code</span>
+                  <strong data-i18n="learn.p0.t">Phase 0 · Computer Fluency</strong>
+                  <span data-i18n="learn.p0.s">Hardware, zsh, Git &amp; VS Code</span>
                 </button>
                 <button class="phase-btn" type="button" data-phase="1">
-                  <strong>Phase 1 · Python &amp; Logic</strong>
-                  <span>Syntax, debugging &amp; 10 builds</span>
+                  <strong data-i18n="learn.p1.t">Phase 1 · Python &amp; Logic</strong>
+                  <span data-i18n="learn.p1.s">Syntax, debugging &amp; 10 builds</span>
                 </button>
                 <button class="phase-btn" type="button" data-phase="2">
-                  <strong>Phase 2 · Core CS Systems</strong>
-                  <span>DSA, C memory, OS &amp; networking</span>
+                  <strong data-i18n="learn.p2.t">Phase 2 · Core CS Systems</strong>
+                  <span data-i18n="learn.p2.s">DSA, C memory, OS &amp; networking</span>
                 </button>
                 <button class="phase-btn" type="button" data-phase="3">
-                  <strong>Phase 3 · Curricula &amp; C++</strong>
-                  <span>CS50x, MIT, OSSU &amp; Year 2 Bridge</span>
+                  <strong data-i18n="learn.p3.t">Phase 3 · Curricula &amp; C++</strong>
+                  <span data-i18n="learn.p3.s">CS50x, MIT, OSSU &amp; Year 2 Bridge</span>
                 </button>
                 <button class="phase-btn" type="button" data-phase="4">
-                  <strong>Phase 4 · Learning System</strong>
-                  <span>80/20 project method &amp; cadence</span>
+                  <strong data-i18n="learn.p4.t">Phase 4 · Learning System</strong>
+                  <span data-i18n="learn.p4.s">80/20 project method &amp; cadence</span>
                 </button>
               </div>
               <div id="phaseDetail" class="phase-detail"></div>
@@ -571,23 +576,23 @@
         <div class="tab-panel" data-tab-panel="stack">
           <div class="three-col">
             <article class="card">
-              <span class="badge badge-accent">Open Curricula</span>
-              <h3 style="font-family:var(--font-display);margin:10px 0 8px;">World-Class Syllabi</h3>
-              <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0;">
+              <span class="badge badge-accent" data-i18n="learn.st1.tag">Open Curricula</span>
+              <h3 style="font-family:var(--font-display);margin:10px 0 8px;" data-i18n="learn.st1.t">World-Class Syllabi</h3>
+              <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0;" data-i18n-html="learn.st1.d">
                 Supplementing university lectures with <strong>Harvard CS50x</strong>, <strong>MIT Missing Semester</strong> (shell, Git, debugging), <strong>OSSU</strong>, and <strong>TeachYourselfCS</strong>.
               </p>
             </article>
             <article class="card">
-              <span class="badge badge-jade">Tooling &amp; IDEs</span>
-              <h3 style="font-family:var(--font-display);margin:10px 0 8px;">Developer Environment</h3>
-              <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0;">
+              <span class="badge badge-jade" data-i18n="learn.st2.tag">Tooling &amp; IDEs</span>
+              <h3 style="font-family:var(--font-display);margin:10px 0 8px;" data-i18n="learn.st2.t">Developer Environment</h3>
+              <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0;" data-i18n-html="learn.st2.d">
                 macOS with <strong>zsh</strong>, <strong>Homebrew</strong>, <strong>VS Code</strong>, <strong>JetBrains CLion / PyCharm</strong>, Git/GitHub CLI workflows, and an Obsidian knowledge vault.
               </p>
             </article>
             <article class="card">
-              <span class="badge">Reference Channels</span>
-              <h3 style="font-family:var(--font-display);margin:10px 0 8px;">Visual &amp; Systems Mentors</h3>
-              <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0;">
+              <span class="badge" data-i18n="learn.st3.tag">Reference Channels</span>
+              <h3 style="font-family:var(--font-display);margin:10px 0 8px;" data-i18n="learn.st3.t">Visual &amp; Systems Mentors</h3>
+              <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0;" data-i18n-html="learn.st3.d">
                 <strong>3Blue1Brown</strong> (linear algebra &amp; calculus), <strong>Ben Eater</strong> (8-bit breadboard CPU), <strong>Computerphile</strong>, <strong>NeetCode</strong>, and <strong>ThePrimeagen</strong>.
               </p>
             </article>
@@ -601,19 +606,19 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-index">04 / Research &amp; Engineering Interests</div>
-            <h2 class="section-title">What I'm interested in exploring</h2>
+            <div class="section-index" data-i18n="int.idx">04 / Research &amp; Engineering Interests</div>
+            <h2 class="section-title" data-i18n="int.title">What I'm interested in exploring</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="int.desc">
             From HITSZ's CS specialization tracks to mathematical tooling and Shenzhen's hardware-to-software ecosystem.
           </p>
         </div>
 
         <div class="four-col">
           <article class="card interest-card">
-            <span class="badge badge-accent">HITSZ Track A</span>
-            <h3>Artificial Intelligence &amp; Cognitive Systems</h3>
-            <p>
+            <span class="badge badge-accent" data-i18n="int.c1.tag">HITSZ Track A</span>
+            <h3 data-i18n="int.c1.t">Artificial Intelligence &amp; Cognitive Systems</h3>
+            <p data-i18n="int.c1.d">
               Understanding foundation model architectures, alignment, RAG grounding, multimodal computer vision, and how linear algebra, multivariate gradients, and probability power modern AI runtimes.
             </p>
             <div class="tag-list">
@@ -625,9 +630,9 @@
           </article>
 
           <article class="card interest-card">
-            <span class="badge badge-jade">HITSZ Track B</span>
-            <h3>Cybersecurity &amp; Systems Integrity</h3>
-            <p>
+            <span class="badge badge-jade" data-i18n="int.c2.tag">HITSZ Track B</span>
+            <h3 data-i18n="int.c2.t">Cybersecurity &amp; Systems Integrity</h3>
+            <p data-i18n="int.c2.d">
               Defense-in-depth from hardware roots of trust and OS process isolation to applied cryptography, zero-trust network architecture, and memory-safe systems programming in C/C++.
             </p>
             <div class="tag-list">
@@ -639,9 +644,9 @@
           </article>
 
           <article class="card interest-card">
-            <span class="badge">Computational Math</span>
-            <h3>Interactive STEM Visualizers</h3>
-            <p>
+            <span class="badge" data-i18n="int.c3.tag">Computational Math</span>
+            <h3 data-i18n="int.c3.t">Interactive STEM Visualizers</h3>
+            <p data-i18n="int.c3.d">
               Turning abstract theorems—matrix transformations, Gauss-Jordan elimination, Riemann partition error, and damped harmonic oscillators—into tactile, offline-ready browser sandboxes.
             </p>
             <div class="tag-list">
@@ -653,9 +658,9 @@
           </article>
 
           <article class="card interest-card">
-            <span class="badge badge-accent">Shenzhen GBA</span>
-            <h3>Hardware Ecosystems &amp; Global Tech</h3>
-            <p>
+            <span class="badge badge-accent" data-i18n="int.c4.tag">Shenzhen GBA</span>
+            <h3 data-i18n="int.c4.t">Hardware Ecosystems &amp; Global Tech</h3>
+            <p data-i18n="int.c4.d">
               Studying inside Shenzhen's Nanshan corridor offers a front-row view of how university research connects to rapid hardware prototyping, embedded systems, and cross-border industrial sourcing.
             </p>
             <div class="tag-list">
@@ -674,10 +679,10 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-index">05 / Notes &amp; Correspondence</div>
-            <h2 class="section-title">Writing &amp; direct contact</h2>
+            <div class="section-index" data-i18n="contact.idx">05 / Notes &amp; Correspondence</div>
+            <h2 class="section-title" data-i18n="contact.title">Writing &amp; direct contact</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="contact.desc">
             Field notes from my first year in Shenzhen and ways to reach me directly.
           </p>
         </div>
@@ -685,71 +690,71 @@
         <div class="two-col">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span class="section-index" style="margin:0;">Latest Study Notes</span>
-              <a class="mono" style="font-size:0.78rem;color:var(--accent);" href="/notes/">All notes →</a>
+              <span class="section-index" style="margin:0;" data-i18n="contact.latest">Latest Study Notes</span>
+              <a class="mono" style="font-size:0.78rem;color:var(--accent);" href="/notes/" data-i18n="contact.allNotes">All notes →</a>
             </div>
 
             <a class="note-item" href="/notes/cs-ground-zero.html">
               <div>
-                <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">STUDY METHOD · NOV 2026</span>
-                <h4>From Ground Zero to C++ Systems</h4>
-                <p>How I structured shell fluency, Python mini-projects, and a C/C++ bridge for HITSZ Year 2.</p>
+                <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);" data-i18n="contact.n1.meta">STUDY METHOD · NOV 2026</span>
+                <h4 data-i18n="contact.n1.t">From Ground Zero to C++ Systems</h4>
+                <p data-i18n="contact.n1.d">How I structured shell fluency, Python mini-projects, and a C/C++ bridge for HITSZ Year 2.</p>
               </div>
               <span class="mono" style="color:var(--accent);">→</span>
             </a>
 
             <a class="note-item" href="/notes/visual-math-labs.html">
               <div>
-                <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">COMPUTING · NOV 2026</span>
-                <h4>Visualizing Linear Algebra &amp; Mechanics</h4>
-                <p>Building 6 standalone browser laboratories for MATH1002E, Calculus, and University Physics.</p>
+                <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);" data-i18n="contact.n2.meta">COMPUTING · NOV 2026</span>
+                <h4 data-i18n="contact.n2.t">Visualizing Linear Algebra &amp; Mechanics</h4>
+                <p data-i18n="contact.n2.d">Building 6 standalone browser laboratories for MATH1002E, Calculus, and University Physics.</p>
               </div>
               <span class="mono" style="color:var(--accent);">→</span>
             </a>
 
             <a class="note-item" href="/notes/hitsz-shenzhen.html">
               <div>
-                <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">ACADEMIA · SEP 2026</span>
-                <h4>Inside HITSZ &amp; Shenzhen's University Town</h4>
-                <p>Notes on joining C9 League Computer Science in the Greater Bay Area tech corridor.</p>
+                <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);" data-i18n="contact.n3.meta">ACADEMIA · SEP 2026</span>
+                <h4 data-i18n="contact.n3.t">Inside HITSZ &amp; Shenzhen's University Town</h4>
+                <p data-i18n="contact.n3.d">Notes on joining C9 League Computer Science in the Greater Bay Area tech corridor.</p>
               </div>
               <span class="mono" style="color:var(--accent);">→</span>
             </a>
           </div>
 
           <div class="card">
-            <div class="section-index" style="margin-bottom:14px;">Direct Channels</div>
+            <div class="section-index" style="margin-bottom:14px;" data-i18n="contact.channels">Direct Channels</div>
 
             <div class="contact-row">
               <div class="contact-meta">
-                <span>University Email</span>
+                <span data-i18n="contact.emailLbl">University Email</span>
                 <strong class="mono">2026330182@stu.hit.edu.cn</strong>
               </div>
               <div style="display:flex;gap:8px;">
-                <button class="copy-btn" type="button" data-copy="2026330182@stu.hit.edu.cn">Copy</button>
-                <a class="copy-btn" href="mailto:2026330182@stu.hit.edu.cn">Mail ↗</a>
+                <button class="copy-btn" type="button" data-copy="2026330182@stu.hit.edu.cn" data-i18n="contact.copy">Copy</button>
+                <a class="copy-btn" href="mailto:2026330182@stu.hit.edu.cn" data-i18n="contact.mailBtn">Mail ↗</a>
               </div>
             </div>
 
             <div class="contact-row">
               <div class="contact-meta">
-                <span>GitHub Repositories</span>
+                <span data-i18n="contact.ghLbl">GitHub Repositories</span>
                 <strong class="mono" data-github-label>GitHub Profile</strong>
               </div>
-              <a class="copy-btn" data-github-link href="https://github.com" target="_blank" rel="noopener">Open ↗</a>
+              <a class="copy-btn" data-github-link href="https://github.com" target="_blank" rel="noopener" data-i18n="contact.openBtn">Open ↗</a>
             </div>
 
             <div class="contact-row">
               <div class="contact-meta">
-                <span>Campus Location</span>
-                <strong>University Town of Shenzhen, Nanshan</strong>
+                <span data-i18n="contact.locLbl">Campus Location</span>
+                <strong data-i18n="contact.locVal">University Town of Shenzhen, Nanshan</strong>
               </div>
               <span class="badge badge-jade" data-shenzhen-time>UTC+8</span>
             </div>
 
             <div class="contact-row">
               <div class="contact-meta">
-                <span>Domain &amp; Hosting</span>
+                <span data-i18n="contact.hostLbl">Domain &amp; Hosting</span>
                 <strong class="mono">mirakbar.tech · GitHub Pages</strong>
               </div>
               <span class="badge">HTTPS</span>
@@ -767,10 +772,10 @@
         <strong>Mirakbar Asadullayev</strong> · Harbin Institute of Technology, Shenzhen · <span class="mono" data-shenzhen-time>UTC+8</span>
       </div>
       <div class="footer-links">
-        <a href="/labs/">STEM Labs</a>
-        <a href="/notes/">Notes</a>
+        <a href="/labs/" data-i18n="nav.labs">STEM Labs</a>
+        <a href="/notes/" data-i18n="nav.notes">Notes</a>
         <a href="https://mirakbar.tech">mirakbar.tech</a>
-        <a href="#top">Top ↑</a>
+        <a href="#top" data-i18n="footer.top">Top ↑</a>
       </div>
     </div>
   </footer>
@@ -781,15 +786,15 @@
       <div class="modal-search-bar">
         <span class="mono" style="color:var(--accent);font-weight:700;">/</span>
         <label for="indexSearchInput" class="sr-only" id="indexModalTitle">Search site index</label>
-        <input id="indexSearchInput" type="text" placeholder="Search STEM labs, courses, interests, or notes..." autocomplete="off" />
+        <input id="indexSearchInput" type="text" placeholder="Search STEM labs, courses, interests, or notes..." data-i18n-placeholder="modal.placeholder" autocomplete="off" />
         <button id="closeIndexBtn" class="kbd" type="button" style="cursor:pointer;">ESC</button>
       </div>
       <div class="modal-filters">
-        <button class="pill-btn is-active" type="button" data-modal-cat="All">All</button>
-        <button class="pill-btn" type="button" data-modal-cat="STEM Labs">STEM Labs</button>
-        <button class="pill-btn" type="button" data-modal-cat="Courses">Courses</button>
-        <button class="pill-btn" type="button" data-modal-cat="Interests">Interests</button>
-        <button class="pill-btn" type="button" data-modal-cat="Notes">Notes</button>
+        <button class="pill-btn is-active" type="button" data-modal-cat="All" data-i18n="modal.all">All</button>
+        <button class="pill-btn" type="button" data-modal-cat="STEM Labs" data-i18n="modal.labs">STEM Labs</button>
+        <button class="pill-btn" type="button" data-modal-cat="Courses" data-i18n="modal.courses">Courses</button>
+        <button class="pill-btn" type="button" data-modal-cat="Interests" data-i18n="modal.interests">Interests</button>
+        <button class="pill-btn" type="button" data-modal-cat="Notes" data-i18n="modal.notes">Notes</button>
       </div>
       <div id="indexModalResults" class="modal-results"></div>
     </div>
@@ -798,6 +803,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="/assets/js/site-config.js"></script>
+  <script src="/assets/js/i18n.js"></script>
   <script src="/assets/js/main.js"></script>
 </body>
 </html>

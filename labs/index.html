@@ -98,25 +98,30 @@
         </span>
       </a>
       <nav class="primary-nav" aria-label="Subpage navigation">
-        <a href="/">← Home</a>
-        <a class="is-active" href="/labs/">Workbench</a>
-        <a href="/notes/">Notes</a>
-        <a href="/#learning">Learning</a>
-        <a href="/#contact">Contact</a>
+        <a href="/" data-i18n="nav.home">← Home</a>
+        <a class="is-active" href="/labs/" data-i18n="nav.workbench">Workbench</a>
+        <a href="/notes/" data-i18n="nav.notes">Notes</a>
+        <a href="/#learning" data-i18n="nav.learning">Learning</a>
+        <a href="/#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="header-actions">
-        <a class="btn-index" href="/">← Back to mirakbar.tech</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-btn is-active" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-lang-btn="az" aria-pressed="false">AZ</button>
+          <button class="lang-btn" type="button" data-lang-btn="ru" aria-pressed="false">RU</button>
+        </div>
+        <a class="btn-index" href="/" data-i18n="nav.backHome">← Back to mirakbar.tech</a>
       </div>
     </div>
   </header>
 
   <section class="page-hero">
     <div class="container">
-      <div class="section-index">Computational Instruments · 6 Offline-Ready HTML Labs</div>
-      <h1 style="font-family:var(--font-display);font-size:clamp(1.8rem,3.2vw,2.6rem);margin:6px 0 10px;">
+      <div class="section-index" data-i18n="labsPage.kicker">Computational Instruments · 6 Offline-Ready HTML Labs</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(1.8rem,3.2vw,2.6rem);margin:6px 0 10px;" data-i18n="labsPage.title">
         Interactive STEM Workbench
       </h1>
-      <p style="margin:0;color:var(--ink-secondary);max-width:68ch;">
+      <p style="margin:0;color:var(--ink-secondary);max-width:68ch;" data-i18n-html="labsPage.desc">
         Built to accompany HITSZ Year 1 Mathematics &amp; Physics coursework (<strong>MATH1001</strong>, <strong>MATH1002E</strong>, <strong>PHYS1001</strong>). Select any instrument on the left or launch it in its own tab.
       </p>
     </div>
@@ -125,7 +130,7 @@
   <main class="container">
     <div class="workbench-shell">
       <aside class="lab-sidebar" aria-label="Available laboratories">
-        <div class="section-index" style="margin:2px 4px 10px;">Select Laboratory</div>
+        <div class="section-index" style="margin:2px 4px 10px;" data-i18n="labsPage.select">Select Laboratory</div>
         <div id="labSidebarList"></div>
       </aside>
 
@@ -137,7 +142,7 @@
             <p id="labDesc" style="margin:0;font-size:0.84rem;color:var(--ink-secondary);"></p>
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
-            <a id="labOpenRaw" class="btn btn-primary" style="padding:8px 14px;font-size:0.82rem;" href="/labs/apps/matrix-laboratory.html" target="_blank" rel="noopener">Open Fullscreen ↗</a>
+            <a id="labOpenRaw" class="btn btn-primary" style="padding:8px 14px;font-size:0.82rem;" href="/labs/apps/matrix-laboratory.html" target="_blank" rel="noopener" data-i18n="labsPage.fullscreen">Open Fullscreen ↗</a>
           </div>
         </div>
         <iframe id="labFrame" class="lab-iframe" title="Interactive STEM Laboratory"></iframe>
@@ -149,18 +154,20 @@
     <div class="container footer-inner">
       <div><strong>Mirakbar Asadullayev</strong> · Harbin Institute of Technology, Shenzhen</div>
       <div class="footer-links">
-        <a href="/">Home</a>
-        <a href="/notes/">Notes</a>
-        <a href="/#contact">Contact</a>
+        <a href="/" data-i18n="nav.home">Home</a>
+        <a href="/notes/" data-i18n="nav.notes">Notes</a>
+        <a href="/#contact" data-i18n="nav.contact">Contact</a>
       </div>
     </div>
   </footer>
 
+  <script src="/assets/js/i18n.js"></script>
   <script>
     (function () {
       const labs = [
         {
           id: "matrix-laboratory",
+          i18nKey: "labs.c1",
           tag: "MATH1002E · Exact Engine",
           title: "Matrix Computation Laboratory",
           desc: "Arbitrary-dimension matrix multiplication, LU factorization, elimination matrices, exact fraction mode & Gauss-Jordan RREF.",
@@ -168,6 +175,7 @@
         },
         {
           id: "vector-matrix-visualizer",
+          i18nKey: "labs.c2",
           tag: "Linear Combinations",
           title: "Vector & Matrix Visualizer",
           desc: "Interactive 2D linear combination simulator (c₁v₁ + c₂v₂), dynamic basis span grid & multi-dimensional projections.",
@@ -175,6 +183,7 @@
         },
         {
           id: "matrix-systems-workbench",
+          i18nKey: "labs.c3",
           tag: "Gaussian & Eigen",
           title: "Matrix & Linear Systems Workbench",
           desc: "Step-by-step Gaussian/Gauss-Jordan solver, det(A) area scaling, matrix inversion & eigenvalue explorer.",
@@ -182,6 +191,7 @@
         },
         {
           id: "calculus-riemann-lab",
+          i18nKey: "labs.c4",
           tag: "Stewart Calculus",
           title: "Calculus & Riemann Laboratory",
           desc: "Left, Right, Midpoint, Trapezoidal & Simpson numerical integration with error tracking and tangent/concavity scanner.",
@@ -189,6 +199,7 @@
         },
         {
           id: "precalculus-function-studio",
+          i18nKey: "labs.c5",
           tag: "Analysis Prep",
           title: "Precalculus & Function Studio",
           desc: "Real-time a·f(b(x−h))+k function transformations, trigonometric unit circle tracker & secant-to-tangent limits.",
@@ -196,6 +207,7 @@
         },
         {
           id: "physics-mechanics-sandbox",
+          i18nKey: "labs.c6",
           tag: "PHYS1001 · Mechanics",
           title: "Physics Mechanics Sandbox",
           desc: "2D ballistic trajectory with air drag & kinetic/potential energy charts, plus a damped harmonic oscillator visualizer.",
@@ -209,18 +221,36 @@
       const descEl = document.getElementById("labDesc");
       const tagEl = document.getElementById("labTag");
       const rawLink = document.getElementById("labOpenRaw");
+      let activeId = "matrix-laboratory";
+
+      const tr = (k, fallback) => (window.SITE_I18N ? window.SITE_I18N.t(k) : fallback) || fallback;
+
+      function renderSidebar() {
+        listEl.innerHTML = labs
+          .map(
+            (l) => `
+          <button class="lab-nav-btn ${l.id === activeId ? "is-active" : ""}" type="button" data-lab-id="${l.id}">
+            <strong>${tr(l.i18nKey + ".title", l.title)}</strong>
+            <span>${tr(l.i18nKey + ".tag", l.tag)}</span>
+          </button>
+        `
+          )
+          .join("");
+        listEl.querySelectorAll(".lab-nav-btn").forEach((btn) => {
+          btn.addEventListener("click", () => selectLab(btn.getAttribute("data-lab-id")));
+        });
+      }
 
       function selectLab(id, updateUrl = true) {
         const lab = labs.find((l) => l.id === id) || labs[0];
-        frame.src = lab.src;
-        titleEl.textContent = lab.title;
-        descEl.textContent = lab.desc;
-        tagEl.textContent = lab.tag;
+        activeId = lab.id;
+        if (frame.getAttribute("src") !== lab.src) frame.src = lab.src;
+        titleEl.textContent = tr(lab.i18nKey + ".title", lab.title);
+        descEl.textContent = tr(lab.i18nKey + ".desc", lab.desc);
+        tagEl.textContent = tr(lab.i18nKey + ".tag", lab.tag);
         rawLink.href = lab.src;
 
-        listEl.querySelectorAll(".lab-nav-btn").forEach((btn) => {
-          btn.classList.toggle("is-active", btn.getAttribute("data-lab-id") === lab.id);
-        });
+        renderSidebar();
 
         if (updateUrl) {
           const url = new URL(window.location.href);
@@ -229,23 +259,9 @@
         }
       }
 
-      listEl.innerHTML = labs
-        .map(
-          (l) => `
-        <button class="lab-nav-btn" type="button" data-lab-id="${l.id}">
-          <strong>${l.title}</strong>
-          <span>${l.tag}</span>
-        </button>
-      `
-        )
-        .join("");
-
-      listEl.querySelectorAll(".lab-nav-btn").forEach((btn) => {
-        btn.addEventListener("click", () => selectLab(btn.getAttribute("data-lab-id")));
-      });
-
       const params = new URLSearchParams(window.location.search);
       selectLab(params.get("app") || "matrix-laboratory", false);
+      window.addEventListener("site:langchange", () => selectLab(activeId, false));
     })();
   </script>
 </body>

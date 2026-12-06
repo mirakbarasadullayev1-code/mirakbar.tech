@@ -23,25 +23,30 @@
         </span>
       </a>
       <nav class="primary-nav" aria-label="Subpage navigation">
-        <a href="/">← Home</a>
-        <a href="/labs/">Workbench</a>
-        <a class="is-active" href="/notes/">Notes</a>
-        <a href="/#learning">Learning</a>
-        <a href="/#contact">Contact</a>
+        <a href="/" data-i18n="nav.home">← Home</a>
+        <a href="/labs/" data-i18n="nav.workbench">Workbench</a>
+        <a class="is-active" href="/notes/" data-i18n="nav.notes">Notes</a>
+        <a href="/#learning" data-i18n="nav.learning">Learning</a>
+        <a href="/#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="header-actions">
-        <a class="btn-index" href="/">← Back to mirakbar.tech</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-btn is-active" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-lang-btn="az" aria-pressed="false">AZ</button>
+          <button class="lang-btn" type="button" data-lang-btn="ru" aria-pressed="false">RU</button>
+        </div>
+        <a class="btn-index" href="/" data-i18n="nav.backHome">← Back to mirakbar.tech</a>
       </div>
     </div>
   </header>
 
   <section class="page-hero">
     <div class="container">
-      <div class="section-index">Study Log &amp; Technical Journal</div>
-      <h1 style="font-family:var(--font-display);font-size:clamp(1.85rem,3.4vw,2.7rem);margin:6px 0 10px;">
+      <div class="section-index" data-i18n="notesPage.kicker">Study Log &amp; Technical Journal</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(1.85rem,3.4vw,2.7rem);margin:6px 0 10px;" data-i18n="notesPage.title">
         Notes from Shenzhen
       </h1>
-      <p style="margin:0;color:var(--ink-secondary);max-width:64ch;">
+      <p style="margin:0;color:var(--ink-secondary);max-width:64ch;" data-i18n="notesPage.desc">
         Distilled notes from my Computer Science Ground Zero roadmap, Year 1 mathematics &amp; physics labs, and life as a CS26 student at HITSZ.
       </p>
     </div>
@@ -51,29 +56,29 @@
     <div class="card" style="max-width:860px;">
       <a class="note-item" href="/notes/cs-ground-zero.html">
         <div>
-          <span class="mono" style="font-size:0.74rem;color:var(--accent);">NOV 2026 · 4 MIN READ · STUDY SYSTEM</span>
-          <h4>From Ground Zero to C++ Systems: Escaping Tutorial Hell</h4>
-          <p>Why I organized my self-study into 5 phases—from touch typing and zsh to Python mini-projects and HITSZ Year 2 C++ pointers.</p>
+          <span class="mono" style="font-size:0.74rem;color:var(--accent);" data-i18n="contact.n1.meta">NOV 2026 · 4 MIN READ · STUDY SYSTEM</span>
+          <h4 data-i18n="contact.n1.t">From Ground Zero to C++ Systems: Escaping Tutorial Hell</h4>
+          <p data-i18n="contact.n1.d">Why I organized my self-study into 5 phases—from touch typing and zsh to Python mini-projects and HITSZ Year 2 C++ pointers.</p>
         </div>
-        <span class="mono" style="color:var(--accent);">Read →</span>
+        <span class="mono" style="color:var(--accent);" data-i18n="notesPage.read">Read →</span>
       </a>
 
       <a class="note-item" href="/notes/visual-math-labs.html">
         <div>
-          <span class="mono" style="font-size:0.74rem;color:var(--jade);">NOV 2026 · 4 MIN READ · COMPUTING</span>
-          <h4>Visualizing Linear Algebra, Riemann Sums &amp; Mechanics</h4>
-          <p>How building 6 self-contained HTML sandboxes made Gilbert Strang's linear algebra and Stewart Calculus concrete.</p>
+          <span class="mono" style="font-size:0.74rem;color:var(--jade);" data-i18n="contact.n2.meta">NOV 2026 · 4 MIN READ · COMPUTING</span>
+          <h4 data-i18n="contact.n2.t">Visualizing Linear Algebra, Riemann Sums &amp; Mechanics</h4>
+          <p data-i18n="contact.n2.d">How building 6 self-contained HTML sandboxes made Gilbert Strang's linear algebra and Stewart Calculus concrete.</p>
         </div>
-        <span class="mono" style="color:var(--accent);">Read →</span>
+        <span class="mono" style="color:var(--accent);" data-i18n="notesPage.read">Read →</span>
       </a>
 
       <a class="note-item" href="/notes/hitsz-shenzhen.html">
         <div>
-          <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">SEP 2026 · 3 MIN READ · ACADEMIA</span>
-          <h4>Inside HITSZ &amp; Shenzhen's University Town</h4>
-          <p>Studying C9 League Computer Science in Nanshan District, surrounded by Tsinghua SIGS, PKU Shenzhen, and the GBA tech corridor.</p>
+          <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);" data-i18n="contact.n3.meta">SEP 2026 · 3 MIN READ · ACADEMIA</span>
+          <h4 data-i18n="contact.n3.t">Inside HITSZ &amp; Shenzhen's University Town</h4>
+          <p data-i18n="contact.n3.d">Studying C9 League Computer Science in Nanshan District, surrounded by Tsinghua SIGS, PKU Shenzhen, and the GBA tech corridor.</p>
         </div>
-        <span class="mono" style="color:var(--accent);">Read →</span>
+        <span class="mono" style="color:var(--accent);" data-i18n="notesPage.read">Read →</span>
       </a>
     </div>
   </main>
@@ -82,11 +87,12 @@
     <div class="container footer-inner">
       <div><strong>Mirakbar Asadullayev</strong> · Harbin Institute of Technology, Shenzhen</div>
       <div class="footer-links">
-        <a href="/">Home</a>
-        <a href="/labs/">STEM Labs</a>
-        <a href="/#contact">Contact</a>
+        <a href="/" data-i18n="nav.home">Home</a>
+        <a href="/labs/" data-i18n="nav.labs">STEM Labs</a>
+        <a href="/#contact" data-i18n="nav.contact">Contact</a>
       </div>
     </div>
   </footer>
+  <script src="/assets/js/i18n.js"></script>
 </body>
 </html>

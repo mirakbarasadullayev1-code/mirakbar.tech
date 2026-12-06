@@ -20,8 +20,13 @@
         </span>
       </a>
       <div class="header-actions">
-        <a class="btn-index" href="/notes/">← All notes</a>
-        <a class="btn-index" href="/labs/">Open Labs →</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-btn is-active" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-lang-btn="az" aria-pressed="false">AZ</button>
+          <button class="lang-btn" type="button" data-lang-btn="ru" aria-pressed="false">RU</button>
+        </div>
+        <a class="btn-index" href="/notes/" data-i18n="nav.allNotes">← All notes</a>
+        <a class="btn-index" href="/labs/" data-i18n="nav.openLabs">Open Labs →</a>
       </div>
     </div>
   </header>
@@ -67,5 +72,6 @@
       </div>
     </div>
   </footer>
+  <script src="/assets/js/i18n.js"></script>
 </body>
 </html>

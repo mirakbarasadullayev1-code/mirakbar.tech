@@ -436,7 +436,13 @@
 
       const det = a * d - b * c;
       const trace = a + d;
-      const rank = Math.abs(det) > 1e-6 ? "2 (Full)" : (a || b || c || d ? "1 (Collapsed)" : "0");
+      const lang = window.SITE_I18N ? window.SITE_I18N.getLang() : "en";
+      const rankLabels = {
+        en: ["2 (Full)", "1 (Collapsed)"],
+        az: ["2 (Tam)", "1 (Sıxılmış)"],
+        ru: ["2 (Полный)", "1 (Вырожденный)"]
+      }[lang] || ["2 (Full)", "1 (Collapsed)"];
+      const rank = Math.abs(det) > 1e-6 ? rankLabels[0] : (a || b || c || d ? rankLabels[1] : "0");
 
       detEl.textContent = det.toFixed(2);
       traceEl.textContent = trace.toFixed(2);
@@ -534,6 +540,7 @@
       });
     });
     window.addEventListener("resize", renderMatrixSandbox);
+    window.addEventListener("site:langchange", renderMatrixSandbox);
     renderMatrixSandbox();
   }
 
@@ -551,66 +558,184 @@
   });
 
   // ---------------- CS Ground Zero Phase Selector ----------------
-  const phaseData = {
-    "0": {
-      badge: "PHASE 0 · COMPUTER FLUENCY",
-      title: "Hardware, Keyboard Velocity & Developer Environment",
-      summary: "Before writing production software, master the machine: CPU/RAM/SSD architecture, touch typing (>40–50 WPM), zsh terminal workflows, Git & GitHub version control, and VS Code.",
-      modules: [
-        ["01.01 Hardware, OS & How Computers Think", "CPU fetch-decode-execute, RAM vs SSD, binary & OS kernels"],
-        ["01.02 Touch Typing & Keyboard Mastery", "Breaking look-down habits and keyboard-first editing"],
-        ["01.03 Terminal & Shell Foundations", "Navigating macOS/Linux zsh, pipes, file operations & permissions"],
-        ["01.04 Git & GitHub from Scratch", "Snapshots, commits, branches, remote sync & portfolio publishing"],
-        ["01.05 Developer Environment & Tools", "VS Code setup, linters, formatters & Homebrew"]
-      ]
+  const phaseDataByLang = {
+    en: {
+      "0": {
+        badge: "PHASE 0 · COMPUTER FLUENCY",
+        title: "Hardware, Keyboard Velocity & Developer Environment",
+        summary: "Before writing production software, master the machine: CPU/RAM/SSD architecture, touch typing (>40–50 WPM), zsh terminal workflows, Git & GitHub version control, and VS Code.",
+        modules: [
+          ["01.01 Hardware, OS & How Computers Think", "CPU fetch-decode-execute, RAM vs SSD, binary & OS kernels"],
+          ["01.02 Touch Typing & Keyboard Mastery", "Breaking look-down habits and keyboard-first editing"],
+          ["01.03 Terminal & Shell Foundations", "Navigating macOS/Linux zsh, pipes, file operations & permissions"],
+          ["01.04 Git & GitHub from Scratch", "Snapshots, commits, branches, remote sync & portfolio publishing"],
+          ["01.05 Developer Environment & Tools", "VS Code setup, linters, formatters & Homebrew"]
+        ]
+      },
+      "1": {
+        badge: "PHASE 1 · PROGRAMMING FUNDAMENTALS",
+        title: "Python Core Syntax, Debugging & 10 Mini-Projects",
+        summary: "Building algorithmic thinking through decomposition, pseudocode, Python data structures, traceback debugging, and 10 hands-on CLI/API applications.",
+        modules: [
+          ["02.01 Thinking Like a Programmer", "Problem decomposition, flowcharts, pseudocode & invariants"],
+          ["02.02 Python Core Syntax & First Programs", "Types, control flow, functions, dicts, lists & File I/O"],
+          ["02.03 Debugging, Errors & Problem Solving", "Reading tracebacks, rubber-ducking & isolating edge cases"],
+          ["02.04 10 Progressive Beginner Mini-Projects", "From currency converter & password generator to Markdown automation"]
+        ]
+      },
+      "2": {
+        badge: "PHASE 2 · CORE CS ARCHITECTURE",
+        title: "Data Structures, C Memory Model, OS & Networking",
+        summary: "Understanding what happens beneath high-level Python code: Stack vs Heap, raw pointers in C, Big-O complexity, virtual memory, and TCP/IP + HTTP.",
+        modules: [
+          ["03.01 Data Structures & Algorithms", "Big-O analysis, arrays, linked lists, hash maps, trees & sorting"],
+          ["03.02 How Code Actually Runs (C & Memory)", "Compilers vs interpreters, pointers, malloc/free & stack frames"],
+          ["03.03 Operating Systems & Filesystems", "Processes, threads, concurrency, virtual memory & syscalls"],
+          ["03.04 Computer Networking & The Web", "IP, TCP/UDP, DNS resolution, HTTP/HTTPS, REST APIs & JSON"]
+        ]
+      },
+      "3": {
+        badge: "PHASE 3 · CURRICULA & C++ BRIDGE",
+        title: "Harvard CS50x, MIT Missing Semester & HITSZ Year 2 Prep",
+        summary: "Curated world-class curricula paired with a strategic bridge into HITSZ's Year 2 C++ OOP and Data Structures courses using JetBrains CLion and Educative.",
+        modules: [
+          ["04.01 Gold Standard Free Curricula", "Harvard CS50x, MIT Missing Semester, OSSU & TeachYourselfCS"],
+          ["04.02 Channels, Books & Reference Craft", "3Blue1Brown, Ben Eater, Computerphile, NeetCode & ThePrimeagen"],
+          ["04.03 Interactive Coding Platforms", "Exercism, LeetCode, freeCodeCamp & HackerRank"],
+          ["04.04 GitHub Student Pack & HITSZ C++ Bridge", "JetBrains CLion, Copilot & pre-studying C++ pointers/OOP for Year 2"]
+        ]
+      },
+      "4": {
+        badge: "PHASE 4 · DELIBERATE PRACTICE",
+        title: "Escaping Tutorial Hell & Weekly Execution Cadence",
+        summary: "Sustaining long-term engineering momentum through the 80/20 project method, Feynman explanations, and structured 10h–20h weekly study schedules.",
+        modules: [
+          ["05.01 Escaping Tutorial Hell (Project Method)", "Reading official docs, building unassisted & debugging independently"],
+          ["05.02 Weekly Study Timetable & Milestones", "Balancing HITSZ math/physics lectures with evening coding sprints"]
+        ]
+      }
     },
-    "1": {
-      badge: "PHASE 1 · PROGRAMMING FUNDAMENTALS",
-      title: "Python Core Syntax, Debugging & 10 Mini-Projects",
-      summary: "Building algorithmic thinking through decomposition, pseudocode, Python data structures, traceback debugging, and 10 hands-on CLI/API applications.",
-      modules: [
-        ["02.01 Thinking Like a Programmer", "Problem decomposition, flowcharts, pseudocode & invariants"],
-        ["02.02 Python Core Syntax & First Programs", "Types, control flow, functions, dicts, lists & File I/O"],
-        ["02.03 Debugging, Errors & Problem Solving", "Reading tracebacks, rubber-ducking & isolating edge cases"],
-        ["02.04 10 Progressive Beginner Mini-Projects", "From currency converter & password generator to Markdown automation"]
-      ]
+    az: {
+      "0": {
+        badge: "MƏRHƏLƏ 0 · KOMPÜTER SƏRBƏSTLİYİ",
+        title: "Aparat Təminatı, Klaviatura Sürəti və İş Mühiti",
+        summary: "Kod yazmazdan əvvəl maşını dərindən mənimsəmək: CPU/RAM/SSD arxitekturası, kor yazı (>40–50 WPM), zsh terminalı, Git/GitHub və VS Code.",
+        modules: [
+          ["01.01 Aparat, ƏS və Kompüterin İş Prinsipi", "CPU dövrləri, RAM vs SSD, ikilik sistem və əməliyyat sistemi nüvəsi"],
+          ["01.02 Sürətli Yazı və Klaviatura İdarəetməsi", "Klaviaturaya baxmadan yazmaq və qısayollar"],
+          ["01.03 Terminal və Shell Əsasları", "macOS/Linux zsh naviqasiyası, fayl əməliyyatları və icazələr"],
+          ["01.04 Sıfırdan Git və GitHub", "Commit-lər, branch-lər, sinxronizasiya və portfolio paylaşımı"],
+          ["01.05 Developer Mühiti və Alətlər", "VS Code, linterlər, formatlayıcılar və Homebrew"]
+        ]
+      },
+      "1": {
+        badge: "MƏRHƏLƏ 1 · PROQRAMLAŞDIRMA ƏSASLARI",
+        title: "Python Sintaksisi, Debug və 10 Mini-Layihə",
+        summary: "Məsələlərin hissələrə bölünməsi, psevdokod, Python verilən strukturları, xətaların təhlili və 10 praktiki CLI/API layihəsi.",
+        modules: [
+          ["02.01 Proqramçı Kimi Düşünmək", "Alqoritmik dekompozisiya, blok-sxemlər və məntiq"],
+          ["02.02 Python Əsasları və İlk Proqramlar", "Tiplər, dövrlər, funksiyalar, lüğətlər və fayl əməliyyatları"],
+          ["02.03 Debug və Problemlərin Həlli", "Traceback oxumaq və kənar halları yoxlamaq"],
+          ["02.04 10 Ardıcıl Başlanğıc Layihəsi", "Valyuta çeviricisindən parol generatoru və Markdown avtomatlaşdırmasına"]
+        ]
+      },
+      "2": {
+        badge: "MƏRHƏLƏ 2 · ƏSAS CS ARXİTEKTURASI",
+        title: "Verilən Strukturları, C Yaddaş Modeli, ƏS və Şəbəkə",
+        summary: "Yüksək səviyyəli Python kodunun altında baş verənləri anlamaq: Stack vs Heap, C göstəriciləri, Big-O mürəkkəbliyi, virtual yaddaş və TCP/IP + HTTP.",
+        modules: [
+          ["03.01 Verilən Strukturları və Alqoritmlər", "Big-O analizi, massivlər, bağlı siyahılar, xəritələr, ağaclar"],
+          ["03.02 Kod Necə İşləyir (C və Yaddaş)", "Kompilyatorlar, göstəricilər, malloc/free və stack çərçivələri"],
+          ["03.03 Əməliyyat Sistemləri və Fayl Sistemləri", "Proseslər, axınlar, virtual yaddaş və sistem çağırışları"],
+          ["03.04 Kompüter Şəbəkələri və Veb", "IP, TCP/UDP, DNS, HTTP/HTTPS, REST API və JSON"]
+        ]
+      },
+      "3": {
+        badge: "MƏRHƏLƏ 3 · KURSLAR VƏ C++ KÖRPÜSÜ",
+        title: "Harvard CS50x, MIT Missing Semester və HITSZ 2-ci Kurs Hazırlığı",
+        summary: "Dünya səviyyəli pulsuz proqramlar və JetBrains CLion ilə HITSZ-in 2-ci kurs C++ OOP və Verilən Strukturları fənlərinə keçid.",
+        modules: [
+          ["04.01 Ən Yaxşı Pulsuz Proqramlar", "Harvard CS50x, MIT Missing Semester, OSSU və TeachYourselfCS"],
+          ["04.02 Kanallar və Kitablar", "3Blue1Brown, Ben Eater, Computerphile, NeetCode və ThePrimeagen"],
+          ["04.03 İnteraktiv Təcrübə Platformaları", "Exercism, LeetCode, freeCodeCamp və HackerRank"],
+          ["04.04 GitHub Student Pack və HITSZ C++ Körpüsü", "JetBrains CLion, Copilot və C++ göstəriciləri/OOP hazırlığı"]
+        ]
+      },
+      "4": {
+        badge: "MƏRHƏLƏ 4 · SİSTEMLİ TƏCRÜBƏ",
+        title: "Tutorial Tələsindən Çıxış və Həftəlik Qrafik",
+        summary: "80/20 layihə metodu, Feynman izah üsulu və həftəlik 10–20 saatlıq praktik məşğələ cədvəli ilə davamlı inkişaf.",
+        modules: [
+          ["05.01 Tutorial Tələsindən Çıxış", "Rəsmi sənədləri oxumaq və müstəqil layihə qurmaq"],
+          ["05.02 Həftəlik Dərs və Praktika Cədvəli", "HITSZ riyaziyyat/fizika dərsləri ilə axşam kodlaşdırma balansını qurmaq"]
+        ]
+      }
     },
-    "2": {
-      badge: "PHASE 2 · CORE CS ARCHITECTURE",
-      title: "Data Structures, C Memory Model, OS & Networking",
-      summary: "Understanding what happens beneath high-level Python code: Stack vs Heap, raw pointers in C, Big-O complexity, virtual memory, and TCP/IP + HTTP.",
-      modules: [
-        ["03.01 Data Structures & Algorithms", "Big-O analysis, arrays, linked lists, hash maps, trees & sorting"],
-        ["03.02 How Code Actually Runs (C & Memory)", "Compilers vs interpreters, pointers, malloc/free & stack frames"],
-        ["03.03 Operating Systems & Filesystems", "Processes, threads, concurrency, virtual memory & syscalls"],
-        ["03.04 Computer Networking & The Web", "IP, TCP/UDP, DNS resolution, HTTP/HTTPS, REST APIs & JSON"]
-      ]
-    },
-    "3": {
-      badge: "PHASE 3 · CURRICULA & C++ BRIDGE",
-      title: "Harvard CS50x, MIT Missing Semester & HITSZ Year 2 Prep",
-      summary: "Curated world-class curricula paired with a strategic bridge into HITSZ's Year 2 C++ OOP and Data Structures courses using JetBrains CLion and Educative.",
-      modules: [
-        ["04.01 Gold Standard Free Curricula", "Harvard CS50x, MIT Missing Semester, OSSU & TeachYourselfCS"],
-        ["04.02 Channels, Books & Reference Craft", "3Blue1Brown, Ben Eater, Computerphile, NeetCode & ThePrimeagen"],
-        ["04.03 Interactive Coding Platforms", "Exercism, LeetCode, freeCodeCamp & HackerRank"],
-        ["04.04 GitHub Student Pack & HITSZ C++ Bridge", "JetBrains CLion, Copilot & pre-studying C++ pointers/OOP for Year 2"]
-      ]
-    },
-    "4": {
-      badge: "PHASE 4 · DELIBERATE PRACTICE",
-      title: "Escaping Tutorial Hell & Weekly Execution Cadence",
-      summary: "Sustaining long-term engineering momentum through the 80/20 project method, Feynman explanations, and structured 10h–20h weekly study schedules.",
-      modules: [
-        ["05.01 Escaping Tutorial Hell (Project Method)", "Reading official docs, building unassisted & debugging independently"],
-        ["05.02 Weekly Study Timetable & Milestones", "Balancing HITSZ math/physics lectures with evening coding sprints"]
-      ]
+    ru: {
+      "0": {
+        badge: "ЭТАП 0 · СВОБОДНОЕ ВЛАДЕНИЕ ПК",
+        title: "Железо, скорость печати и рабочее окружение",
+        summary: "До написания больших программ — полное освоение машины: архитектура CPU/RAM/SSD, слепая печать (>40–50 WPM), терминал zsh, Git/GitHub и VS Code.",
+        modules: [
+          ["01.01 Железо, ОС и логика компьютера", "Цикл CPU, RAM vs SSD, двоичный код и ядро ОС"],
+          ["01.02 Слепая печать и клавиатура", "Работа без взгляда на клавиши и быстрые хоткеи"],
+          ["01.03 Основы терминала и Shell", "Навигация в macOS/Linux zsh, каналы, файлы и права доступа"],
+          ["01.04 Git и GitHub с нуля", "Коммиты, ветки, удалённый репозиторий и публикация проектов"],
+          ["01.05 Среда разработки", "Настройка VS Code, линтеры, форматтеры и Homebrew"]
+        ]
+      },
+      "1": {
+        badge: "ЭТАП 1 · ОСНОВЫ ПРОГРАММИРОВАНИЯ",
+        title: "Синтаксис Python, отладка и 10 мини-проектов",
+        summary: "Развитие алгоритмического мышления через декомпозицию, псевдокод, структуры данных Python, разбор ошибок и 10 реальных CLI/API утилит.",
+        modules: [
+          ["02.01 Мышление программиста", "Декомпозиция задач, блок-схемы, псевдокод и инварианты"],
+          ["02.02 Ядро Python и первые программы", "Типы, циклы, функции, словари, списки и работа с файлами"],
+          ["02.03 Отладка и поиск решений", "Чтение traceback, изоляция багов и граничных случаев"],
+          ["02.04 10 последовательных мини-проектов", "От конвертера валют и генератора паролей до автоматизации Markdown"]
+        ]
+      },
+      "2": {
+        badge: "ЭТАП 2 · ЯДРО COMPUTER SCIENCE",
+        title: "Структуры данных, память в C, ОС и сети",
+        summary: "Понимание того, что происходит под капотом Python: стек и куча, указатели в C, сложность Big-O, виртуальная память и TCP/IP + HTTP.",
+        modules: [
+          ["03.01 Структуры данных и алгоритмы", "Анализ Big-O, массивы, связные списки, хеш-таблицы, деревья"],
+          ["03.02 Как код работает на уровне железа (C)", "Компиляторы, указатели, malloc/free и стековые фреймы"],
+          ["03.03 Операционные системы и файловые системы", "Процессы, потоки, конкурентность, виртуальная память и сисколы"],
+          ["03.04 Компьютерные сети и Web", "IP, TCP/UDP, DNS, HTTP/HTTPS, REST API и JSON"]
+        ]
+      },
+      "3": {
+        badge: "ЭТАП 3 · КУРСЫ И МОСТ К C++",
+        title: "Harvard CS50x, MIT Missing Semester и подготовка к 2 курсу HITSZ",
+        summary: "Лучшие мировые открытые курсы и переход к профильным предметам 2 курса HITSZ (ООП на C++ и структуры данных) в JetBrains CLion.",
+        modules: [
+          ["04.01 Золотой стандарт курсов", "Harvard CS50x, MIT Missing Semester, OSSU и TeachYourselfCS"],
+          ["04.02 Каналы, книги и справочники", "3Blue1Brown, Ben Eater, Computerphile, NeetCode и ThePrimeagen"],
+          ["04.03 Интерактивные тренажёры", "Exercism, LeetCode, freeCodeCamp и HackerRank"],
+          ["04.04 GitHub Student Pack и C++ для HITSZ", "JetBrains CLion, Copilot и ранняя проработка указателей и ООП в C++"]
+        ]
+      },
+      "4": {
+        badge: "ЭТАП 4 · ОСОЗНАННАЯ ПРАКТИКА",
+        title: "Выход из туториалов и недельный ритм",
+        summary: "Долгосрочный прогресс по правилу 80/20 (проектный метод), метод Фейнмана и чёткое расписание по 10–20 часов практики в неделю.",
+        modules: [
+          ["05.01 Выход из Tutorial Hell", "Чтение официальной документации и самостоятельная разработка"],
+          ["05.02 Недельное расписание и цели", "Баланс между лекциями математики/физики в HITSZ и вечерним кодом"]
+        ]
+      }
     }
   };
 
   const phaseDetailEl = document.getElementById("phaseDetail");
+  let activePhase = "0";
   function renderPhase(key) {
-    const d = phaseData[key];
+    activePhase = key;
+    const lang = window.SITE_I18N ? window.SITE_I18N.getLang() : "en";
+    const table = phaseDataByLang[lang] || phaseDataByLang.en;
+    const d = table[key];
     if (!d || !phaseDetailEl) return;
     phaseDetailEl.innerHTML = `
       <span class="badge badge-accent">${d.badge}</span>
@@ -632,6 +757,9 @@
     });
   });
   if (phaseDetailEl) renderPhase("0");
+  window.addEventListener("site:langchange", () => {
+    if (phaseDetailEl) renderPhase(activePhase);
+  });
 
   // ---------------- Mini-Projects Filter ----------------
   document.querySelectorAll("[data-proj-filter]").forEach((btn) => {
